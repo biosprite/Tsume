@@ -92,7 +92,7 @@ public partial class MainTilesScreen
             _isDragging = true;
             _dragCandidate.IsDragging = true;
 
-            DragGhostGlyph.Text = _dragCandidate.Glyph;
+            DragGhostGlyph.Glyph = _dragCandidate.Glyph;
             DragGhostLabel.Text = _dragCandidate.Label;
             DragGhost.Width = Math.Max(48, _dragTileSize.Width);
             DragGhost.Height = Math.Max(48, _dragTileSize.Height);

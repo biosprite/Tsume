@@ -219,9 +219,21 @@
                       <Border Background="{DynamicResource Surface.Hover}"
                               BorderBrush="{DynamicResource Surface.Divider}"
                               BorderThickness="1" CornerRadius="4" Padding="6,1.5" Margin="2.5,0">
-                        <TextBlock Style="{StaticResource Text.Caption}" FontSize="10.5"
-                                   Foreground="{DynamicResource Text.Muted}" VerticalAlignment="Center"
-                                   Text="{Binding}" />
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                          <TextBlock Style="{StaticResource Text.Caption}" FontSize="10.5"
+                                     Foreground="{DynamicResource Text.Muted}" VerticalAlignment="Center"
+                                     Visibility="{Binding PrefixVisibility}"
+                                     Text="{Binding Prefix}" />
+                          <controls:GlyphIcon FontSize="13.5" Margin="3.5,0"
+                                              Foreground="{DynamicResource Text}"
+                                              VerticalAlignment="Center"
+                                              Visibility="{Binding GlyphVisibility}"
+                                              Glyph="{Binding Glyph}" />
+                          <TextBlock Style="{StaticResource Text.Caption}" FontSize="10.5"
+                                     Foreground="{DynamicResource Text.Muted}" VerticalAlignment="Center"
+                                     Visibility="{Binding SuffixVisibility}"
+                                     Text="{Binding Suffix}" />
+                        </StackPanel>
                       </Border>
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
@@ -261,6 +273,40 @@
     </Setter>
   </Style>
 
+  <Style TargetType="controls:GlyphIcon">
+    <Setter Property="Foreground" Value="{DynamicResource Text}" />
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="controls:GlyphIcon">
+          <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock x:Name="PART_Text" Style="{StaticResource Text.Icon}"
+                       FontSize="{TemplateBinding FontSize}"
+                       Foreground="{TemplateBinding Foreground}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Text="{TemplateBinding Glyph}" />
+            <Grid x:Name="PART_VectorHost"
+                  Width="{TemplateBinding FontSize}"
+                  Height="{TemplateBinding FontSize}"
+                  Visibility="Collapsed">
+              <Path x:Name="PART_Vector"
+                    Fill="{TemplateBinding Foreground}"
+                    Stretch="Uniform"
+                    SnapsToDevicePixels="False"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center" />
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <Style TargetType="controls:Tile">
     <Setter Property="Height" Value="78" />
     <Setter Property="Margin" Value="4" />
@@ -280,10 +326,10 @@
             <StackPanel Orientation="{TemplateBinding Orientation}"
                         HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,0">
               <Grid HorizontalAlignment="Center">
-                <TextBlock x:Name="Icon" Style="{StaticResource Text.Icon}" FontSize="20"
-                           Text="{TemplateBinding Glyph}" />
-                <TextBlock x:Name="IconLit" Style="{StaticResource Text.Icon}" FontSize="20"
-                           Text="{TemplateBinding Glyph}" Foreground="{x:Static theme:Accent.Brush}" Opacity="0" />
+                <controls:GlyphIcon x:Name="Icon" FontSize="20"
+                                    Glyph="{TemplateBinding Glyph}" />
+                <controls:GlyphIcon x:Name="IconLit" FontSize="20"
+                                    Glyph="{TemplateBinding Glyph}" Foreground="{x:Static theme:Accent.Brush}" Opacity="0" />
               </Grid>
               <StackPanel x:Name="Words" Margin="0,8,0,0" VerticalAlignment="Center">
                 <TextBlock Style="{StaticResource Text.Caption}" Foreground="{DynamicResource Text}"
@@ -698,11 +744,11 @@
               </Grid>
 
               <Grid DockPanel.Dock="Left" VerticalAlignment="Center" Width="22">
-                <TextBlock x:Name="Icon" Style="{StaticResource Text.Icon}" FontSize="18"
-                           HorizontalAlignment="Center" Text="{TemplateBinding Glyph}" />
-                <TextBlock x:Name="IconLit" Style="{StaticResource Text.Icon}" FontSize="18"
-                           HorizontalAlignment="Center" Text="{TemplateBinding Glyph}"
-                           Foreground="{x:Static theme:Accent.Brush}" Opacity="0" />
+                <controls:GlyphIcon x:Name="Icon" FontSize="18"
+                                    HorizontalAlignment="Center" Glyph="{TemplateBinding Glyph}" />
+                <controls:GlyphIcon x:Name="IconLit" FontSize="18"
+                                    HorizontalAlignment="Center" Glyph="{TemplateBinding Glyph}"
+                                    Foreground="{x:Static theme:Accent.Brush}" Opacity="0" />
               </Grid>
 
               <TextBlock Style="{StaticResource Text.Body}" FontWeight="SemiBold"
@@ -1037,10 +1083,10 @@
 
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,6,6,2" IsHitTestVisible="False">
               <Grid HorizontalAlignment="Center">
-                <TextBlock x:Name="Icon" Style="{StaticResource Text.Icon}" FontSize="18"
-                           Text="{TemplateBinding Glyph}" />
-                <TextBlock x:Name="IconLit" Style="{StaticResource Text.Icon}" FontSize="18"
-                           Text="{TemplateBinding Glyph}" Foreground="{x:Static theme:Accent.Brush}" Opacity="0" />
+                <controls:GlyphIcon x:Name="Icon" FontSize="18"
+                                    Glyph="{TemplateBinding Glyph}" />
+                <controls:GlyphIcon x:Name="IconLit" FontSize="18"
+                                    Glyph="{TemplateBinding Glyph}" Foreground="{x:Static theme:Accent.Brush}" Opacity="0" />
               </Grid>
               <TextBlock Style="{StaticResource Text.Caption}" FontSize="11" Foreground="{DynamicResource Text}"
                          Text="{TemplateBinding Label}" HorizontalAlignment="Center" Margin="0,5,0,0" />
@@ -1150,8 +1196,8 @@
 
             <StackPanel x:Name="ContentStack" HorizontalAlignment="Center" VerticalAlignment="Center"
                         Margin="6,6,6,2" Opacity="0.82" IsHitTestVisible="False">
-              <TextBlock Style="{StaticResource Text.Icon}" FontSize="17"
-                         HorizontalAlignment="Center" Text="{TemplateBinding Glyph}" />
+              <controls:GlyphIcon FontSize="17"
+                                  HorizontalAlignment="Center" Glyph="{TemplateBinding Glyph}" />
               <TextBlock Style="{StaticResource Text.Caption}" FontSize="11" Foreground="{DynamicResource Text}"
                          Text="{TemplateBinding Label}" HorizontalAlignment="Center" Margin="0,5,0,0" />
             </StackPanel>

@@ -191,8 +191,8 @@ public sealed class ActionsViewModel : Observable
                 isOn: () => levels.IsMuted,
                 propertyNames: [nameof(LevelsViewModel.VolumeGlyph), nameof(LevelsViewModel.IsMuted)]);
 
-        Add(MainTileId.SteamBigPicture, Glyphs.Game, Strings.TileSteam, SteamBigPicture);
-        Add(MainTileId.XboxGameBar, Glyphs.Buttons, Strings.TileGameBar, XboxGameBar);
+        Add(MainTileId.SteamBigPicture, Glyphs.Steam, Strings.TileSteam, SteamBigPicture);
+        Add(MainTileId.XboxGameBar, Glyphs.Xbox, Strings.TileGameBar, XboxGameBar);
 
         Add(MainTileId.CpuBoost, Glyphs.Chip, Strings.TileCpuBoost, cpuBoost.Toggle)
             .Watch(cpuBoost,

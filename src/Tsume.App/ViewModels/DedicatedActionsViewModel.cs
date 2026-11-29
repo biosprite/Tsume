@@ -68,10 +68,10 @@ public sealed class DedicatedActionsViewModel : LayerViewModel
         AddAction(DedicatedAction.ToggleMute, DedicatedActionCategory.System, Glyphs.Muted,
             Strings.DedicatedActionToggleMute, Strings.DedicatedActionToggleMuteDetail);
 
-        AddAction(DedicatedAction.SteamBigPicture, DedicatedActionCategory.System, Glyphs.Game,
+        AddAction(DedicatedAction.SteamBigPicture, DedicatedActionCategory.System, Glyphs.Steam,
             Strings.DedicatedActionSteamBigPicture, Strings.DedicatedActionSteamBigPictureDetail);
 
-        AddAction(DedicatedAction.XboxGameBar, DedicatedActionCategory.System, Glyphs.Buttons,
+        AddAction(DedicatedAction.XboxGameBar, DedicatedActionCategory.System, Glyphs.Xbox,
             Strings.DedicatedActionXboxGameBar, Strings.DedicatedActionXboxGameBarDetail);
 
         RebuildVisible();

@@ -219,8 +219,8 @@ public sealed class MainTilesViewModel : LayerViewModel
         Register(MainTileId.OptiScaler, Glyphs.Upscaling, Strings.OptiScaler);
         Register(MainTileId.Rtss, Glyphs.Overlay, Strings.Rtss);
         Register(MainTileId.Mute, Glyphs.Muted, Strings.TileMute);
-        Register(MainTileId.SteamBigPicture, Glyphs.Game, Strings.TileSteam);
-        Register(MainTileId.XboxGameBar, Glyphs.Buttons, Strings.TileGameBar);
+        Register(MainTileId.SteamBigPicture, Glyphs.Steam, Strings.TileSteam);
+        Register(MainTileId.XboxGameBar, Glyphs.Xbox, Strings.TileGameBar);
         Register(MainTileId.CpuBoost, Glyphs.Chip, Strings.TileCpuBoost);
     }
 

@@ -116,9 +116,32 @@ public sealed class FanCurveEditor : Control
         nameof(IsDragging), typeof(bool), typeof(FanCurveEditor),
         new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
 
-    private static readonly IReadOnlyList<string> EmptyHints = [];
-    private static readonly IReadOnlyList<string> PromptHints = [Strings.FanEditPrompt];
-    private static readonly IReadOnlyList<string> EditHints = [Strings.FanEditSpeed, Strings.FanEditPoint, Strings.FanEditDone];
+    public sealed record HintChip(string Prefix, string? Glyph, string Suffix)
+    {
+        public Visibility PrefixVisibility => string.IsNullOrEmpty(Prefix) ? Visibility.Collapsed : Visibility.Visible;
+        public Visibility GlyphVisibility => string.IsNullOrEmpty(Glyph) ? Visibility.Collapsed : Visibility.Visible;
+        public Visibility SuffixVisibility => string.IsNullOrEmpty(Suffix) ? Visibility.Collapsed : Visibility.Visible;
+
+        public static HintChip Text(string text) => new("", null, text);
+
+        public static HintChip WithButtonA(string text)
+        {
+            const string token = " A ";
+            var index = text.IndexOf(token, StringComparison.Ordinal);
+            return index >= 0
+                ? new HintChip(text[..index], Glyphs.ButtonA, text[(index + token.Length)..])
+                : new HintChip("", Glyphs.ButtonA, text);
+        }
+    }
+
+    private static readonly IReadOnlyList<HintChip> EmptyHints = [];
+    private static readonly IReadOnlyList<HintChip> PromptHints = [HintChip.WithButtonA(Strings.FanEditPrompt)];
+    private static readonly IReadOnlyList<HintChip> EditHints =
+    [
+        HintChip.Text(Strings.FanEditSpeed),
+        HintChip.Text(Strings.FanEditPoint),
+        HintChip.Text(Strings.FanEditDone),
+    ];
 
     private static readonly DependencyPropertyKey PointTemperatureKey = DependencyProperty.RegisterReadOnly(
         nameof(PointTemperature), typeof(string), typeof(FanCurveEditor), new PropertyMetadata(""));
@@ -133,7 +156,7 @@ public sealed class FanCurveEditor : Control
         nameof(LiveRpm), typeof(string), typeof(FanCurveEditor), new PropertyMetadata(""));
 
     private static readonly DependencyPropertyKey HintItemsKey = DependencyProperty.RegisterReadOnly(
-        nameof(HintItems), typeof(IReadOnlyList<string>), typeof(FanCurveEditor), new PropertyMetadata(EmptyHints));
+        nameof(HintItems), typeof(IReadOnlyList<HintChip>), typeof(FanCurveEditor), new PropertyMetadata(EmptyHints));
 
     private static readonly DependencyPropertyKey HasHintKey = DependencyProperty.RegisterReadOnly(
         nameof(HasHint), typeof(bool), typeof(FanCurveEditor), new PropertyMetadata(false));
@@ -197,7 +220,7 @@ public sealed class FanCurveEditor : Control
     public string LiveRpm => (string)GetValue(LiveRpmProperty);
 
     /// <summary>Controller help chips; empty unless the controller is on the curve.</summary>
-    public IReadOnlyList<string> HintItems => (IReadOnlyList<string>)GetValue(HintItemsProperty);
+    public IReadOnlyList<HintChip> HintItems => (IReadOnlyList<HintChip>)GetValue(HintItemsProperty);
 
     /// <summary>True when at least one controller help chip is shown.</summary>
     public bool HasHint => (bool)GetValue(HasHintProperty);
