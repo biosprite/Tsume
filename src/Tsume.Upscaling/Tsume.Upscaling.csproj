@@ -4,6 +4,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Tsume.Core\Tsume.Core.csproj" />
+    <InternalsVisibleTo Include="Tsume.Tests" />
   </ItemGroup>
 
 </Project>

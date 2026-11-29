@@ -99,7 +99,7 @@ public sealed class UpscalingBuildViewModel : LayerViewModel
     private void Look()
     {
         _build = _hub.Builds.Current();
-        if (_available is not null && _build?.Build.Tag == _available.Tag) _available = null;
+        if (_available is not null && _build?.Build.IsUpToDateWith(_available) == true) _available = null;
 
         _optiPatcher = _hub.OptiPatcher.Current();
         if (_availableOptiPatcher is not null
@@ -316,9 +316,9 @@ public sealed class UpscalingBuildViewModel : LayerViewModel
 
         var newest = await NightlyFeed.NewestAsync(cancel);
         cancel.ThrowIfCancellationRequested();
-        var currentTag = _hub.Builds.Current()?.Build.Tag;
+        var current = _hub.Builds.Current()?.Build;
 
-        if (currentTag == newest.Tag)
+        if (current is not null && current.IsUpToDateWith(newest))
         {
             Status = Strings.HaveNewest;
             return;

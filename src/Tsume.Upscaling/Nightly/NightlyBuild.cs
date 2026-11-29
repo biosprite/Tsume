@@ -17,8 +17,37 @@ public sealed partial record NightlyBuild(string Tag, string AssetName, string U
     /// <summary>"10.0.0-pre1", read from the file name; empty if it is not there.</summary>
     public string Version => VersionInName().Match(AssetName) is { Success: true } found ? found.Groups[1].Value : "";
 
+    /// <summary>Short source commit hash (e.g. "5685a918") read from the file name; empty if it is not there.</summary>
+    public string Commit => CommitInName().Match(AssetName) is { Success: true } found
+        ? found.Groups[1].Value.ToLowerInvariant()
+        : "";
+
+    /// <summary>
+    /// True when this build already covers <paramref name="other"/>: same tag, same source commit,
+    /// or a strictly newer nightly date (for example, when an unchanged nightly was downloaded earlier
+    /// and the feed now skips back to the earlier nightly that introduced those changes).
+    /// </summary>
+    public bool IsUpToDateWith(NightlyBuild other)
+    {
+        if (Tag == other.Tag) return true;
+        if (SameCommit(Commit, other.Commit)) return true;
+        if (Date is { } mine && other.Date is { } theirs && mine > theirs) return true;
+        return false;
+    }
+
+    /// <summary>True when two non-empty git commit hashes refer to the same commit (prefix match handles short vs full SHAs).</summary>
+    internal static bool SameCommit(string? a, string? b)
+    {
+        if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b)) return false;
+        return a.StartsWith(b, StringComparison.OrdinalIgnoreCase)
+            || b.StartsWith(a, StringComparison.OrdinalIgnoreCase);
+    }
+
     [GeneratedRegex(@"_v(\d[\w.\-]*?)_")]
     private static partial Regex VersionInName();
+
+    [GeneratedRegex(@"_\d{8}_([0-9a-fA-F]{7,40})\.7z$", RegexOptions.IgnoreCase)]
+    private static partial Regex CommitInName();
 }
 
 /// <summary>A build that is on this machine, unpacked and ready to copy from.</summary>
