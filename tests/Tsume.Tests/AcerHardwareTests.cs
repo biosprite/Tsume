@@ -580,14 +580,14 @@ public sealed class AcerHardwareTests
     }
 
     [Fact]
-    public void BackButtonControllers_KeysFor_ExcludesMsiOnlyF22OnAtlas8()
+    public void BackButtonControllers_KeysFor_ExcludesF22AndF23OnBothDevices()
     {
         var acerKeys = BackButtonControllers.KeysFor(AcerBoards.Atlas8.Profile.Controls!.BackButtons);
         var msiKeys = BackButtonControllers.KeysFor(MsiBoards.Claw8.Profile.Controls!.BackButtons);
 
-        Assert.DoesNotContain(acerKeys, k => k.Code == Core.Controller.BackButtonKey.F22Code);
-        Assert.Contains(acerKeys, k => k.Code == 156); // F23 is supported on Acer HJC
-        Assert.Contains(msiKeys, k => k.Code == Core.Controller.BackButtonKey.F22Code);
+        Assert.DoesNotContain(acerKeys, k => k.Code is 156 or 157);
+        Assert.DoesNotContain(msiKeys, k => k.Code is 156 or 157);
+        Assert.Equal(msiKeys, acerKeys);
     }
 
     [Fact]

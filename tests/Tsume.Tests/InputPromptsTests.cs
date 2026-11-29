@@ -180,6 +180,60 @@ public sealed class InputPromptsTests
     }
 
     [Fact]
+    public void BackButtonPicker_ExcludesRemovedKeys_AndUnbindsOnLoad()
+    {
+        byte[] omittedCodes = [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 156, 157];
+
+        foreach (var code in omittedCodes)
+        {
+            Assert.True(BackButtonKey.IsRemovedKey(code));
+            Assert.DoesNotContain(BackButtonKey.All, k => k.Code == code);
+            Assert.DoesNotContain(DedicatedActionKeys.All, k => k.Code == code);
+        }
+
+        // Stick clicks, 4-way D-Pad, and F1–F12 remain selectable.
+        Assert.Contains(BackButtonKey.All, k => k.Code == 7 && k.Name == "LS Click");
+        Assert.Contains(BackButtonKey.All, k => k.Code == 8 && k.Name == "RS Click");
+        Assert.Contains(BackButtonKey.All, k => k.Code == 1 && k.Name == "D-Pad Up");
+        Assert.Contains(BackButtonKey.All, k => k.Code == 62 && k.Name == "F12");
+
+        // Loading a previously bound stick direction or F22/F23 unbinds it and emits the cleaned binding to firmware.
+        BackButtonBinding? emitted = null;
+        var def = new Tsume.Core.Devices.BackButtonDefinition("M1", "M1", "Left rear paddle", 0);
+        var editor = new Tsume.App.ViewModels.BackButtonEditor(def, BackButtonKey.All, BackButtonBinding.MaxKeys, (_, b) => emitted = b);
+
+        editor.Load(new BackButtonBinding([21]));
+        Assert.Empty(editor.BoundKeys);
+        Assert.Single(editor.Slots);
+        Assert.Equal(BackButtonKey.Unbound, editor.Slots[0].SelectedKey);
+        Assert.NotNull(emitted);
+        Assert.Empty(emitted.Keys);
+
+        emitted = null;
+        editor.Load(new BackButtonBinding([157, 156]));
+        Assert.Empty(editor.BoundKeys);
+        Assert.Single(editor.Slots);
+        Assert.Equal(BackButtonKey.Unbound, editor.Slots[0].SelectedKey);
+        Assert.NotNull(emitted);
+        Assert.Empty(emitted.Keys);
+
+        // Loading a chord mixing a valid key and a removed key keeps the valid key and emits the cleaned chord.
+        emitted = null;
+        editor.Load(new BackButtonBinding([116, 25]));
+        Assert.Equal([116], editor.BoundKeys);
+        Assert.Single(editor.Slots);
+        Assert.Equal(116, editor.Slots[0].SelectedKey.Code);
+        Assert.NotNull(emitted);
+        Assert.Equal([116], emitted.Keys);
+
+        // Loading a normal binding does not trigger an unnecessary write.
+        emitted = null;
+        editor.Load(new BackButtonBinding([9]));
+        Assert.Equal([9], editor.BoundKeys);
+        Assert.Null(emitted);
+    }
+
+    [Fact]
     public void KenneyLicenseFile_IsPresentWithAttribution()
     {
         var licensePath = Path.Combine(FindRepoRoot(), "src", "Tsume.App", "Assets", "InputPrompts", "LICENSE.txt");

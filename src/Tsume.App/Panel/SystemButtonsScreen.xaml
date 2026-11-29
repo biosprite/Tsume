@@ -15,7 +15,7 @@
         <TextBlock DockPanel.Dock="Right" Style="{StaticResource Text.Caption}" FontSize="11"
                    Foreground="{DynamicResource Text.Faint}" VerticalAlignment="Center"
                    Margin="8,0,0,0" Text="{Binding Category}" />
-        <controls:InputPromptIcon DockPanel.Dock="Left" KeyCode="{Binding Code}" Size="21"
+        <controls:InputPromptIcon DockPanel.Dock="Left" KeyCode="{Binding Code}" Size="28"
                                   Margin="0,0,8,0" VerticalAlignment="Center" />
         <TextBlock Style="{StaticResource Text.Body}" VerticalAlignment="Center"
                    Text="{Binding Name}" />
@@ -33,13 +33,13 @@
                     MaxWidth="210" ToolTip="{Binding Summary}">
               <controls:KeyChordDisplay Keys="{Binding BoundKeys}"
                                         FallbackText="{Binding Summary}"
-                                        IconSize="18"
+                                        IconSize="24"
                                         AutomationProperties.Name="{Binding Summary}" />
             </Border>
 
             <controls:InputPromptIcon DockPanel.Dock="Left"
                                       ResourceKey="{Binding PromptResourceKey}"
-                                      Size="24" Margin="0,0,10,0"
+                                      Size="32" Margin="0,0,10,0"
                                       VerticalAlignment="Center" />
 
             <StackPanel VerticalAlignment="Center">
@@ -160,7 +160,7 @@
 
                 <controls:InputPromptIcon DockPanel.Dock="Left"
                                           ResourceKey="{Binding OemButtonPromptKey}"
-                                          Size="26" Margin="-2,0,-2,0"
+                                          Size="34" Margin="-6,0,-6,0"
                                           VerticalAlignment="Center"
                                           ToolTip="{Binding OemButtonLabel}"
                                           AutomationProperties.Name="{Binding OemButtonLabel}" />

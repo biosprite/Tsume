@@ -147,19 +147,28 @@ public sealed class BackButtonEditor : Observable
         _turboSpeed = binding.TurboSpeed;
         _isMacro = binding.IsMacro;
 
+        var hadRemovedKey = binding.Keys.Any(BackButtonKey.IsRemovedKey);
+        var valid = binding.Keys
+            .Where(code => code is not (0 or BackButtonKey.UnboundCode) && AvailableKeys.Any(k => k.Code == code))
+            .Take(MaxKeys)
+            .ToList();
+
         Slots.Clear();
-        if (binding.Keys.Count == 0)
+        if (valid.Count == 0)
         {
             Slots.Add(CreateSlot(1, BackButtonKey.Unbound));
         }
         else
         {
-            for (var i = 0; i < Math.Min(binding.Keys.Count, MaxKeys); i++)
-                Slots.Add(CreateSlot(i + 1, BackButtonKey.FromCode(binding.Keys[i])));
+            for (var i = 0; i < valid.Count; i++)
+                Slots.Add(CreateSlot(i + 1, BackButtonKey.FromCode(valid[i])));
         }
 
         _absorbing = false;
         SyncMeta();
+
+        if (hadRemovedKey)
+            Emit();
     }
 
     private KeySlotViewModel CreateSlot(int number, BackButtonKey key) =>

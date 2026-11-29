@@ -15,7 +15,7 @@
         <TextBlock DockPanel.Dock="Right" Style="{StaticResource Text.Caption}" FontSize="11"
                    Foreground="{DynamicResource Text.Faint}" VerticalAlignment="Center"
                    Margin="8,0,0,0" Text="{Binding Category}" />
-        <controls:InputPromptIcon DockPanel.Dock="Left" KeyCode="{Binding Code}" Size="21"
+        <controls:InputPromptIcon DockPanel.Dock="Left" KeyCode="{Binding Code}" Size="28"
                                   Margin="0,0,8,0" VerticalAlignment="Center" />
         <TextBlock Style="{StaticResource Text.Body}" VerticalAlignment="Center"
                    Text="{Binding Name}" />
@@ -89,7 +89,7 @@
                                  Command="{Binding ToggleExpand}">
                     <controls:KeyChordDisplay Keys="{Binding BoundKeys}"
                                               FallbackText="{Binding Summary}"
-                                              IconSize="18" />
+                                              IconSize="24" />
                   </controls:Tile>
 
                   <controls:Reveal IsOpen="{Binding IsExpanded}">

@@ -9,7 +9,6 @@ namespace Tsume.Core.Controller;
 public sealed record BackButtonKey(byte Code, string Name, string Category)
 {
     public const byte UnboundCode = 0xFF;
-    public const byte F22Code = 157;
 
     public static readonly BackButtonKey Unbound = new(UnboundCode, "None (Unbound)", "");
 
@@ -17,6 +16,37 @@ public sealed record BackButtonKey(byte Code, string Name, string Category)
     public static IReadOnlyList<BackButtonKey> All { get; } = new ReadOnlyCollection<BackButtonKey>(
     [
         Unbound,
+
+        // Gamepad buttons & D-Pad
+        new(14, "View", "Gamepad"),
+        new(15, "Menu", "Gamepad"),
+        new(13, "Xbox / Home", "Gamepad"),
+        new(16, "Share / Camera", "Gamepad"),
+        new(17, "Back Left (M1)", "Gamepad"),
+        new(18, "Back Right (M2)", "Gamepad"),
+        new(9, "A", "Gamepad"),
+        new(10, "B", "Gamepad"),
+        new(11, "X", "Gamepad"),
+        new(12, "Y", "Gamepad"),
+        new(5, "LB", "Gamepad"),
+        new(6, "RB", "Gamepad"),
+        new(19, "LT", "Gamepad"),
+        new(20, "RT", "Gamepad"),
+        new(7, "LS Click", "Gamepad"),
+        new(8, "RS Click", "Gamepad"),
+        new(1, "D-Pad Up", "Gamepad"),
+        new(2, "D-Pad Down", "Gamepad"),
+        new(3, "D-Pad Left", "Gamepad"),
+        new(4, "D-Pad Right", "Gamepad"),
+
+        // Mouse
+        new(200, "Left Click", "Mouse"),
+        new(202, "Right Click", "Mouse"),
+        new(201, "Middle Click", "Mouse"),
+        new(203, "Mouse Back (Btn 4)", "Mouse"),
+        new(204, "Mouse Forward (Btn 5)", "Mouse"),
+        new(205, "Scroll Up", "Mouse"),
+        new(206, "Scroll Down", "Mouse"),
 
         // Modifiers
         new(116, "Left Ctrl", "Modifier"),
@@ -100,8 +130,6 @@ public sealed record BackButtonKey(byte Code, string Name, string Category)
         new(60, "F10", "Function"),
         new(61, "F11", "Function"),
         new(62, "F12", "Function"),
-        new(157, "F22", "Function"),
-        new(156, "F23", "Function"),
 
         // Punctuation & symbols
         new(63, "` (Grave)", "Symbol"),
@@ -143,62 +171,10 @@ public sealed record BackButtonKey(byte Code, string Name, string Category)
         new(153, "Volume Up", "Media"),
         new(154, "Volume Down", "Media"),
         new(155, "Mute", "Media"),
-
-        // Mouse
-        new(200, "Left Click", "Mouse"),
-        new(202, "Right Click", "Mouse"),
-        new(201, "Middle Click", "Mouse"),
-        new(203, "Mouse Back (Btn 4)", "Mouse"),
-        new(204, "Mouse Forward (Btn 5)", "Mouse"),
-        new(205, "Scroll Up", "Mouse"),
-        new(206, "Scroll Down", "Mouse"),
-
-        // Gamepad buttons & axes
-        new(9, "A", "Gamepad"),
-        new(10, "B", "Gamepad"),
-        new(11, "X", "Gamepad"),
-        new(12, "Y", "Gamepad"),
-        new(5, "LB", "Gamepad"),
-        new(6, "RB", "Gamepad"),
-        new(19, "LT", "Gamepad"),
-        new(20, "RT", "Gamepad"),
-        new(7, "LS Click", "Gamepad"),
-        new(8, "RS Click", "Gamepad"),
-        new(14, "View", "Gamepad"),
-        new(15, "Menu", "Gamepad"),
-        new(13, "Xbox / Home", "Gamepad"),
-        new(16, "Share / Camera", "Gamepad"),
-        new(17, "Back Left (M1)", "Gamepad"),
-        new(18, "Back Right (M2)", "Gamepad"),
-        new(1, "D-Pad Up", "Gamepad"),
-        new(2, "D-Pad Down", "Gamepad"),
-        new(3, "D-Pad Left", "Gamepad"),
-        new(4, "D-Pad Right", "Gamepad"),
-        new(29, "D-Pad Up-Left", "Gamepad"),
-        new(30, "D-Pad Up-Right", "Gamepad"),
-        new(31, "D-Pad Down-Left", "Gamepad"),
-        new(32, "D-Pad Down-Right", "Gamepad"),
-        new(21, "Left Stick Up", "Gamepad"),
-        new(22, "Left Stick Down", "Gamepad"),
-        new(23, "Left Stick Left", "Gamepad"),
-        new(24, "Left Stick Right", "Gamepad"),
-        new(33, "Left Stick Up-Left", "Gamepad"),
-        new(34, "Left Stick Up-Right", "Gamepad"),
-        new(35, "Left Stick Down-Left", "Gamepad"),
-        new(36, "Left Stick Down-Right", "Gamepad"),
-        new(25, "Right Stick Up", "Gamepad"),
-        new(26, "Right Stick Down", "Gamepad"),
-        new(27, "Right Stick Left", "Gamepad"),
-        new(28, "Right Stick Right", "Gamepad"),
-        new(37, "Right Stick Up-Left", "Gamepad"),
-        new(38, "Right Stick Up-Right", "Gamepad"),
-        new(39, "Right Stick Down-Left", "Gamepad"),
-        new(40, "Right Stick Down-Right", "Gamepad"),
     ]);
 
-    /// <summary>HJC key table without MSI-specific <c>F22</c> (<c>157</c>), which is absent from Acer's HJC core.</summary>
-    public static IReadOnlyList<BackButtonKey> AllWithoutF22 { get; } =
-        Array.AsReadOnly(All.Where(key => key.Code != F22Code).ToArray());
+    /// <summary>True for firmware keycodes no longer offered (stick movement 21–28/33–40, D-Pad diagonals 29–32, F23 156, F22 157).</summary>
+    public static bool IsRemovedKey(byte code) => code is (>= 21 and <= 40) or 156 or 157;
 
     private static readonly Dictionary<byte, BackButtonKey> Lookup = All.ToDictionary(key => key.Code);
 

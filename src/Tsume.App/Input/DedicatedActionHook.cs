@@ -128,8 +128,6 @@ public static class DedicatedActionKeys
         [51]  = new(0x70), [52]  = new(0x71), [53]  = new(0x72), [54]  = new(0x73), [55]  = new(0x74),
         [56]  = new(0x75), [57]  = new(0x76), [58]  = new(0x77), [59]  = new(0x78), [60]  = new(0x79),
         [61]  = new(0x7A), [62]  = new(0x7B),
-        [157] = new(0x85),                                    // F22
-        [156] = new(0x86),                                    // F23
 
         // Symbols
         [63]  = new(0xC0),                                    // `
@@ -202,20 +200,19 @@ public static class DedicatedActionKeys
         {
             BackButtonKey.Unbound,
             OemButtonKey,
-            XboxButtonKey,
         };
         var seen = new HashSet<byte>
         {
             BackButtonKey.UnboundCode,
             OemButtonCode,
-            XboxButtonCode,
         };
 
         foreach (var key in BackButtonKey.All)
         {
             if (!seen.Add(key.Code)) continue;
 
-            if (key.Code == BackLeftCode) list.Add(BackLeftKey);
+            if (key.Code == XboxButtonCode) list.Add(XboxButtonKey);
+            else if (key.Code == BackLeftCode) list.Add(BackLeftKey);
             else if (key.Code == BackRightCode) list.Add(BackRightKey);
             else if (KeyboardMap.ContainsKey(key.Code) || GamepadMap.ContainsKey(key.Code)) list.Add(key);
         }

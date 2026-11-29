@@ -24,7 +24,7 @@ public sealed class KeyChordDisplay : StackPanel
 
     public static readonly DependencyProperty IconSizeProperty = DependencyProperty.Register(
         nameof(IconSize), typeof(double), typeof(KeyChordDisplay),
-        new PropertyMetadata(18.0, OnVisualInputChanged));
+        new PropertyMetadata(24.0, OnVisualInputChanged));
 
     public static readonly DependencyProperty ForegroundProperty = TextElement.ForegroundProperty.AddOwner(
         typeof(KeyChordDisplay),
@@ -111,7 +111,7 @@ public sealed class KeyChordDisplay : StackPanel
         {
             if (!string.IsNullOrEmpty(spec.SummaryPrefix))
             {
-                var prefix = CreateCaption(spec.SummaryPrefix, fontSize: 10, FontWeights.SemiBold, useFaintFallback: false);
+                var prefix = CreateCaption(spec.SummaryPrefix, fontSize: 10.5, FontWeights.SemiBold, useFaintFallback: false);
                 prefix.Margin = new Thickness(0, 0, 2, 0);
                 Children.Add(prefix);
             }
@@ -127,7 +127,7 @@ public sealed class KeyChordDisplay : StackPanel
 
             if (!string.IsNullOrEmpty(spec.SummarySuffix))
             {
-                var suffix = CreateCaption(spec.SummarySuffix, fontSize: 10, FontWeights.SemiBold, useFaintFallback: false);
+                var suffix = CreateCaption(spec.SummarySuffix, fontSize: 10.5, FontWeights.SemiBold, useFaintFallback: false);
                 suffix.Margin = new Thickness(2, 0, 0, 0);
                 Children.Add(suffix);
             }
@@ -144,7 +144,7 @@ public sealed class KeyChordDisplay : StackPanel
         var sep = new TextBlock
         {
             Text = "+",
-            FontSize = 10,
+            FontSize = 11,
             FontWeight = FontWeights.SemiBold,
             VerticalAlignment = VerticalAlignment.Center,
             Margin = new Thickness(3, 0, 3, 0),

@@ -30,7 +30,7 @@ public sealed class InputPromptIcon : FrameworkElement
 
     public static readonly DependencyProperty SizeProperty = DependencyProperty.Register(
         nameof(Size), typeof(double), typeof(InputPromptIcon),
-        new FrameworkPropertyMetadata(20.0,
+        new FrameworkPropertyMetadata(24.0,
             FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
     public static readonly DependencyProperty CollapseWhenEmptyProperty = DependencyProperty.Register(

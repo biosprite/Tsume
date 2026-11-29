@@ -755,7 +755,7 @@
                 </TextBlock.RenderTransform>
               </TextBlock>
 
-              <Grid DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0" MaxWidth="156">
+              <Grid DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0" MaxWidth="168">
                 <Border x:Name="PillOff" CornerRadius="8" Background="{DynamicResource Surface.Hover}" />
                 <Border x:Name="PillOn" CornerRadius="8" Background="{x:Static theme:Accent.Tint}" Opacity="0" />
                 <TextBlock x:Name="PillText" Style="{StaticResource Text.Caption}" FontSize="11"
@@ -1305,7 +1305,7 @@
       <Setter.Value>
         <Style TargetType="ComboBoxItem">
           <Setter Property="Height" Value="40" />
-          <Setter Property="Padding" Value="14,8" />
+          <Setter Property="Padding" Value="14,4" />
           <Setter Property="FocusVisualStyle" Value="{x:Null}" />
           <Setter Property="HorizontalContentAlignment" Value="Stretch" />
           <Setter Property="Template">

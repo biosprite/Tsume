@@ -33,6 +33,13 @@
         <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.GeneralHeading}" />
 
         <controls:Tile Style="{StaticResource Tile.Switch}" controls:Screen.TakesFocus="True"
+                       Glyph="{x:Static theme:Glyphs.Pause}"
+                       Label="{Binding OemPauseLabel}"
+                       Detail="{Binding MsiCenterDetail}"
+                       IsOn="{Binding IsMsiCenterPaused}"
+                       Command="{Binding ToggleMsiCenter}" />
+
+        <controls:Tile Style="{StaticResource Tile.Switch}"
                        Glyph="{x:Static theme:Glyphs.Startup}"
                        Label="{x:Static lang:Strings.StartWithWindows}"
                        Detail="{x:Static lang:Strings.StartWithWindowsDetail}"
@@ -91,15 +98,14 @@
 
         </StackPanel>
 
-        <controls:Tile Style="{StaticResource Tile.Switch}"
-                       Glyph="{x:Static theme:Glyphs.Pause}"
-                       Label="{Binding OemPauseLabel}"
-                       Detail="{Binding MsiCenterDetail}"
-                       IsOn="{Binding IsMsiCenterPaused}"
-                       Command="{Binding ToggleMsiCenter}" />
-
         <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.CustomizationHeading}"
                    Margin="4,12,0,10" />
+
+        <controls:Tile Style="{StaticResource Tile.Link}"
+                       Glyph="{x:Static theme:Glyphs.Gamepad}"
+                       Label="{x:Static lang:Strings.ControlsAndLayout}"
+                       Detail="{x:Static lang:Strings.ControlsAndLayoutDetail}"
+                       Command="{Binding Controls.Open}" />
 
         <!-- Hidden on a machine whose power limits cannot be set. -->
         <controls:Tile Style="{StaticResource Tile.Link}"
@@ -122,12 +128,6 @@
                        Label="{x:Static lang:Strings.Customization}"
                        Detail="{x:Static lang:Strings.CustomizationDetail}"
                        Command="{Binding Customization.Open}" />
-
-        <controls:Tile Style="{StaticResource Tile.Link}"
-                       Glyph="{x:Static theme:Glyphs.Gamepad}"
-                       Label="{x:Static lang:Strings.ControlsAndLayout}"
-                       Detail="{x:Static lang:Strings.ControlsAndLayoutDetail}"
-                       Command="{Binding Controls.Open}" />
 
         <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.TroubleshootingHeading}"
                    Margin="4,12,0,10" />

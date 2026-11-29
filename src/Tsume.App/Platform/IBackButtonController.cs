@@ -36,9 +36,7 @@ public static class BackButtonControllers
 
     public static IReadOnlyList<BackButtonKey> KeysFor(BackButtonsProfile? profile) => profile?.Protocol switch
     {
-        BackButtonsProfile.MsiHidV1 => profile.EffectiveVendorIds.Contains(ClawController.MsiVendorId)
-            ? BackButtonKey.All
-            : BackButtonKey.AllWithoutF22,
+        BackButtonsProfile.MsiHidV1 => BackButtonKey.All,
         _ => [BackButtonKey.Unbound],
     };
 }
