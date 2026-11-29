@@ -47,6 +47,7 @@ public static class Strings
     public static string FanSpeed(int rpm) => Fill(Find(), rpm.ToString("N0", CultureInfo.CurrentCulture));
 
     public static string RefreshRate => Find();
+    public static string Resolution => Find();
     public static string Fans => Find();
     public static string FansSettingsDetail => Find();
     public static string FanAuto => Find();
@@ -98,6 +99,9 @@ public static class Strings
 
     /// <summary>"120 Hz"</summary>
     public static string RefreshRateValue(int hertz) => Fill(Find(), hertz);
+
+    /// <summary>"1200p"</summary>
+    public static string ResolutionValue(int height) => Fill(Find(), height);
 
     public static string Settings => Find();
     public static string Power => Find();

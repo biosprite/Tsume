@@ -4,6 +4,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Microsoft.Win32;
 using Tsume.App.Input;
 using Tsume.App.Platform.Interop;
 using Tsume.App.Theme;
@@ -76,8 +77,13 @@ public partial class OverlayWindow
             HideFromAltTab();
             SeeThrough.Apply(this);
         };
-        Closed += (_, _) => StopKeyboardAvoidance();
+        Closed += (_, _) =>
+        {
+            StopKeyboardAvoidance();
+            SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
+        };
         Deactivated += (_, _) => OnWindowDeactivated();
+        SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
         _settling.Tick += (_, _) => HoldTheFront();
         _awaitingRelease.Tick += (_, _) => OnAwaitingReleaseTick();
         _keyboardAvoidance.Tick += (_, _) => SyncKeyboardAvoidance();
@@ -87,6 +93,35 @@ public partial class OverlayWindow
         panel.Settings.Controls.PropertyChanged += OnControlsChanged;
         Controls.StepOut.LetFocusLeave(Sections);   // down to Settings and Power
         Controls.SmoothScroll.Follow((System.Windows.Controls.ScrollViewer)Sections.Parent);
+    }
+
+    private void OnDisplaySettingsChanged(object? sender, EventArgs e) =>
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (!IsOpen) return;
+            RepositionAfterDisplayChange();
+            _panel.Actions.Refresh();
+        });
+
+    protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+    {
+        base.OnDpiChanged(oldDpi, newDpi);
+        if (!IsOpen) return;
+
+        // HwndSource applies Windows' WM_DPICHANGED suggested rect after OnDpiChanged returns,
+        // so re-anchor immediately after the message finishes processing.
+        Dispatcher.BeginInvoke(DispatcherPriority.Send, () =>
+        {
+            if (!IsOpen) return;
+            RepositionAfterDisplayChange();
+        });
+    }
+
+    private void RepositionAfterDisplayChange()
+    {
+        if (_yieldToKeyboard) ClearKeyboardAvoidance(restoreHeight: false);
+        PlaceOnScreen();
+        if (_yieldToKeyboard) SyncKeyboardAvoidance();
     }
 
     private void OnWindowDeactivated()
@@ -567,24 +602,46 @@ public partial class OverlayWindow
     /// </summary>
     private void PlaceOnScreen()
     {
-        var height = ScreenHeight();
-        var width = ScreenWidth();
-        if (height <= 0 || width <= 0) return;
+        var screenWidthPx = User32.GetSystemMetrics(User32.SM_CXSCREEN);
+        var screenHeightPx = User32.GetSystemMetrics(User32.SM_CYSCREEN);
+        if (screenWidthPx <= 0 || screenHeightPx <= 0) return;
+
+        var dpi = VisualTreeHelper.GetDpi(this);
+        if (dpi.DpiScaleX <= 0 || dpi.DpiScaleY <= 0) return;
+
+        var width = screenWidthPx / dpi.DpiScaleX;
+        var height = screenHeightPx / dpi.DpiScaleY;
 
         Height = height;
-        FitTo(Height);
+        FitTo(height);
 
         // Leave 24 design units on the inner edge for the drop shadow and 12 on the screen edge.
         Stage.Margin = IsRightSide ? new Thickness(24, 12, 12, 12) : new Thickness(12, 12, 24, 12);
         Left = IsRightSide ? Math.Max(0, width - Width) : 0;
         Top = 0;
-    }
 
-    /// <summary>
-    /// The primary screen's width in this window's units, reflecting the current DPI scaling.
-    /// </summary>
-    private double ScreenWidth() =>
-        User32.GetSystemMetrics(User32.SM_CXSCREEN) / VisualTreeHelper.GetDpi(this).DpiScaleX;
+        // When two resolution/DPI pairs produce the same logical DIPs (e.g. 1920x1200 @ 150% and
+        // 1280x800 @ 100% are both 1280x800 DIPs), WPF treats unchanged Left/Top/Width/Height
+        // assignments as no-ops even if Windows moved the HWND during the mode switch. Enforce
+        // the exact physical pixel bounds directly when the HWND already exists.
+        var handle = new WindowInteropHelper(this).Handle;
+        if (handle != 0)
+        {
+            var physHeight = screenHeightPx;
+            var physWidth = (int)Math.Round(DesignWidth * (screenHeightPx / DesignHeight));
+            var physLeft = IsRightSide ? Math.Max(0, screenWidthPx - physWidth) : 0;
+            if (!User32.GetWindowRect(handle, out var rect)
+                || rect.Left != physLeft
+                || rect.Top != 0
+                || rect.Right - rect.Left != physWidth
+                || rect.Bottom - rect.Top != physHeight)
+            {
+                User32.SetWindowPos(
+                    handle, 0, physLeft, 0, physWidth, physHeight,
+                    User32.SWP_NOZORDER | User32.SWP_NOACTIVATE);
+            }
+        }
+    }
 
     /// <summary>
     /// The primary screen's height in this window's units. Not SystemParameters.PrimaryScreenHeight:

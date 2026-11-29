@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
+using Microsoft.Win32;
 using Tsume.App.Language;
 using Tsume.App.Mvvm;
 using Tsume.App.Platform;
@@ -13,11 +14,53 @@ namespace Tsume.App.ViewModels;
 public sealed class ActionsViewModel : Observable
 {
     private readonly Dictionary<MainTileId, MainTileViewModel> _catalog = [];
+    private readonly Func<IReadOnlyList<DisplayResolution>> _availableResolutions;
+    private readonly Func<DisplayResolution> _currentResolution;
+    private readonly Func<DisplayResolution, bool> _setResolution;
+    private readonly Func<int> _currentRefreshRate;
+    private readonly Func<CancellationToken, Task>? _waitForDisplayChange;
+    private readonly TimeSpan _coalesceDelay;
+
+    private DisplayResolution? _pendingResolution;
+    private DisplayResolution _appliedResolution;
+    private CancellationTokenSource? _coalesceCts;
+    private bool _isApplyingResolution;
+
+    private static readonly TimeSpan DefaultCoalesceDelay = TimeSpan.FromMilliseconds(350);
+    private static readonly TimeSpan DisplayChangeWaitTimeout = TimeSpan.FromMilliseconds(1500);
+    private static readonly TimeSpan DisplayChangeSettleDelay = TimeSpan.FromMilliseconds(180);
 
     /// <param name="dismiss">Closes the panel and completes once it is fully off screen.</param>
     public ActionsViewModel(Func<Task> dismiss)
+        : this(
+            dismiss,
+            DisplayMode.AvailableResolutions,
+            DisplayMode.CurrentResolution,
+            DisplayMode.SetResolution,
+            DisplayMode.CurrentRefreshRate,
+            waitForDisplayChange: null,
+            DefaultCoalesceDelay)
     {
+    }
+
+    internal ActionsViewModel(
+        Func<Task> dismiss,
+        Func<IReadOnlyList<DisplayResolution>> availableResolutions,
+        Func<DisplayResolution> currentResolution,
+        Func<DisplayResolution, bool> setResolution,
+        Func<int> currentRefreshRate,
+        Func<CancellationToken, Task>? waitForDisplayChange,
+        TimeSpan coalesceDelay)
+    {
+        _availableResolutions = availableResolutions;
+        _currentResolution = currentResolution;
+        _setResolution = setResolution;
+        _currentRefreshRate = currentRefreshRate;
+        _waitForDisplayChange = waitForDisplayChange;
+        _coalesceDelay = coalesceDelay;
+
         CycleRefreshRate = new Command(NextRefreshRate);
+        CycleResolution  = new Command(NextResolution);
 
         // These act on whatever is behind the panel, so the panel leaves first.
         Screenshot      = new AsyncCommand(async () => { await dismiss(); QuickActions.Screenshot(); });
@@ -29,6 +72,7 @@ public sealed class ActionsViewModel : Observable
     }
 
     public ICommand CycleRefreshRate { get; }
+    public ICommand CycleResolution { get; }
     public ICommand Screenshot { get; }
     public ICommand Keyboard { get; }
     public ICommand TaskManager { get; }
@@ -63,7 +107,37 @@ public sealed class ActionsViewModel : Observable
 
     public bool IsHighRefreshRate => RefreshRate > 60;
 
-    public void Refresh() => RefreshRate = DisplayMode.CurrentRefreshRate();
+    public DisplayResolution Resolution
+    {
+        get;
+        private set
+        {
+            if (!Set(ref field, value)) return;
+            Notify(nameof(ResolutionDetail));
+            Notify(nameof(IsNativeResolution));
+        }
+    }
+
+    private DisplayResolution _nativeResolution;
+
+    public string ResolutionDetail => Resolution.IsValid
+        ? Strings.ResolutionValue(Math.Min(Resolution.Width, Resolution.Height))
+        : "";
+
+    public bool IsNativeResolution => Resolution.IsValid
+        && _nativeResolution.IsValid
+        && Resolution.PixelCount >= _nativeResolution.PixelCount;
+
+    public void Refresh()
+    {
+        RefreshRate = _currentRefreshRate();
+        var native = DisplayMode.NativeResolution();
+        var nativeChanged = native != _nativeResolution;
+        _nativeResolution = native;
+        if (!_isApplyingResolution && _pendingResolution is null)
+            Resolution = _currentResolution();
+        if (nativeChanged) Notify(nameof(IsNativeResolution));
+    }
 
     /// <summary>Builds the catalog of all main-screen tiles and binds their live states.</summary>
     public void InitializeTiles(
@@ -80,6 +154,10 @@ public sealed class ActionsViewModel : Observable
         Add(MainTileId.RefreshRate, Glyphs.RefreshRate, Strings.RefreshRate, CycleRefreshRate)
             .Watch(this, detail: () => RefreshRateDetail, isOn: () => IsHighRefreshRate,
                 propertyNames: [nameof(RefreshRateDetail), nameof(IsHighRefreshRate)]);
+
+        Add(MainTileId.Resolution, Glyphs.Resolution, Strings.Resolution, CycleResolution)
+            .Watch(this, detail: () => ResolutionDetail, isOn: () => IsNativeResolution,
+                propertyNames: [nameof(ResolutionDetail), nameof(IsNativeResolution)]);
 
         Add(MainTileId.Fans, Glyphs.Fan, Strings.Fans, performance.CycleFanMode)
             .Watch(performance, detail: () => performance.FanDetail, isOn: () => performance.IsFanActive,
@@ -169,6 +247,115 @@ public sealed class ActionsViewModel : Observable
 
         var next = rates.FirstOrDefault(rate => rate > RefreshRate, rates[0]);
         if (DisplayMode.SetRefreshRate(next)) RefreshRate = next;
+    }
+
+    /// <summary>
+    /// Steps through the curated gaming resolutions for this display, coalescing rapid taps into a single
+    /// mode switch and ignoring new requests while Windows is still applying the current switch.
+    /// </summary>
+    private void NextResolution()
+    {
+        if (_isApplyingResolution) return;
+
+        var resolutions = _availableResolutions();
+        if (resolutions.Count < 2) return;
+
+        DisplayResolution baseResolution;
+        if (_pendingResolution is { } pending)
+        {
+            baseResolution = pending;
+        }
+        else
+        {
+            _appliedResolution = Resolution.IsValid ? Resolution : _currentResolution();
+            baseResolution = _appliedResolution;
+        }
+
+        var next = DisplayMode.NextResolution(baseResolution, resolutions);
+        if (next == baseResolution) return;
+
+        _coalesceCts?.Cancel();
+        _coalesceCts?.Dispose();
+        _coalesceCts = null;
+
+        if (next == _appliedResolution)
+        {
+            _pendingResolution = null;
+            Resolution = _appliedResolution;
+            return;
+        }
+
+        _pendingResolution = next;
+        Resolution = next;
+
+        var cts = new CancellationTokenSource();
+        _coalesceCts = cts;
+        _ = CoalesceAndApplyResolutionAsync(next, cts.Token);
+    }
+
+    private async Task CoalesceAndApplyResolutionAsync(DisplayResolution target, CancellationToken token)
+    {
+        try
+        {
+            if (_coalesceDelay > TimeSpan.Zero)
+                await Task.Delay(_coalesceDelay, token);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        if (token.IsCancellationRequested || _isApplyingResolution) return;
+
+        _coalesceCts?.Dispose();
+        _coalesceCts = null;
+        _pendingResolution = null;
+        _isApplyingResolution = true;
+
+        try
+        {
+            var displayChanged = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            EventHandler onChanged = (_, _) => displayChanged.TrySetResult(true);
+
+            var useSystemEvents = _waitForDisplayChange is null;
+            if (useSystemEvents) SystemEvents.DisplaySettingsChanged += onChanged;
+
+            try
+            {
+                var applied = await Task.Run(() => _setResolution(target), CancellationToken.None);
+                if (applied)
+                {
+                    if (useSystemEvents)
+                    {
+                        var finished = await Task.WhenAny(
+                            displayChanged.Task,
+                            Task.Delay(DisplayChangeWaitTimeout, CancellationToken.None));
+                        if (finished == displayChanged.Task)
+                            await Task.Delay(DisplayChangeSettleDelay, CancellationToken.None);
+                    }
+                    else
+                    {
+                        await _waitForDisplayChange!(CancellationToken.None);
+                    }
+                }
+            }
+            finally
+            {
+                if (useSystemEvents) SystemEvents.DisplaySettingsChanged -= onChanged;
+            }
+        }
+        catch (Exception error)
+        {
+            AsyncCommand.LogError(error);
+        }
+        finally
+        {
+            _isApplyingResolution = false;
+            var actual = _currentResolution();
+            if (actual.IsValid) Resolution = actual;
+            else if (_appliedResolution.IsValid) Resolution = _appliedResolution;
+            RefreshRate = _currentRefreshRate();
+        }
     }
 }
 

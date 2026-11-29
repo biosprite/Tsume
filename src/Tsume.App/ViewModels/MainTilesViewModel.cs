@@ -21,12 +21,12 @@ public sealed class MainTilesViewModel : LayerViewModel
     private static readonly MainTileId[] DefaultActiveOrder =
     [
         MainTileId.RefreshRate,
+        MainTileId.Resolution,
         MainTileId.Fans,
         MainTileId.Lighting,
         MainTileId.Controller,
         MainTileId.Keyboard,
         MainTileId.Screenshot,
-        MainTileId.TaskManager,
         MainTileId.Desktop,
         MainTileId.OptiScaler,
         MainTileId.Rtss,
@@ -35,6 +35,7 @@ public sealed class MainTilesViewModel : LayerViewModel
     private static readonly MainTileId[] CatalogOrder =
     [
         MainTileId.RefreshRate,
+        MainTileId.Resolution,
         MainTileId.Fans,
         MainTileId.Lighting,
         MainTileId.Controller,
@@ -207,6 +208,7 @@ public sealed class MainTilesViewModel : LayerViewModel
     private void BuildCatalog()
     {
         Register(MainTileId.RefreshRate, Glyphs.RefreshRate, Strings.RefreshRate);
+        Register(MainTileId.Resolution, Glyphs.Resolution, Strings.Resolution);
         Register(MainTileId.Fans, Glyphs.Fan, Strings.Fans);
         Register(MainTileId.Lighting, Glyphs.Lighting, Strings.Lighting);
         Register(MainTileId.Controller, Glyphs.Gamepad, Strings.Controller);

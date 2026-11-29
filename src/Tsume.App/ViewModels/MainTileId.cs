@@ -4,6 +4,7 @@ namespace Tsume.App.ViewModels;
 public enum MainTileId
 {
     RefreshRate,
+    Resolution,
     Fans,
     Lighting,
     Controller,

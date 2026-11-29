@@ -13,6 +13,7 @@ public static class Glyphs
     public const string Boost       = "";   // flag
 
     public const string RefreshRate = "";   // speedometer
+    public const string Resolution  = "\uE799";   // aspect ratio / display resolution
     public const string Fan         = "";   // snowflake
     public const string Keyboard    = "";
     public const string Screenshot  = "";   // camera

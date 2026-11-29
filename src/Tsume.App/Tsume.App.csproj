@@ -31,6 +31,10 @@
     <PackageReference Include="System.Management" Version="10.0.14" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Tsume.Tests" />
+  </ItemGroup>
+
   <ItemGroup Label="RTSS overlay layouts">
     <!-- Combined Essential Dark overlay (realHfde, MIT) + stitched atlas (all 4 levels) drawn by RTSS OverlayEditor. -->
     <None Include="Overlays\Essential\LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

@@ -20,6 +20,7 @@ internal static partial class User32
     public const nint HWND_TOPMOST = -1;
     public const uint SWP_NOSIZE = 0x0001;
     public const uint SWP_NOMOVE = 0x0002;
+    public const uint SWP_NOZORDER = 0x0004;
     public const uint SWP_NOACTIVATE = 0x0010;
 
     [LibraryImport("user32.dll")]
@@ -236,6 +237,8 @@ internal static partial class User32
     }
 
     public const int ENUM_CURRENT_SETTINGS = -1;
+    public const uint DM_PELSWIDTH = 0x0008_0000;
+    public const uint DM_PELSHEIGHT = 0x0010_0000;
     public const uint DM_DISPLAYFREQUENCY = 0x0040_0000;
     public const uint CDS_UPDATEREGISTRY = 0x0000_0001;
     public const int DISP_CHANGE_SUCCESSFUL = 0;
@@ -276,6 +279,26 @@ internal static partial class User32
 
         public static DEVMODE Create() => new() { Size = (ushort)Marshal.SizeOf<DEVMODE>() };
     }
+
+    public const uint DISPLAY_DEVICE_ATTACHED_TO_DESKTOP = 0x0000_0001;
+    public const uint DISPLAY_DEVICE_PRIMARY_DEVICE = 0x0000_0004;
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    public struct DISPLAY_DEVICE
+    {
+        public uint Size;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceString;
+        public uint StateFlags;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceID;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceKey;
+
+        public static DISPLAY_DEVICE Create() => new() { Size = (uint)Marshal.SizeOf<DISPLAY_DEVICE>() };
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "EnumDisplayDevicesW")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool EnumDisplayDevices(string? device, uint devNum, ref DISPLAY_DEVICE displayDevice, uint flags);
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "EnumDisplaySettingsW")]
     [return: MarshalAs(UnmanagedType.Bool)]

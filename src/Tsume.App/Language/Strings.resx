@@ -83,6 +83,11 @@
     <value>{0} Hz</value>
     <comment>{0} = refresh rate</comment>
   </data>
+  <data name="Resolution" xml:space="preserve"><value>Resolution</value></data>
+  <data name="ResolutionValue" xml:space="preserve">
+    <value>{0}p</value>
+    <comment>{0} = vertical resolution in pixels (e.g. 800, 1080, 1200)</comment>
+  </data>
   <data name="Fans" xml:space="preserve"><value>Fans</value></data>
   <data name="FansSettingsDetail" xml:space="preserve"><value>Fan modes and custom curves</value></data>
   <data name="FanAuto" xml:space="preserve"><value>Auto</value></data>
