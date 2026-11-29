@@ -127,12 +127,15 @@ public sealed class BackButtonEditor : Observable
     public BackButtonDefinition Definition { get; }
     public string Title => Definition.Label;
     public string Subtitle => Definition.Subtitle;
+    public string? PromptResourceKey => Theme.InputPrompts.ForBackButtonId(Definition.Id);
     public IReadOnlyList<BackButtonKey> AvailableKeys { get; }
     public int MaxKeys { get; }
 
     public ObservableCollection<KeySlotViewModel> Slots { get; } = [];
 
     public ICommand AddKey { get; }
+
+    public IReadOnlyList<byte> BoundKeys { get; private set => Set(ref field, value); } = [];
 
     public string Summary { get; private set => Set(ref field, value); } = Strings.BackButtonUnbound;
 
@@ -210,6 +213,7 @@ public sealed class BackButtonEditor : Observable
             Slots[i].Number = i + 1;
 
         var binding = CurrentBinding();
+        BoundKeys = binding.Keys;
         Summary = binding.FormatSummary(Strings.BackButtonUnbound, Strings.BackButtonMacro, MaxKeys);
 
         var hasAnyKey = Slots.Any(slot => slot.SelectedKey.Code != BackButtonKey.UnboundCode);

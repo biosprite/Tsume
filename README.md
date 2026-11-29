@@ -136,4 +136,7 @@ Tsume is free software: you can redistribute it and/or modify it under the terms
 of the GNU General Public License, version 3, as published by the Free Software
 Foundation. It comes with no warranty. See [LICENSE](LICENSE).
 
+### Third-Party Assets
+- **Input Prompts (1.5A)** by [Kenney](https://www.kenney.nl), used under the Creative Commons Zero (CC0 1.0) license. See [src/Tsume.App/Assets/InputPrompts/LICENSE.txt](src/Tsume.App/Assets/InputPrompts/LICENSE.txt).
+
 *Tsume is developed with the assistance of AI.*

@@ -15,6 +15,8 @@
         <TextBlock DockPanel.Dock="Right" Style="{StaticResource Text.Caption}" FontSize="11"
                    Foreground="{DynamicResource Text.Faint}" VerticalAlignment="Center"
                    Margin="8,0,0,0" Text="{Binding Category}" />
+        <controls:InputPromptIcon DockPanel.Dock="Left" KeyCode="{Binding Code}" Size="21"
+                                  Margin="0,0,8,0" VerticalAlignment="Center" />
         <TextBlock Style="{StaticResource Text.Body}" VerticalAlignment="Center"
                    Text="{Binding Name}" />
       </DockPanel>
@@ -26,12 +28,19 @@
         <StackPanel>
 
           <DockPanel Margin="0,0,0,10">
-            <Border DockPanel.Dock="Right" Padding="9,3" CornerRadius="8"
+            <Border DockPanel.Dock="Right" Padding="8,3" CornerRadius="8"
                     Background="{DynamicResource Surface.Hover}" VerticalAlignment="Center"
-                    MaxWidth="210">
-              <TextBlock Style="{StaticResource Text.Caption}" FontSize="11"
-                         Foreground="{DynamicResource Text}" Text="{Binding Summary}" />
+                    MaxWidth="210" ToolTip="{Binding Summary}">
+              <controls:KeyChordDisplay Keys="{Binding BoundKeys}"
+                                        FallbackText="{Binding Summary}"
+                                        IconSize="18"
+                                        AutomationProperties.Name="{Binding Summary}" />
             </Border>
+
+            <controls:InputPromptIcon DockPanel.Dock="Left"
+                                      ResourceKey="{Binding PromptResourceKey}"
+                                      Size="24" Margin="0,0,10,0"
+                                      VerticalAlignment="Center" />
 
             <StackPanel VerticalAlignment="Center">
               <TextBlock Style="{StaticResource Text.Body}" FontWeight="SemiBold" Text="{Binding Title}" />
@@ -146,10 +155,19 @@
               <DockPanel Margin="0,0,0,10">
                 <TextBlock DockPanel.Dock="Left" Style="{StaticResource Text.Icon}" FontSize="20" Width="22"
                            TextAlignment="Center" VerticalAlignment="Center"
-                           Text="{x:Static theme:Glyphs.Buttons}" />
+                           Text="{x:Static theme:Glyphs.Buttons}"
+                           Visibility="{Binding OemButtonTextVisibility}" />
+
+                <controls:InputPromptIcon DockPanel.Dock="Left"
+                                          ResourceKey="{Binding OemButtonPromptKey}"
+                                          Size="26" Margin="-2,0,-2,0"
+                                          VerticalAlignment="Center"
+                                          ToolTip="{Binding OemButtonLabel}"
+                                          AutomationProperties.Name="{Binding OemButtonLabel}" />
 
                 <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                  <TextBlock Style="{StaticResource Text.Body}" Text="{Binding OemButtonLabel}" />
+                  <TextBlock Style="{StaticResource Text.Body}" Text="{Binding OemButtonLabel}"
+                             Visibility="{Binding OemButtonTextVisibility}" />
                   <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
                              Text="{Binding OemButtonDetail}" Margin="0,2,0,0" />
                 </StackPanel>

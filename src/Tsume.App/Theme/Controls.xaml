@@ -307,6 +307,26 @@
     </Setter>
   </Style>
 
+  <Style TargetType="controls:InputPromptIcon">
+    <Setter Property="Foreground" Value="{DynamicResource Text}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Style.Triggers>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="HasGraphic" Value="False" />
+          <Condition Property="CollapseWhenEmpty" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style TargetType="controls:KeyChordDisplay">
+    <Setter Property="Foreground" Value="{DynamicResource Text}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
   <Style TargetType="controls:Tile">
     <Setter Property="Height" Value="78" />
     <Setter Property="Margin" Value="4" />
@@ -741,6 +761,8 @@
                 <TextBlock x:Name="PillText" Style="{StaticResource Text.Caption}" FontSize="11"
                            Foreground="{DynamicResource Text.Faint}" Padding="9,3"
                            Text="{TemplateBinding Detail}" />
+                <ContentPresenter x:Name="PillContent" Margin="8,3" VerticalAlignment="Center"
+                                  HorizontalAlignment="Center" Visibility="Collapsed" />
               </Grid>
 
               <Grid DockPanel.Dock="Left" VerticalAlignment="Center" Width="22">
@@ -760,6 +782,11 @@
           </Grid>
 
           <ControlTemplate.Triggers>
+            <Trigger Property="HasContent" Value="True">
+              <Setter TargetName="PillText" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="PillContent" Property="Visibility" Value="Visible" />
+            </Trigger>
+
             <Trigger Property="IsMouseOver" Value="True">
               <Setter TargetName="Face" Property="Background" Value="{DynamicResource Surface.Hover}" />
             </Trigger>

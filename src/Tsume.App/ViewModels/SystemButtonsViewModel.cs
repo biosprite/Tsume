@@ -125,10 +125,25 @@ public sealed class SystemButtonsViewModel : LayerViewModel, IDisposable
 
     public string OemButtonLabel => OemButtonLabelFor(_controls);
 
+    public string? OemButtonPromptKey => OemButtonPromptKeyFor(_controls);
+
+    public Visibility OemButtonLogoVisibility =>
+        OemButtonPromptKey is not null ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility OemButtonTextVisibility =>
+        OemButtonPromptKey is null ? Visibility.Visible : Visibility.Collapsed;
+
     public static string OemButtonLabelFor(ControlsProfile? controls) =>
         controls?.EffectiveOemSoftware == OemSoftwareKind.AcerPredatorSense
             ? Strings.OemButton
             : controls?.OemButtonLabel ?? Strings.MButton;
+
+    public static string? OemButtonPromptKeyFor(ControlsProfile? controls) =>
+        controls?.EffectiveOemSoftware == OemSoftwareKind.AcerPredatorSense
+            ? Theme.InputPrompts.AcerPredatorOem
+            : string.Equals(OemButtonLabelFor(controls), Strings.MButton, StringComparison.Ordinal)
+                ? Theme.InputPrompts.MsiClawM
+                : null;
 
     public ObservableCollection<HardwareButtonOption> GameBarOptions { get; }
 
@@ -375,6 +390,7 @@ public sealed class SystemButtonsViewModel : LayerViewModel, IDisposable
         var backChanged = previousBack is null ? nextBack is not null : nextBack is null || !previousBack.Matches(nextBack);
 
         _controls = next;
+        Theme.InputPrompts.ActiveOemButtonPromptKey = OemButtonPromptKeyFor(next) ?? Theme.InputPrompts.MsiClawM;
 
         if (backChanged)
         {
@@ -396,6 +412,9 @@ public sealed class SystemButtonsViewModel : LayerViewModel, IDisposable
         Notify(nameof(OemButtonVisibility));
         Notify(nameof(GameBarButtonLabel));
         Notify(nameof(OemButtonLabel));
+        Notify(nameof(OemButtonPromptKey));
+        Notify(nameof(OemButtonLogoVisibility));
+        Notify(nameof(OemButtonTextVisibility));
         Notify(nameof(GameBarDetail));
         Notify(nameof(OemButtonDetail));
         Notify(nameof(BackButtonsVisibility));

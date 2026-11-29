@@ -43,4 +43,10 @@
     <None Include="Overlays\Essential\essential_tsume_atlas.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup Label="Input prompt SVGs">
+    <!-- Input Prompts (1.5A) by Kenney (www.kenney.nl), licensed under CC0 1.0. -->
+    <EmbeddedResource Include="Assets\InputPrompts\**\*.svg" />
+    <None Include="Assets\InputPrompts\LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

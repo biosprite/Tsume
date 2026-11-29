@@ -442,6 +442,8 @@ public sealed class DedicatedActionEditor : Observable
 
     public bool IsBound { get; private set => Set(ref field, value); }
 
+    public IReadOnlyList<byte> BoundKeys { get; private set => Set(ref field, value); } = [];
+
     public string Summary { get; private set => Set(ref field, value); } = Strings.BackButtonUnbound;
 
     public Visibility AddKeyVisibility { get; private set => Set(ref field, value); } = Visibility.Collapsed;
@@ -526,6 +528,7 @@ public sealed class DedicatedActionEditor : Observable
 
         var keys = CurrentKeys();
         IsBound = keys.Count > 0;
+        BoundKeys = keys;
         Summary = IsBound
             ? string.Join(" + ", keys.Select(code => DedicatedActionKeys.FromCode(code).Name))
             : Strings.BackButtonUnbound;
