@@ -5,7 +5,7 @@ The overlay layouts and atlas images in this folder are the **Essential** (Dark)
 [Huffdee RTSS Overlays and Rainmeter Skins](https://github.com/realHfde/Huffdee-RTSS-Overlays-and-Rainmeter-Skins),
 used under the MIT License (see `LICENSE` in this folder).
 
-Tsume merges all four Dark layouts into a single combined OverlayEditor layout
+Tsume merges all five Dark layouts into a single combined OverlayEditor layout
 (`essential_tsume.ovl`) with one stitched atlas (`essential_tsume_atlas.png`) via
 `tools/build-overlays.ps1`. RTSS's OverlayEditor plugin draws the layout and reads most sensors
 through its built-in HAL, while Tsume publishes the active level (`TSUME_OVERLAY_LEVEL`), position
@@ -20,10 +20,11 @@ exits.
 | 2 — Bar     | `essential_sleek`                |
 | 3 — Detail  | `essential_sleek_compact`        |
 | 4 — Full    | `essential_performance_overlay`  |
+| 5 — Line    | Thin single-line strip (built from Essential Sleek Compact panel; no rings) |
 
-The stitched atlas is `1943×1804`, leaving `244 px` of vertical headroom inside RTSS's shared
+The stitched atlas is `1943×1764`, leaving `284 px` of vertical headroom inside RTSS's shared
 `2048×2048` Raster 3D font+atlas texture so font charsets are never overwritten, and stays well
-within OverlayEditor's 256-layer limit (`84` layers).
+within OverlayEditor's 256-layer limit (`95` layers).
 
 ## Changes from the originals
 
@@ -38,7 +39,7 @@ within OverlayEditor's 256-layer limit (`84` layers).
   damped `HAL/Timer` EMA smoothing) while `OverlayEditor` runs at `1000 ms` for crisp FPS,
   frametime, and CPU/GPU usage graphs and Tsume feeds temperature, power, CPU clock, and GPU VRAM
   every `2000 ms` via `AIDA64_SensorValues`, gate each level's layers with `VisibilitySource` on
-  `TSUME_OVERLAY_LEVEL` (`x == 1..4`), compute live rolling `1% low` and `0.1% low` from RTSS's
+  `TSUME_OVERLAY_LEVEL` (`x == 1..5`), compute live rolling `1% low` and `0.1% low` from RTSS's
   1,024-frame `Frametime` ring buffer (refreshed every 1 s, no benchmark hotkey needed), and add
   AIDA64 fallbacks for temperature, CPU/GPU power, and CPU clock when OverlayEditor's HAL reports
   them blank.

@@ -13,7 +13,7 @@ namespace Tsume.App.Platform.Rtss;
 
 /// <summary>
 /// Drives Tsume's RTSS overlay through RTSS's own OverlayEditor plugin using one combined Essential Dark layout
-/// (realHfde, MIT) covering all four levels. OverlayEditor stays enabled while
+/// (realHfde, MIT) covering all five levels. OverlayEditor stays enabled while
 /// <see cref="RtssSettings.UseTsumeOverlay"/> is on; switching levels (including Off) and repositioning both
 /// update <c>AIDA64_SensorValues</c> live with no helper call and no RTSS restart.
 /// Only toggling Tsume's overlay on/off (or an install upgrade) updates <c>OverlayEditor.cfg</c>, and any
@@ -655,7 +655,7 @@ public sealed class RtssOverlayService : IDisposable
             _hooks.SetOsdVisible(true);
         }
 
-        if (level >= RtssOverlayLevel.Bar || !published)
+        if (NeedsTelemetry(level) || !published)
         {
             StartTelemetryLoop();
         }
@@ -665,6 +665,9 @@ public sealed class RtssOverlayService : IDisposable
             _energy.Reset();
         }
     }
+
+    private static bool NeedsTelemetry(RtssOverlayLevel level) =>
+        level is not (RtssOverlayLevel.Off or RtssOverlayLevel.Fps);
 
     private (int WarnC, int HotC) CurrentTempThresholds()
     {
@@ -707,14 +710,14 @@ public sealed class RtssOverlayService : IDisposable
         try
         {
             while (!cancel.IsCancellationRequested && IsOverlayVisibleWanted
-                && (_settings.Level >= RtssOverlayLevel.Bar || !_aida.IsOwned))
+                && (NeedsTelemetry(_settings.Level) || !_aida.IsOwned))
             {
                 try
                 {
                     var level = _settings.Level;
                     if (level == RtssOverlayLevel.Off) break;
 
-                    if (level < RtssOverlayLevel.Bar)
+                    if (!NeedsTelemetry(level))
                     {
                         // FPS-only mode needs no sensor polling; just retry claiming AIDA64_SensorValues until owned.
                         var (fpsSw, fpsSh) = GetFramePixels();
@@ -844,7 +847,7 @@ public sealed class RtssOverlayService : IDisposable
             // A level change that arrived while this loop was on its way out found it still registered and
             // started nothing, so start the loop it wanted.
             if (endedItself && IsOverlayVisibleWanted
-                && (_settings.Level >= RtssOverlayLevel.Bar || !_aida.IsOwned))
+                && (NeedsTelemetry(_settings.Level) || !_aida.IsOwned))
             {
                 StartTelemetryLoop();
             }

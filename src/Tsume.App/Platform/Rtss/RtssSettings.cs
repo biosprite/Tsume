@@ -11,6 +11,7 @@ public enum RtssOverlayLevel
     Bar = 2,
     Detailed = 3,
     Full = 4,
+    Line = 5,
 }
 
 /// <summary>Screen anchor preset (or free-dragged custom position) for an individual FPS overlay level.</summary>
@@ -38,7 +39,7 @@ public sealed record RtssOverlayPlacement(
     double? CustomX = null,
     double? CustomY = null);
 
-/// <summary>Pixel dimensions and screen-space alignment math for Tsume's four Essential overlay levels.</summary>
+/// <summary>Pixel dimensions and screen-space alignment math for Tsume's five Essential overlay levels.</summary>
 public static class RtssOverlayMetrics
 {
     public const int EdgeMargin = 24;
@@ -47,6 +48,7 @@ public static class RtssOverlayMetrics
     public static (int Width, int Height) GetSize(RtssOverlayLevel level) => level switch
     {
         RtssOverlayLevel.Fps      => (72, 72),
+        RtssOverlayLevel.Line     => (942, 48),
         RtssOverlayLevel.Bar      => (452, 72),
         RtssOverlayLevel.Detailed => (686, 93),
         RtssOverlayLevel.Full     => (225, 464),

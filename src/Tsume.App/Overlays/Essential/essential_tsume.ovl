@@ -12,9 +12,9 @@ LockUserSettings=1
 EmbeddedImage=essential_tsume_atlas.png
 PingAddr=127.0.0.1
 [General]
-Sources=81
+Sources=95
 Tables=0
-Layers=80
+Layers=95
 [Source0]
 Name=Tsume level 1 visible
 Units=
@@ -44,538 +44,636 @@ Formula=x == 4
 Provider=AIDA
 ID=TSUME_OVERLAY_LEVEL
 [Source4]
+Name=Tsume level 5 visible
+Units=
+Format=%.0f
+Formula=x == 5
+Provider=AIDA
+ID=TSUME_OVERLAY_LEVEL
+[Source5]
 Name=CPU temperature
 Units=°C
 Format=
 Formula=
 Provider=AIDA
 ID=TSUME_CPU_TEMP
-[Source5]
+[Source6]
 Name=CPU power
 Units=W
 Format=
 Formula=
 Provider=AIDA
 ID=TSUME_CPU_POWER
-[Source6]
+[Source7]
 Name=CPU clock
 Units=GHz
 Format=%.2f
 Formula=x / 1000
 Provider=AIDA
 ID=TSUME_CPU_CLOCK
-[Source7]
+[Source8]
 Name=GPU1 power
 Units=W
 Format=
 Formula=
 Provider=AIDA
 ID=TSUME_GPU_POWER
-[Source8]
+[Source9]
 Name=GPU1 memory usage
 Units=GB
 Format=%.1f
 Formula=x / 1024
 Provider=AIDA
 ID=TSUME_GPU_VRAM
-[Source9]
+[Source10]
 Name=Temp warn threshold
 Units=°C
 Format=%.0f
 Formula=validate(x) ? x : 75
 Provider=AIDA
 ID=TSUME_TEMP_WARN
-[Source10]
+[Source11]
 Name=Temp hot threshold
 Units=°C
 Format=%.0f
 Formula=validate(x) ? x : 85
 Provider=AIDA
 ID=TSUME_TEMP_HOT
-[Source11]
+[Source12]
 Name=Temperature tier
 Units=
 Format=%.0f
 Formula=validate("CPU temperature") ? ("CPU temperature" >= "Temp hot threshold" ? 2 : ("CPU temperature" >= "Temp warn threshold" ? 1 : 0)) : 0
 Provider=AIDA
 ID=TSUME_OVERLAY_LEVEL
-[Source12]
+[Source13]
 Name=CPU usage
 Units=%
 Format=
 Formula=
 Provider=HAL
 ID=CPU usage
-[Source13]
+[Source14]
 Name=GPU1 usage
 Units=%
 Format=
 Formula=
 Provider=HAL
 ID=GPU1 usage
-[Source14]
+[Source15]
 Name=GPU clock
 Units=GHz
 Format=%.2f
 Formula=x / 1000
 Provider=HAL
 ID=GPU1 clock
-[Source15]
+[Source16]
 Name=RAM usage
 Units=GB
 Format=%.1f
 Formula=x / 1024
 Provider=HAL
 ID=RAM usage
-[Source16]
+[Source17]
 Name=Framerate 1 Low
 Units=FPS
 Format=%.0f
 Formula=1000 / percentile("Frametime", 99)
 Provider=HAL
 ID=Stub
-[Source17]
+[Source18]
 Name=Framerate 01 Low
 Units=FPS
 Format=%.0f
 Formula=1000 / percentile("Frametime", 99.9)
 Provider=HAL
 ID=Stub
-[Source18]
+[Source19]
 Name=CPU usage stage1
 Units=%
 Format=
 Formula=if(validate("CPU usage stage1"), "CPU usage stage1" + ("CPU usage" - "CPU usage stage1") * 0.38, "CPU usage")
 Provider=HAL
 ID=Timer
-[Source19]
+[Source20]
 Name=CPU usage smooth
 Units=%
 Format=
 Formula=if(validate("CPU usage smooth"), "CPU usage smooth" + ("CPU usage stage1" - "CPU usage smooth") * 0.38, "CPU usage")
 Provider=HAL
 ID=Timer
-[Source20]
+[Source21]
 Name=GPU1 usage stage1
 Units=%
 Format=
 Formula=if(validate("GPU1 usage stage1"), "GPU1 usage stage1" + ("GPU1 usage" - "GPU1 usage stage1") * 0.38, "GPU1 usage")
 Provider=HAL
 ID=Timer
-[Source21]
+[Source22]
 Name=GPU1 usage smooth
 Units=%
 Format=
 Formula=if(validate("GPU1 usage smooth"), "GPU1 usage smooth" + ("GPU1 usage stage1" - "GPU1 usage smooth") * 0.38, "GPU1 usage")
 Provider=HAL
 ID=Timer
-[Source22]
+[Source23]
 Name=PX_0
 Units=
 Format=%.0f
 Formula=validate(x) ? x : 24
 Provider=AIDA
 ID=TSUME_POS_X
-[Source23]
+[Source24]
 Name=PX_11
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 11
 Provider=AIDA
 ID=TSUME_POS_X
-[Source24]
+[Source25]
 Name=PX_12
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 12
 Provider=AIDA
 ID=TSUME_POS_X
-[Source25]
+[Source26]
 Name=PX_15
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 15
 Provider=AIDA
 ID=TSUME_POS_X
-[Source26]
+[Source27]
 Name=PX_16
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 16
 Provider=AIDA
 ID=TSUME_POS_X
-[Source27]
+[Source28]
+Name=PX_64
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 64
+Provider=AIDA
+ID=TSUME_POS_X
+[Source29]
 Name=PX_75
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 75
 Provider=AIDA
 ID=TSUME_POS_X
-[Source28]
+[Source30]
 Name=PX_91
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 91
 Provider=AIDA
 ID=TSUME_POS_X
-[Source29]
+[Source31]
 Name=PX_110
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 110
 Provider=AIDA
 ID=TSUME_POS_X
-[Source30]
+[Source32]
 Name=PX_115
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 115
 Provider=AIDA
 ID=TSUME_POS_X
-[Source31]
+[Source33]
 Name=PX_118
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 118
 Provider=AIDA
 ID=TSUME_POS_X
-[Source32]
+[Source34]
+Name=PX_124
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 124
+Provider=AIDA
+ID=TSUME_POS_X
+[Source35]
 Name=PX_156
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 156
 Provider=AIDA
 ID=TSUME_POS_X
-[Source33]
+[Source36]
 Name=PX_157
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 157
 Provider=AIDA
 ID=TSUME_POS_X
-[Source34]
+[Source37]
+Name=PX_183
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 183
+Provider=AIDA
+ID=TSUME_POS_X
+[Source38]
 Name=PX_220
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 220
 Provider=AIDA
 ID=TSUME_POS_X
-[Source35]
+[Source39]
+Name=PX_231
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 231
+Provider=AIDA
+ID=TSUME_POS_X
+[Source40]
 Name=PX_246
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 246
 Provider=AIDA
 ID=TSUME_POS_X
-[Source36]
+[Source41]
 Name=PX_311
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 311
 Provider=AIDA
 ID=TSUME_POS_X
-[Source37]
+[Source42]
 Name=PX_325
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 325
 Provider=AIDA
 ID=TSUME_POS_X
-[Source38]
+[Source43]
+Name=PX_329
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 329
+Provider=AIDA
+ID=TSUME_POS_X
+[Source44]
 Name=PX_379
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 379
 Provider=AIDA
 ID=TSUME_POS_X
-[Source39]
+[Source45]
+Name=PX_439
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 439
+Provider=AIDA
+ID=TSUME_POS_X
+[Source46]
 Name=PX_477
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 477
 Provider=AIDA
 ID=TSUME_POS_X
-[Source40]
+[Source47]
 Name=PX_478
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 478
 Provider=AIDA
 ID=TSUME_POS_X
-[Source41]
+[Source48]
+Name=PX_498
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 498
+Provider=AIDA
+ID=TSUME_POS_X
+[Source49]
 Name=PX_521
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 521
 Provider=AIDA
 ID=TSUME_POS_X
-[Source42]
+[Source50]
+Name=PX_558
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 558
+Provider=AIDA
+ID=TSUME_POS_X
+[Source51]
 Name=PX_563
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 563
 Provider=AIDA
 ID=TSUME_POS_X
-[Source43]
+[Source52]
 Name=PX_592
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 592
 Provider=AIDA
 ID=TSUME_POS_X
-[Source44]
+[Source53]
+Name=PX_642
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 642
+Provider=AIDA
+ID=TSUME_POS_X
+[Source54]
+Name=PX_732
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 732
+Provider=AIDA
+ID=TSUME_POS_X
+[Source55]
+Name=PX_774
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 774
+Provider=AIDA
+ID=TSUME_POS_X
+[Source56]
+Name=PX_824
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 824
+Provider=AIDA
+ID=TSUME_POS_X
+[Source57]
 Name=PY_0
 Units=
 Format=%.0f
 Formula=validate(x) ? x : 24
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source45]
+[Source58]
 Name=PY_5
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 5
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source46]
+[Source59]
 Name=PY_8
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 8
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source47]
+[Source60]
 Name=PY_11
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 11
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source48]
+[Source61]
+Name=PY_12
+Units=
+Format=%.0f
+Formula=(validate(x) ? x : 24) + 12
+Provider=AIDA
+ID=TSUME_POS_Y
+[Source62]
 Name=PY_13
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 13
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source49]
+[Source63]
 Name=PY_15
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 15
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source50]
+[Source64]
 Name=PY_17
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 17
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source51]
+[Source65]
 Name=PY_18
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 18
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source52]
+[Source66]
 Name=PY_21
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 21
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source53]
+[Source67]
 Name=PY_24
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 24
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source54]
+[Source68]
 Name=PY_26
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 26
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source55]
+[Source69]
 Name=PY_27
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 27
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source56]
+[Source70]
 Name=PY_29
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 29
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source57]
+[Source71]
 Name=PY_36
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 36
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source58]
+[Source72]
 Name=PY_37
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 37
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source59]
+[Source73]
 Name=PY_39
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 39
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source60]
+[Source74]
 Name=PY_46
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 46
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source61]
+[Source75]
 Name=PY_50
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 50
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source62]
+[Source76]
 Name=PY_56
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 56
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source63]
+[Source77]
 Name=PY_65
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 65
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source64]
+[Source78]
 Name=PY_73
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 73
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source65]
+[Source79]
 Name=PY_76
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 76
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source66]
+[Source80]
 Name=PY_96
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 96
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source67]
+[Source81]
 Name=PY_116
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 116
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source68]
+[Source82]
 Name=PY_139
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 139
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source69]
+[Source83]
 Name=PY_178
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 178
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source70]
+[Source84]
 Name=PY_199
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 199
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source71]
+[Source85]
 Name=PY_219
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 219
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source72]
+[Source86]
 Name=PY_239
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 239
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source73]
+[Source87]
 Name=PY_259
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 259
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source74]
+[Source88]
 Name=PY_281
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 281
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source75]
+[Source89]
 Name=PY_316
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 316
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source76]
+[Source90]
 Name=PY_337
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 337
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source77]
+[Source91]
 Name=PY_357
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 357
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source78]
+[Source92]
 Name=PY_377
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 377
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source79]
+[Source93]
 Name=PY_397
 Units=
 Format=%.0f
 Formula=(validate(x) ? x : 24) + 397
 Provider=AIDA
 ID=TSUME_POS_Y
-[Source80]
+[Source94]
 Name=PY_420
 Units=
 Format=%.0f
@@ -1384,3 +1482,165 @@ ExtentY=0
 ExtentOrigin=0
 TextColor=BF5AF2
 RefreshPeriod=50
+[Layer80]
+Name=Panel
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_0%,%PY_0%><L80><E=942,48><I=942,48,229,97,942,48>
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+[Layer81]
+Name=CPU label
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_16%,%PY_8%><L81>CPU
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=150
+TextColor=0A84FF
+[Layer82]
+Name=CPU usage
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_64%,%PY_8%><L82>%CPU usage%%
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=150
+TextColor=FFFFFF
+[Layer83]
+Name=CPU power
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_124%,%PY_13%><L83>%CPU power% W
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=120
+TextColor=D1D1D6
+[Layer84]
+Name=RAM label
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_183%,%PY_11%><L84>RAM
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=130
+TextColor=D1D1D6
+[Layer85]
+Name=RAM
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_231%,%PY_11%><L85>%RAM usage% GB
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=130
+TextColor=FFFFFF
+[Layer86]
+Name=GPU label
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_329%,%PY_8%><L86>GPU
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=150
+TextColor=BF5AF2
+[Layer87]
+Name=GPU usage
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_379%,%PY_8%><L87>%GPU1 usage%%
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=150
+TextColor=FFFFFF
+[Layer88]
+Name=GPU power
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_439%,%PY_13%><L88>%GPU1 power% W
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=120
+TextColor=D1D1D6
+[Layer89]
+Name=VRAM label
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_498%,%PY_11%><L89>VRAM
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=130
+TextColor=D1D1D6
+[Layer90]
+Name=VRAM
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_558%,%PY_11%><L90>%GPU1 memory usage% GB
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=130
+TextColor=FFFFFF
+[Layer91]
+Name=Temperature
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_642%,%PY_8%><L91><E=72,28,4>%CPU temperature%°C\r
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=150
+TextColor=FFFFFF,,1,FF9F0A,1,2,FF453A,2,(Temperature tier,1)
+[Layer92]
+Name=FPS label
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_732%,%PY_8%><L92>FPS
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=150
+TextColor=30D158
+[Layer93]
+Name=FPS
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_774%,%PY_8%><L93>%Framerate%
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+Size=150
+TextColor=FFFFFF
+[Layer94]
+Name=Frametime graph
+VisibilitySource=Tsume level 5 visible
+Text=<P=%PX_824%,%PY_12%><L94><E=102,24><G=Frametime,0,0,1,0,40,0>
+PositionX=0
+PositionY=0
+ExtentX=0
+ExtentY=0
+ExtentOrigin=0
+TextColor=30D158

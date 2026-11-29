@@ -24,6 +24,17 @@ public sealed class RtssViewModel : LayerViewModel
     private static readonly int CustomCapIndex = CapPresets.Length + 1;
     private static readonly IReadOnlySet<int> DisabledVrrCap = new HashSet<int> { VrrCapIndex };
 
+    // UI order of the overlay level selector (wire IDs in RtssOverlayLevel stay stable for upgrades).
+    private static readonly RtssOverlayLevel[] LevelOrder =
+    [
+        RtssOverlayLevel.Off,
+        RtssOverlayLevel.Fps,
+        RtssOverlayLevel.Line,
+        RtssOverlayLevel.Bar,
+        RtssOverlayLevel.Detailed,
+        RtssOverlayLevel.Full,
+    ];
+
     private readonly RtssOverlayService _service;
     private readonly Func<Task> _dismiss;
     private readonly DispatcherTimer _capSettle = new() { Interval = TimeSpan.FromMilliseconds(220) };
@@ -183,6 +194,7 @@ public sealed class RtssViewModel : LayerViewModel
     [
         Strings.RtssLevelOff,
         Strings.RtssLevelFps,
+        Strings.RtssLevelLine,
         Strings.RtssLevelBar,
         Strings.RtssLevelDetailed,
         Strings.RtssLevelFull,
@@ -484,6 +496,14 @@ public sealed class RtssViewModel : LayerViewModel
         ? Strings.RtssUseTsumeOverlayOn
         : Strings.RtssUseTsumeOverlayOff;
 
+    private RtssOverlayLevel SelectedLevel => LevelOrder[LevelIndex];
+
+    private static int IndexOfLevel(RtssOverlayLevel level)
+    {
+        var index = Array.IndexOf(LevelOrder, level);
+        return index >= 0 ? index : 0;
+    }
+
     public int LevelIndex
     {
         get;
@@ -499,7 +519,7 @@ public sealed class RtssViewModel : LayerViewModel
 
             if (!_absorbing)
             {
-                _service.ApplySettings(_service.Settings with { Level = (RtssOverlayLevel)clamped });
+                _service.ApplySettings(_service.Settings with { Level = LevelOrder[clamped] });
                 if (clamped > 0 && IsInstalled && !IsRunning) _ = StartRtssAsync();
                 Status = DefaultStatus();
             }
@@ -519,7 +539,7 @@ public sealed class RtssViewModel : LayerViewModel
 
     private void SelectAlignment(RtssOverlayAlignment alignment)
     {
-        var level = (RtssOverlayLevel)LevelIndex;
+        var level = SelectedLevel;
         if (level == RtssOverlayLevel.Off) return;
 
         var next = _service.Settings.WithPlacement(level, new RtssOverlayPlacement(alignment));
@@ -532,7 +552,7 @@ public sealed class RtssViewModel : LayerViewModel
         var settings = _service.Settings;
         TouchDragEnabled = settings.TouchDragEnabled;
 
-        var level = (RtssOverlayLevel)LevelIndex;
+        var level = SelectedLevel;
         var alignment = level == RtssOverlayLevel.Off
             ? RtssOverlayAlignment.TopCenter
             : settings.GetPlacement(level).Alignment;
@@ -572,9 +592,10 @@ public sealed class RtssViewModel : LayerViewModel
         Notify(nameof(SharedMemoryConflictText));
     }
 
-    public string LevelDetail => (RtssOverlayLevel)LevelIndex switch
+    public string LevelDetail => SelectedLevel switch
     {
         RtssOverlayLevel.Fps      => Strings.RtssLevelFpsDetail,
+        RtssOverlayLevel.Line     => Strings.RtssLevelLineDetail,
         RtssOverlayLevel.Bar      => Strings.RtssLevelBarDetail,
         RtssOverlayLevel.Detailed => Strings.RtssLevelDetailedDetail,
         RtssOverlayLevel.Full     => Strings.RtssLevelFullDetail,
@@ -812,7 +833,7 @@ public sealed class RtssViewModel : LayerViewModel
         var settings = _service.Settings;
         UseTsumeOverlay = settings.UseTsumeOverlay;
         SkipAntiCheatGames = settings.SkipAntiCheatGames;
-        LevelIndex = (int)settings.Level;
+        LevelIndex = IndexOfLevel(settings.Level);
         CustomCap = Math.Clamp(settings.CustomFrameRateLimit, RtssSettings.MinCustomFps, RtssSettings.MaxCustomFps);
 
         if (osdVisible is { } visible) IsOsdVisible = visible;
@@ -859,7 +880,7 @@ public sealed class RtssViewModel : LayerViewModel
         var settings = _service.Settings;
         UseTsumeOverlay = settings.UseTsumeOverlay;
         SkipAntiCheatGames = settings.SkipAntiCheatGames;
-        LevelIndex = (int)settings.Level;
+        LevelIndex = IndexOfLevel(settings.Level);
         CustomCap = Math.Clamp(settings.CustomFrameRateLimit, RtssSettings.MinCustomFps, RtssSettings.MaxCustomFps);
         _absorbing = false;
 
@@ -1319,7 +1340,7 @@ public sealed class RtssViewModel : LayerViewModel
         SkipAntiCheatGames = true;
         _excludedGamesCount = 2;
         Notify(nameof(SkipAntiCheatDetail));
-        LevelIndex = (int)level;
+        LevelIndex = IndexOfLevel(level);
         IsOsdVisible = true;
         ActiveFrameRateLimit = isRunning ? frameRateLimit : 0;
 

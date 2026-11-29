@@ -566,12 +566,14 @@ public static class Strings
 
     public static string RtssLevelOff => Find();
     public static string RtssLevelFps => Find();
+    public static string RtssLevelLine => Find();
     public static string RtssLevelBar => Find();
     public static string RtssLevelDetailed => Find();
     public static string RtssLevelFull => Find();
 
     public static string RtssLevelOffDetail => Find();
     public static string RtssLevelFpsDetail => Find();
+    public static string RtssLevelLineDetail => Find();
     public static string RtssLevelBarDetail => Find();
     public static string RtssLevelDetailedDetail => Find();
     public static string RtssLevelFullDetail => Find();

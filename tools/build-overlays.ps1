@@ -19,6 +19,7 @@
       - Level 2 (Bar):    Symmetrical CPU (ring + W) | FPS + 1% / Temp | GPU (W + ring)
       - Level 3 (Detail): CPU (ring + stats) | GPU (ring + stats) | FPS + Temp + lows + graph
       - Level 4 (Full):   Side panel with FPS + TEMP header, then CPU and GPU sections
+      - Level 5 (Line):   Thin single-line bar with CPU + RAM | GPU + VRAM | Temp | FPS + frametime graph (no rings)
 
     Temperature, CPU power, GPU power, CPU clock, and GPU VRAM prefer OverlayEditor's
     built-in HAL source when valid (and > 0 for VRAM, since unified-memory iGPUs report
@@ -66,6 +67,7 @@ $baseRefresh = 1000
 
 # Reworked panel chrome dimensions.
 $fpsPanelW     = 72;  $fpsPanelH     = 72
+$linePanelW    = 942; $linePanelH    = 48;  $lineDividers    = @(313, 640, 716)
 $sleekPanelW   = 452; $sleekPanelH   = 72;  $sleekDividers   = @(144, 308)
 $compactPanelW = 686; $compactPanelH = 93;  $compactDividers = @(232, 464)
 $perfPanelW    = 225; $perfPanelH    = 464; $perfDividers    = @(168, 304)
@@ -151,6 +153,80 @@ function Draw-FpsSquarePanel(
                 finally { $tg.Dispose() }
             }
             finally {
+                $pen.Dispose()
+                $brush.Dispose()
+            }
+        }
+        finally { $fillBmp.Dispose() }
+
+        $target.DrawImageUnscaled($tile, $destX, $destY)
+    }
+    finally {
+        $path.Dispose()
+        $tile.Dispose()
+    }
+}
+
+function Draw-LinePanel(
+    [System.Drawing.Graphics]$target,
+    [System.Drawing.Bitmap]$sourceAtlas,
+    [int]$srcH,
+    [int]$cleanColX,
+    [int]$destX,
+    [int]$destY,
+    [int]$width,
+    [int]$height,
+    [float]$radius,
+    [int[]]$dividerCenters) {
+
+    $tile = New-Object System.Drawing.Bitmap($width, $height, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    $path = New-Object System.Drawing.Drawing2D.GraphicsPath
+    try {
+        $d = $radius * 2.0
+        $path.AddArc(0.5, 0.5, $d, $d, 180, 90)
+        $path.AddArc(($width - $d - 0.5), 0.5, $d, $d, 270, 90)
+        $path.AddArc(($width - $d - 0.5), ($height - $d - 0.5), $d, $d, 0, 90)
+        $path.AddArc(0.5, ($height - $d - 0.5), $d, $d, 90, 90)
+        $path.CloseFigure()
+
+        $fillBmp = New-Object System.Drawing.Bitmap($width, $height, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+        try {
+            $fg = [System.Drawing.Graphics]::FromImage($fillBmp)
+            try {
+                $fg.CompositingMode = [System.Drawing.Drawing2D.CompositingMode]::SourceCopy
+                $fg.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBilinear
+                $fg.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::Half
+                $fg.DrawImage($sourceAtlas,
+                    (New-Object System.Drawing.Rectangle(0, 0, $width, $height)),
+                    (New-Object System.Drawing.Rectangle($cleanColX, 2, 1, ($srcH - 4))),
+                    [System.Drawing.GraphicsUnit]::Pixel)
+            }
+            finally { $fg.Dispose() }
+
+            $brush = New-Object System.Drawing.TextureBrush($fillBmp)
+            $borderColor = $sourceAtlas.GetPixel($cleanColX, 1)
+            $pen = New-Object System.Drawing.Pen($borderColor, 1.0)
+            $divPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(72, 160, 160, 166), 1.0)
+            try {
+                $tg = [System.Drawing.Graphics]::FromImage($tile)
+                try {
+                    $tg.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+                    $tg.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+                    $tg.FillPath($brush, $path)
+                    if ($borderColor.A -gt 0) {
+                        $tg.DrawPath($pen, $path)
+                    }
+
+                    $tg.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::None
+                    $inset = [int][Math]::Round($height * 7.0 / 32.0)
+                    foreach ($cx in $dividerCenters) {
+                        $tg.DrawLine($divPen, $cx, $inset, $cx, ($height - 1 - $inset))
+                    }
+                }
+                finally { $tg.Dispose() }
+            }
+            finally {
+                $divPen.Dispose()
                 $pen.Dispose()
                 $brush.Dispose()
             }
@@ -516,8 +592,8 @@ function Add-TextLayer(
 # 1. Build the Dark stitched atlas (1943x1804, leaving 244 px of vertical headroom inside RTSS's
 #    shared 2048x2048 Raster 3D font+atlas texture so CharsetSize0=200 / CharsetSize1=100 /
 #    CharsetSize2=50 glyphs at the top of the texture are never overwritten by the embedded atlas):
-#    - Top (y=0..504):       Full panel (0,0), Detail panel (229,0), Bar panel (919,0), FPS panel (1375,0)
-#    - Bottom (y=508..1804): 4 x 145-frame Dark rings (Bar CPU/GPU 62x62, Detail CPU/GPU 67x67)
+#    - Top (y=0..464):       Full panel (0,0), Detail panel (229,0), Bar panel (919,0), FPS panel (1375,0), Line panel (229,97)
+#    - Bottom (y=468..1764): 4 x 145-frame Dark rings (Bar CPU/GPU 62x62, Detail CPU/GPU 67x67)
 $outPngName = 'essential_tsume_atlas.png'
 $outPngPath = Join-Path $essentialRoot $outPngName
 $outOvlPath = Join-Path $essentialRoot 'essential_tsume.ovl'
@@ -529,6 +605,7 @@ $perfPanelX    = 0;    $perfPanelY    = 0
 $compactPanelX = 229;  $compactPanelY = 0
 $sleekPanelX   = 919;  $sleekPanelY   = 0
 $fpsPanelX     = 1375; $fpsPanelY     = 0
+$linePanelX    = 229;  $linePanelY    = 97
 
 $sleekCpuRingY   = $perfPanelH + 4                               # 508
 $sleekGpuRingY   = $sleekCpuRingY   + ($ringRows * $sleekRingSz)   + 2
@@ -560,6 +637,7 @@ try {
             Draw-HorizontalPanel   $g $imgCompact 750 $compactPanelH 24 100 267 3 $compactPanelX $compactPanelY $compactPanelW $compactDividers
             Draw-HorizontalPanel   $g $imgSleek   480 $sleekPanelH   36 100 142 3 $sleekPanelX   $sleekPanelY   $sleekPanelW   $sleekDividers
             Draw-FpsSquarePanel    $g $imgCompact $compactPanelH 100 $fpsPanelX $fpsPanelY $fpsPanelW $fpsPanelH 8.0
+            Draw-LinePanel         $g $imgCompact $compactPanelH 100 $linePanelX $linePanelY $linePanelW $linePanelH 9.0 $lineDividers
 
             Draw-RingGrid $g $imgSleek   0 74  $sleekRingSz   28.05 4.10 $ringCpuColor 0 $sleekCpuRingY   $ringFrames $ringPerLine
             Draw-RingGrid $g $imgSleek   0 324 $sleekRingSz   28.05 4.10 $ringGpuColor 0 $sleekGpuRingY   $ringFrames $ringPerLine
@@ -586,14 +664,14 @@ $compactGpuRing = @{ Source = 'GPU1 usage smooth'; X = 0; Y = $compactGpuRingY; 
 $perfSections = Read-IniSections (Join-Path $darkDir 'essential_performance_overlay.ovl')
 
 # 2. Build combined sources:
-#    - 4 level visibility sources backed by TSUME_OVERLAY_LEVEL
+#    - 5 level visibility sources backed by TSUME_OVERLAY_LEVEL
 #    - 5 AIDA sources fed by Tsume's 2-second telemetry loop (temp, CPU/GPU power, CPU clock, GPU VRAM)
 #    - remaining lightweight HAL sources (CPU/GPU usage, GPU clock, RAM usage; fan/voltage/temps removed)
 #    - rolling 1% / 0.1% low from RTSS's 1024-frame Frametime ring buffer
 #    - two-stage critically damped EMA sources (HAL/Timer) for smooth 30 FPS ring animation
 $sources = [System.Collections.Generic.List[string[]]]::new()
 
-for ($lvl = 1; $lvl -le 4; $lvl++) {
+for ($lvl = 1; $lvl -le 5; $lvl++) {
     $sources.Add((New-SourceLines "Tsume level $lvl visible" '' '%.0f' "x == $lvl" 'AIDA' 'TSUME_OVERLAY_LEVEL'))
 }
 
@@ -747,6 +825,29 @@ Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis4 'GPU Clock'         '%GP
 Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis4 'GPU VRAM label'    'VRAM'                  16  397 0  0  0 100 $mutedHex
 Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis4 'GPU VRAM'          '%GPU1 memory usage% GB' 110 397 98 19 2 100 $valueHex
 Add-GraphLayer  $mergedLayers $usedRelX $usedRelY $vis4 'GPU usage graph'   '<G=GPU1 usage smooth,0,0,1,0,100,10>' 16 420 192 16 $gpuHex $ringRefresh
+
+# ── Level 5: Single-line strip (942x48, no CPU/GPU rings, FPS + frametime graph on right) ────────
+#    CPU Load Power RAM  |  GPU Load Power VRAM  |  Temp  |  FPS + Frametime graph
+$vis5 = 'Tsume level 5 visible'
+Add-SpriteLayer $mergedLayers $usedRelX $usedRelY $vis5 'Panel' 0 0 $linePanelX $linePanelY $linePanelW $linePanelH $totalWidth $totalHeight
+
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'CPU label'       'CPU'                    16  8  0   0  0 150 $cpuHex
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'CPU usage'       '%CPU usage%%'           64  8  0   0  0 150 $valueHex
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'CPU power'       '%CPU power% W'          124 13 0   0  0 120 $mutedHex
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'RAM label'       'RAM'                    183 11 0   0  0 130 $mutedHex
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'RAM'             '%RAM usage% GB'         231 11 0   0  0 130 $valueHex
+
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'GPU label'       'GPU'                    329 8  0   0  0 150 $gpuHex
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'GPU usage'       '%GPU1 usage%%'          379 8  0   0  0 150 $valueHex
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'GPU power'       '%GPU1 power% W'         439 13 0   0  0 120 $mutedHex
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'VRAM label'      'VRAM'                   498 11 0   0  0 130 $mutedHex
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'VRAM'            '%GPU1 memory usage% GB' 558 11 0   0  0 130 $valueHex
+
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'Temperature'     "%CPU temperature%$degC" 642 8  72  28 4 150 $tempColor
+
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'FPS label'       'FPS'                    732 8  0   0  0 150 $fpsHex
+Add-TextLayer   $mergedLayers $usedRelX $usedRelY $vis5 'FPS'             '%Framerate%'            774 8  0   0  0 150 $valueHex
+Add-GraphLayer  $mergedLayers $usedRelX $usedRelY $vis5 'Frametime graph' '<G=Frametime,0,0,1,0,40,0>' 824 12 102 24 $fpsHex
 
 # Dynamic position offset sources backed by TSUME_POS_X / TSUME_POS_Y in AIDA64_SensorValues.
 foreach ($dx in ($usedRelX | Sort-Object)) {
