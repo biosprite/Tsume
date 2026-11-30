@@ -31,6 +31,7 @@ public static class AppLanguage
         new("pt-BR", "Português (Brasil)"),
         new("ru", "Русский"),
         new("tr", "Türkçe"),
+        new("uk", "Українська"),
         new("zh-Hans", "简体中文"),
         new("zh-Hant", "繁體中文"),
     ];
