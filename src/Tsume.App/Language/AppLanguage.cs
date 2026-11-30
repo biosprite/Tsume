@@ -21,6 +21,7 @@ public static class AppLanguage
     public static IReadOnlyList<LanguageEntry> Supported { get; } =
     [
         new("en", "English"),
+        new("de", "Deutsch"),
         new("es", "Español"),
         new("fr", "Français"),
         new("ja", "日本語"),
