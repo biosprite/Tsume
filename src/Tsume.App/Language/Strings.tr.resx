@@ -1,0 +1,801 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+
+  <!--
+       Tsume'deki tüm metinlerin Türkçe çevirisi.
+       Özel adlar, markalar ve yaygın teknik terimler (DLSS, FSR, XeSS,
+       XMX, OptiScaler, OptiPatcher, RTSS, VRR, FPS, DirectX, Vulkan vb.)
+       olduğu gibi bırakılmıştır.
+  -->
+
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Header -->
+
+  <data name="HeaderDate" xml:space="preserve">
+    <value>d MMMM dddd</value>
+    <comment>Tarih biçimi: d = gün, MMMM = ay, dddd = haftanın günü (örn. "29 Kasım Pazar").</comment>
+  </data>
+  <data name="ShortDate" xml:space="preserve">
+    <value>dd.MM.yyyy</value>
+    <comment>Sürüm tarihleri için kısa tarih biçimi (örn. "29.11.2026").</comment>
+  </data>
+
+  <!-- Performance -->
+
+  <data name="PerformanceHeading" xml:space="preserve"><value>PERFORMANS</value></data>
+  <data name="ModeEndurance" xml:space="preserve"><value>Tasarruf</value></data>
+  <data name="ModeBalanced" xml:space="preserve"><value>Dengeli</value></data>
+  <data name="ModePerformance" xml:space="preserve"><value>Performans</value></data>
+  <data name="ModeManual" xml:space="preserve"><value>Manuel</value></data>
+  <data name="Sustained" xml:space="preserve"><value>Sürekli</value></data>
+  <data name="Boost" xml:space="preserve"><value>Boost</value></data>
+  <data name="FastBoost" xml:space="preserve"><value>Hızlı boost</value></data>
+
+  <data name="Cpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="Fan" xml:space="preserve"><value>Fan</value></data>
+
+  <data name="Watts" xml:space="preserve"><value>{0} W</value></data>
+  <data name="WattsPair" xml:space="preserve"><value>{0}/{1} W</value></data>
+  <data name="BatteryCapNote" xml:space="preserve"><value>Pilde {0} W ile sınırlı</value></data>
+  <data name="Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="FanSpeed" xml:space="preserve"><value>{0} rpm</value></data>
+  <data name="NoReading" xml:space="preserve"><value>–</value></data>
+  <data name="HelperOffline" xml:space="preserve"><value>Yardımcı çevrimdışı. Performans modları kullanılamıyor.</value></data>
+  <data name="DeviceNotSupported" xml:space="preserve"><value>Cihaz desteklenmiyor. Performans modları kullanılamıyor.</value></data>
+  <data name="OnlineGameCaution" xml:space="preserve"><value>Yalnızca tek oyunculu oyunlar için. Çevrimiçi oyunlarda OptiScaler kullanmak hesap yasaklanmasına yol açabilir.</value></data>
+
+  <!-- Quick actions -->
+
+  <data name="RefreshRate" xml:space="preserve"><value>Yenileme hızı</value></data>
+  <data name="RefreshRateValue" xml:space="preserve"><value>{0} Hz</value></data>
+  <data name="Resolution" xml:space="preserve"><value>Çözünürlük</value></data>
+  <data name="ResolutionValue" xml:space="preserve"><value>{0}p</value></data>
+  <data name="Fans" xml:space="preserve"><value>Fanlar</value></data>
+  <data name="FansSettingsDetail" xml:space="preserve"><value>Fan modları ve özel eğriler</value></data>
+  <data name="FanAuto" xml:space="preserve"><value>Otomatik</value></data>
+  <data name="FanMax" xml:space="preserve"><value>Maks</value></data>
+  <data name="FanCustom" xml:space="preserve"><value>Özel</value></data>
+  <data name="FanUnavailable" xml:space="preserve"><value>Kullanılamıyor</value></data>
+  <data name="FanCurve" xml:space="preserve"><value>Fan eğrisi</value></data>
+  <data name="FanReset" xml:space="preserve"><value>Varsayılana sıfırla</value></data>
+  <data name="FanSaved" xml:space="preserve"><value>Değişiklikler anında uygulanır ve kaydedilir.</value></data>
+  <data name="FanFloorHint" xml:space="preserve"><value>Tsume sıcaklık yükseldiğinde minimum fan hızını korur, bu nedenle gölgeli alana inilemez.</value></data>
+  <data name="FanAutoNote" xml:space="preserve"><value>Otomatik mod, cihazın burada gösterilen kendi eğrisini izler.</value></data>
+  <data name="FanCurveUnavailable" xml:space="preserve"><value>Bu cihaz özel fan eğrisini desteklemiyor.</value></data>
+  <data name="FanCustomElsewhere" xml:space="preserve"><value>Fanlar Tsume dışında ayarlanan özel bir eğriyi izliyor.</value></data>
+  <data name="FanProfiles" xml:space="preserve"><value>Özel fan profilleri</value></data>
+  <data name="FanProfileRename" xml:space="preserve"><value>Profili yeniden adlandır</value></data>
+  <data name="FanProfileRenameSave" xml:space="preserve"><value>Adı kaydet</value></data>
+  <data name="FanStockUnknown" xml:space="preserve"><value>Cihazın kendi eğrisi okunamadığı için Varsayılana sıfırla devre dışı.</value></data>
+  <data name="FanProfileAdrift" xml:space="preserve"><value>Fanlar {0} eğrisini kullanmıyor. Uygulamak için {0} profilini yeniden seçin.</value></data>
+  <data name="FanCustomProfile" xml:space="preserve"><value>Özel {0}</value></data>
+  <data name="FanProfile" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="FanCurveUnreadable" xml:space="preserve"><value>Fan eğrisi okunamadı. Tsume'yi güncellemek yardımcı olabilir.</value></data>
+  <data name="FanCurveReading" xml:space="preserve"><value>Fan eğrisi okunuyor…</value></data>
+  <data name="FanEditPrompt" xml:space="preserve"><value>A ile düzenle</value></data>
+  <data name="FanEditSpeed" xml:space="preserve"><value>Yukarı/Aşağı hız</value></data>
+  <data name="FanEditPoint" xml:space="preserve"><value>Sol/Sağ nokta</value></data>
+  <data name="FanEditDone" xml:space="preserve"><value>B bitti</value></data>
+  <data name="FanPercent" xml:space="preserve"><value>%{0}</value></data>
+  <data name="FanDegreesTick" xml:space="preserve"><value>{0}°</value></data>
+  <data name="Keyboard" xml:space="preserve"><value>Klavye</value></data>
+  <data name="Screenshot" xml:space="preserve"><value>Ekran görüntüsü</value></data>
+  <data name="TaskManager" xml:space="preserve"><value>Görev Yöneticisi</value></data>
+  <data name="Desktop" xml:space="preserve"><value>Masaüstü</value></data>
+  <data name="Controller" xml:space="preserve"><value>Kontrolcü</value></data>
+  <data name="PadGamepad" xml:space="preserve"><value>Oyun kumandası</value></data>
+  <data name="PadCursor" xml:space="preserve"><value>İmleç</value></data>
+  <data name="PadUnavailable" xml:space="preserve"><value>Kullanılamıyor</value></data>
+
+  <!-- Footer -->
+
+  <data name="Settings" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Power" xml:space="preserve"><value>Güç</value></data>
+  <data name="Back" xml:space="preserve"><value>Geri</value></data>
+
+  <!-- Power sheet -->
+
+  <data name="PowerHeading" xml:space="preserve"><value>GÜÇ</value></data>
+  <data name="Hibernate" xml:space="preserve"><value>Hazırda beklet</value></data>
+  <data name="Lock" xml:space="preserve"><value>Kilitle</value></data>
+  <data name="Restart" xml:space="preserve"><value>Yeniden başlat</value></data>
+  <data name="ShutDown" xml:space="preserve"><value>Bilgisayarı kapat</value></data>
+
+  <!-- Settings screen -->
+
+  <data name="GeneralHeading" xml:space="preserve"><value>GENEL</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Windows ile başlat</value></data>
+  <data name="StartWithWindowsDetail" xml:space="preserve"><value>Oturum açtıktan sonra arka planda hazır bekler</value></data>
+  <data name="ShowInStartMenu" xml:space="preserve"><value>Başlat menüsünde göster</value></data>
+  <data name="ShowInStartMenuDetail" xml:space="preserve"><value>Uygulamalarınız arasında bir Tsume kısayolu tutar</value></data>
+
+  <data name="ChargeLimit" xml:space="preserve"><value>Şarj sınırı</value></data>
+  <data name="Percent" xml:space="preserve"><value>%{0}</value></data>
+  <data name="ChargeLimitUnavailable" xml:space="preserve"><value>Yardımcı bulunamadı</value></data>
+  <data name="ChargeLimitFull" xml:space="preserve"><value>Tamamen şarj olur</value></data>
+  <data name="ChargeLimitStops" xml:space="preserve"><value>Şarjı %{0} düzeyinde durdurur</value></data>
+  <data name="ChargeResting" xml:space="preserve"><value>Şarj cihazıyla çalışıyor</value></data>
+  <data name="ChargeRestingHint" xml:space="preserve"><value>Pil dinleniyor. Şarj %{0} altında yeniden başlar.</value></data>
+  <data name="ChargeCharging" xml:space="preserve"><value>%{0} düzeyine şarj ediliyor</value></data>
+  <data name="ChargeDraining" xml:space="preserve"><value>Fişe takılı, pil kullanılıyor</value></data>
+  <data name="ChargeOnBattery" xml:space="preserve"><value>Pilde, %{0} düzeyine şarj olur</value></data>
+
+  <data name="PauseMsiCenter" xml:space="preserve"><value>MSI Center M'yi duraklat</value></data>
+  <data name="MsiCenterPaused" xml:space="preserve"><value>Duraklatıldı: M tuşu Tsume'yi açar</value></data>
+  <data name="MsiCenterRunning" xml:space="preserve"><value>Çalışıyor: M tuşunu kontrol ediyor</value></data>
+  <data name="MsiCenterNoHelper" xml:space="preserve"><value>Çalışıyor: yardımcı bulunamadı</value></data>
+
+  <data name="PauseAcerSense" xml:space="preserve"><value>PredatorSense'i duraklat</value></data>
+  <data name="AcerSensePaused" xml:space="preserve"><value>Duraklatıldı: PredatorSense ve aydınlatma hizmetleri durduruldu</value></data>
+  <data name="AcerSenseRunning" xml:space="preserve"><value>Çalışıyor: tuşları, modları ve aydınlatmayı kontrol ediyor</value></data>
+  <data name="AcerSenseNoHelper" xml:space="preserve"><value>Çalışıyor: yardımcı bulunamadı</value></data>
+
+  <data name="TroubleshootingHeading" xml:space="preserve"><value>SORUN GİDERME</value></data>
+  <data name="ShareLogs" xml:space="preserve"><value>Günlükleri paylaş</value></data>
+  <data name="ShareLogsDetail" xml:space="preserve"><value>Masaüstüne bir zip kaydeder ve panoya kopyalar</value></data>
+  <data name="ShareLogsBusy" xml:space="preserve"><value>Günlükler toplanıyor…</value></data>
+  <data name="ShareLogsFailed" xml:space="preserve"><value>Günlükler kaydedilemedi: {0}</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>Uygulama veri klasörünü aç</value></data>
+  <data name="OpenDataFolderDetail" xml:space="preserve"><value>Ayarlar, günlükler ve OptiScaler dosyaları</value></data>
+
+  <data name="QuitTsume" xml:space="preserve"><value>Tsume'den çık</value></data>
+
+  <!-- Lighting screen -->
+
+  <data name="Lighting" xml:space="preserve"><value>Aydınlatma</value></data>
+  <data name="EffectHeading" xml:space="preserve"><value>EFEKT</value></data>
+  <data name="EffectOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="EffectSteady" xml:space="preserve"><value>Sabit</value></data>
+  <data name="EffectBreathe" xml:space="preserve"><value>Nefes</value></data>
+  <data name="EffectRainbow" xml:space="preserve"><value>Gökkuşağı</value></data>
+  <data name="EffectSpin" xml:space="preserve"><value>Dönüş</value></data>
+  <data name="LightBrightness" xml:space="preserve"><value>Parlaklık</value></data>
+  <data name="LightSpeed" xml:space="preserve"><value>Hız</value></data>
+  <data name="SticksHeading" xml:space="preserve"><value>ÇUBUKLAR</value></data>
+  <data name="ButtonsHeading" xml:space="preserve"><value>TUŞLAR</value></data>
+  <data name="StickBrightness" xml:space="preserve"><value>Çubuk parlaklığı</value></data>
+  <data name="ButtonBrightness" xml:space="preserve"><value>Tuş parlaklığı</value></data>
+  <data name="LeftStick" xml:space="preserve"><value>Sol çubuk</value></data>
+  <data name="RightStick" xml:space="preserve"><value>Sağ çubuk</value></data>
+  <data name="FaceButtons" xml:space="preserve"><value>A B X Y</value></data>
+  <data name="Hue" xml:space="preserve"><value>Renk tonu</value></data>
+  <data name="Saturation" xml:space="preserve"><value>Doygunluk</value></data>
+  <data name="SameOnBothSticks" xml:space="preserve"><value>Her iki çubukta aynı renk</value></data>
+  <data name="SameOnBothSticksDetail" xml:space="preserve"><value>Sağ çubuk sol çubuğu izler</value></data>
+  <data name="StickLights" xml:space="preserve"><value>Çubuk ışıkları</value></data>
+  <data name="StickLightsDetail" xml:space="preserve"><value>Her iki çubuğun etrafındaki halkalar</value></data>
+  <data name="ButtonLights" xml:space="preserve"><value>A B X Y ışıkları</value></data>
+  <data name="ButtonLightsDetail" xml:space="preserve"><value>Dört ön yüz tuşu</value></data>
+  <data name="ButtonsSteady" xml:space="preserve"><value>Sabit tut</value></data>
+  <data name="ButtonsSteadyDetail" xml:space="preserve"><value>Çubuklar hareketli efektteyken A B X Y renklerini korur</value></data>
+  <data name="BothSticks" xml:space="preserve"><value>Her iki çubuk</value></data>
+  <data name="ControllerNotFound" xml:space="preserve"><value>Kontrolcü bulunamadı</value></data>
+  <data name="ControllerNotAnswering" xml:space="preserve"><value>Kontrolcü yanıt vermeyi durdurdu</value></data>
+  <data name="ControllerFirmwareTooOld" xml:space="preserve"><value>Kontrolcü donanım yazılımı ({0}) çok eski. MSI Center M'den güncelleyin</value></data>
+  <data name="LightingMsiCenterRuns" xml:space="preserve"><value>MSI Center M çalışıyor ve bu değişiklikleri geri alabilir</value></data>
+  <data name="LightingAcerSenseRuns" xml:space="preserve"><value>PredatorSense aydınlatması çalışıyor ve bu değişiklikleri geri alabilir</value></data>
+  <data name="LightingSaved" xml:space="preserve"><value>Bu ekrandan çıktığınızda kontrolcüde saklanır</value></data>
+  <data name="LightingAcerSaved" xml:space="preserve"><value>Doğrudan uygulanır; başlangıçta ve uykudan uyanıldığında Tsume tarafından geri yüklenir</value></data>
+  <data name="LogoHeading" xml:space="preserve"><value>ARKA LOGO</value></data>
+  <data name="LogoLights" xml:space="preserve"><value>Logo ışığı</value></data>
+  <data name="LogoLightsDetail" xml:space="preserve"><value>Arkadaki Predator logosu</value></data>
+  <data name="LogoSteadyDetail" xml:space="preserve"><value>Çubuklar hareketli efektteyken arka logo rengini korur</value></data>
+  <data name="RearLogo" xml:space="preserve"><value>Arka logo</value></data>
+
+  <!-- Quit confirmation -->
+
+  <data name="QuitHeading" xml:space="preserve"><value>TSUME'DEN ÇIKILSIN MI?</value></data>
+  <data name="QuitExplanation" xml:space="preserve"><value>Tsume yeniden başlatılana kadar M tuşu ve kısayollar paneli açmaz.</value></data>
+  <data name="QuitExplanationOem" xml:space="preserve"><value>Tsume yeniden başlatılana kadar OEM tuşu ve kısayollar paneli açmaz.</value></data>
+  <data name="KeepRunning" xml:space="preserve"><value>Çalışmaya devam et</value></data>
+
+  <!-- Performance presets & Customization -->
+
+  <data name="PerformancePresets" xml:space="preserve"><value>Performans ön ayarları</value></data>
+  <data name="PerformancePresetsDetail" xml:space="preserve"><value>Her modun watt değerleri</value></data>
+  <data name="PerformancePresetsSaved" xml:space="preserve"><value>Değişiklikler anında uygulanır ve kaydedilir.</value></data>
+  <data name="PresetsReset" xml:space="preserve"><value>Varsayılanlara sıfırla</value></data>
+  <data name="PresetsPluggedIn" xml:space="preserve"><value>Fişe takılı</value></data>
+  <data name="PresetsOnBattery" xml:space="preserve"><value>Pilde</value></data>
+  <data name="PresetOnBattery" xml:space="preserve"><value>Pilde {0}</value></data>
+  <data name="PresetStock" xml:space="preserve"><value>Varsayılan {0} W / {1} W</value></data>
+  <data name="PresetStock3" xml:space="preserve"><value>Varsayılan {0} W / {1} W / {2} W</value></data>
+  <data name="PresetLimit" xml:space="preserve"><value>{0}: {1}</value></data>
+
+  <data name="CustomizationHeading" xml:space="preserve"><value>ÖZELLEŞTİRME</value></data>
+  <data name="Customization" xml:space="preserve"><value>Uygulama renkleri</value></data>
+  <data name="CustomizationDetail" xml:space="preserve"><value>Tüm Tsume arayüzü için renkler</value></data>
+  <data name="CustomizationSaved" xml:space="preserve"><value>Değişiklikler anında görünür ve kaydedilir.</value></data>
+  <data name="AppLanguage" xml:space="preserve"><value>Uygulama dili</value></data>
+  <data name="AppLanguageDetail" xml:space="preserve"><value>Tsume arayüzünün dili</value></data>
+  <data name="LanguageSystemDefault" xml:space="preserve"><value>Sistem varsayılanı</value></data>
+  <data name="PresetsHeading" xml:space="preserve"><value>ÖN AYARLAR</value></data>
+  <data name="ColoursHeading" xml:space="preserve"><value>KENDİ RENKLERİNİZ</value></data>
+  <data name="ColourAccent" xml:space="preserve"><value>Vurgu</value></data>
+  <data name="ColourBackground" xml:space="preserve"><value>Arka plan</value></data>
+  <data name="ColourText" xml:space="preserve"><value>Metin</value></data>
+  <data name="AccentBrightness" xml:space="preserve"><value>Vurgu parlaklığı</value></data>
+  <data name="BackgroundBrightness" xml:space="preserve"><value>Arka plan parlaklığı</value></data>
+  <data name="TextBrightness" xml:space="preserve"><value>Metin parlaklığı</value></data>
+  <data name="PresetDefault" xml:space="preserve"><value>Varsayılan</value></data>
+  <data name="PresetEmber" xml:space="preserve"><value>Kor</value></data>
+  <data name="PresetLeaf" xml:space="preserve"><value>Yaprak</value></data>
+  <data name="PresetViolet" xml:space="preserve"><value>Menekşe</value></data>
+  <data name="PresetGold" xml:space="preserve"><value>Altın</value></data>
+  <data name="PresetRose" xml:space="preserve"><value>Gül</value></data>
+  <data name="PresetMono" xml:space="preserve"><value>Mono</value></data>
+  <data name="PresetDaylight" xml:space="preserve"><value>Gün ışığı</value></data>
+
+  <data name="OptiScaler" xml:space="preserve"><value>OptiScaler</value></data>
+  <data name="GamesWithOptiScaler" xml:space="preserve"><value>{0} oyun</value></data>
+  <data name="OneGameWithOptiScaler" xml:space="preserve"><value>1 oyun</value></data>
+
+  <!-- OptiScaler: the list of games -->
+
+  <data name="GamesHeading" xml:space="preserve"><value>OYUNLAR</value></data>
+  <data name="ToolsHeading" xml:space="preserve"><value>OPTISCALER</value></data>
+  <data name="NoGamesYet" xml:space="preserve"><value>Desteklenen oyun bulunamadı. Bir .exe seçmek için Oyun ekle'yi veya oyun klasörü taramak için Klasör ekle'yi kullanın.</value></data>
+  <data name="LookingForGames" xml:space="preserve"><value>Oyunlar aranıyor…</value></data>
+  <data name="RescanGames" xml:space="preserve"><value>Mağaza ve oyun klasörlerini yeniden tara</value></data>
+  <data name="ScanningGames" xml:space="preserve"><value>Taranıyor…</value></data>
+  <data name="ScanFoundGames" xml:space="preserve"><value>{0} oyun bulundu</value></data>
+  <data name="ScanFoundOneGame" xml:space="preserve"><value>1 oyun bulundu</value></data>
+  <data name="ScanFoundNoGames" xml:space="preserve"><value>Oyun bulunamadı</value></data>
+  <data name="AddGame" xml:space="preserve"><value>Oyun ekle</value></data>
+  <data name="AddFolder" xml:space="preserve"><value>Klasör ekle</value></data>
+  <data name="FolderCount" xml:space="preserve"><value>{0} klasör</value></data>
+  <data name="OneFolder" xml:space="preserve"><value>1 klasör</value></data>
+  <data name="Defaults" xml:space="preserve"><value>Genel varsayılanlar</value></data>
+  <data name="DefaultsDetail" xml:space="preserve"><value>Yeni oyunlar için başlangıç ayarları</value></data>
+  <data name="OptiScalerBuild" xml:space="preserve"><value>Sürüm ve Eklentileri İndir</value></data>
+  <data name="OpenGameMenu" xml:space="preserve"><value>Oyun içi menüyü aç</value></data>
+  <data name="OpenGameMenuDetail" xml:space="preserve"><value>Oyunda Insert tuşuna basar</value></data>
+  <data name="TagUpdateReady" xml:space="preserve"><value>Güncelleme hazır</value></data>
+  <data name="GameInstalled" xml:space="preserve"><value>Kurulu ({0})</value></data>
+  <data name="GameInstalledWithOptiPatcher" xml:space="preserve"><value>Kurulu ({0}), OptiPatcher açık</value></data>
+  <data name="GameUpdateReady" xml:space="preserve"><value>Kurulu, güncelleme hazır</value></data>
+  <data name="GameUpdateReadyWithOptiPatcher" xml:space="preserve"><value>Kurulu, OptiPatcher açık, güncelleme hazır</value></data>
+  <data name="GameNeedsRepair" xml:space="preserve"><value>Onarım gerekiyor</value></data>
+  <data name="GameCutShort" xml:space="preserve"><value>Kurulum yarıda kesildi</value></data>
+  <data name="GameFolderGone" xml:space="preserve"><value>Klasör eksik</value></data>
+  <data name="GameNothingToRun" xml:space="preserve"><value>.exe bulunamadı</value></data>
+  <data name="GameNoUpscaler" xml:space="preserve"><value>Ölçekleyici bulunamadı</value></data>
+  <data name="GameAntiCheat" xml:space="preserve"><value>{0}, {1}</value></data>
+
+  <!-- OptiScaler: one game -->
+
+  <data name="NotInstalled" xml:space="preserve"><value>Kurulu değil</value></data>
+  <data name="StateInstalled" xml:space="preserve"><value>Kurulu ({0}), {1} olarak yüklenir</value></data>
+  <data name="StateReplaced" xml:space="preserve"><value>Onarım gerekiyor. Bir oyun güncellemesi OptiScaler dosyasının üzerine yazmış.</value></data>
+  <data name="StateCutShort" xml:space="preserve"><value>Kurulum yarıda kesildi. Tamamlamak için Onar'a veya geri almak için Kaldır'a basın.</value></data>
+  <data name="StateFolderGone" xml:space="preserve"><value>Oyun klasörü eksik. Bu kurulumu unutabilirsiniz.</value></data>
+  <data name="AntiCheatWarning" xml:space="preserve"><value>Bu oyun {0} kullanıyor. Anti-cheat, tek oyunculu modda bile OptiScaler'ı algılayıp hesabınızı yasaklayabilir. Yalnızca bu riski kabul ediyorsanız devam edin.</value></data>
+  <data name="AcceptAntiCheat" xml:space="preserve"><value>Anladım, OptiScaler'a izin ver</value></data>
+  <data name="StateNothingToRun" xml:space="preserve"><value>Bu klasörde oyun .exe dosyası bulunamadı.</value></data>
+  <data name="FoundUpscalers" xml:space="preserve"><value>Bulunan: {0}</value></data>
+  <data name="FoundNoUpscalers" xml:space="preserve"><value>DLSS, FSR veya XeSS dosyası bulunamadı. Yerleşikse yine de çalışabilir.</value></data>
+  <data name="SomeoneElsesOptiScaler" xml:space="preserve"><value>OptiScaler zaten {0} olarak kurulu. Kurulum üzerine yazar, kaldırmak ise eskisini geri yükler.</value></data>
+  <data name="NewerBuildReady" xml:space="preserve"><value>Güncelleme hazır: {0} sürümü.</value></data>
+  <data name="InstallOptiScaler" xml:space="preserve"><value>OptiScaler'ı kur</value></data>
+  <data name="UpdateOptiScaler" xml:space="preserve"><value>OptiScaler'ı güncelle</value></data>
+  <data name="RepairOptiScaler" xml:space="preserve"><value>Onar</value></data>
+  <data name="RemoveOptiScaler" xml:space="preserve"><value>OptiScaler'ı kaldır</value></data>
+  <data name="ForgetInstall" xml:space="preserve"><value>Kurulumu unut</value></data>
+  <data name="TakeOffList" xml:space="preserve"><value>Listeden çıkar</value></data>
+  <data name="OpenGameFolder" xml:space="preserve"><value>Oyun klasörünü aç</value></data>
+  <data name="CheckingBuild" xml:space="preserve"><value>GitHub'da en son sürüm kontrol ediliyor…</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Sürüm indiriliyor… %{0}</value></data>
+  <data name="Unpacking" xml:space="preserve"><value>Çıkarılıyor…</value></data>
+  <data name="Installing" xml:space="preserve"><value>Kuruluyor…</value></data>
+  <data name="Removing" xml:space="preserve"><value>Kaldırılıyor…</value></data>
+  <data name="InstalledDone" xml:space="preserve"><value>Kuruldu. OptiScaler'ı açmak için oyunda Insert tuşuna basın.</value></data>
+  <data name="RemovedDone" xml:space="preserve"><value>Kaldırıldı. Orijinal dosyalar geri yüklendi.</value></data>
+  <data name="RemovedButLeft" xml:space="preserve"><value>Kaldırıldı. Değiştirilmiş {0} dosya olduğu gibi bırakıldı; orijinaller Tsume'de yedekli.</value></data>
+  <data name="Forgotten" xml:space="preserve"><value>Unutuldu.</value></data>
+  <data name="SettingsSaved" xml:space="preserve"><value>Kaydedildi. Oyunun bir sonraki açılışında geçerli olur.</value></data>
+
+  <!-- OptiScaler: the settings -->
+
+  <data name="UpscalerHeading" xml:space="preserve"><value>ÖLÇEKLEYİCİ</value></data>
+  <data name="ChoiceAuto" xml:space="preserve"><value>Otomatik</value></data>
+  <data name="UpscalerAutoDetail" xml:space="preserve"><value>Seçimi OptiScaler'a bırak</value></data>
+  <data name="UpscalerXessDetail" xml:space="preserve"><value>Intel XeSS ölçekleyici</value></data>
+  <data name="UpscalerFsr4Detail" xml:space="preserve"><value>AMD FSR 4 (DX12'de INT8; DX11 ve Vulkan'da FSR 3.1)</value></data>
+  <data name="UpscalerFsr3Detail" xml:space="preserve"><value>AMD FSR 3.1</value></data>
+  <data name="ModelAutoDetail" xml:space="preserve"><value>Modeli OptiScaler seçsin</value></data>
+  <data name="ModelInt8Detail" xml:space="preserve"><value>En iyi kalite için tam INT8 modeli</value></data>
+  <data name="ModelLiteDetail" xml:space="preserve"><value>Daha küçük model, daha hızlı ve biraz daha yumuşak</value></data>
+  <data name="FrameGenOutputHeading" xml:space="preserve"><value>KARE OLUŞTURMA ÇIKIŞI</value></data>
+  <data name="FrameGenXefgDetail" xml:space="preserve"><value>Intel XeSS Frame Generation (yalnızca DirectX 12)</value></data>
+  <data name="FrameGenFsrDetail" xml:space="preserve"><value>AMD FSR 3.1 Frame Generation (DirectX 12 ve Vulkan)</value></data>
+  <data name="FrameGenInputHeading" xml:space="preserve"><value>KARE OLUŞTURMA GİRİŞİ</value></data>
+  <data name="FrameGenMultiplierHeading" xml:space="preserve"><value>ÇARPAN</value></data>
+  <data name="ChoiceOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SourceAny" xml:space="preserve"><value>Herhangi bir oyun</value></data>
+  <data name="SourceAnyDetail" xml:space="preserve"><value>Ölçekleyiciyi kullanır. Tüm oyunlarda çalışır ve Steam Input'u etkin tutar, ancak HUD öğeleri titreyebilir.</value></data>
+  <data name="SourceDlssgDetail" xml:space="preserve"><value>Oyunun DLSS Frame Generation özelliğini kullanır. Oyunun içinden etkinleştirin.</value></data>
+  <data name="SourceFsrDetail" xml:space="preserve"><value>Oyunun FSR Frame Generation özelliğini kullanır. Oyunun içinden etkinleştirin.</value></data>
+  <data name="SourceXefgDetail" xml:space="preserve"><value>Oyunun XeSS Frame Generation özelliğini kullanır. Oyunun içinden etkinleştirin.</value></data>
+  <data name="InGameHeading" xml:space="preserve"><value>OYUN İÇİNDE</value></data>
+  <data name="FrameCapVrr" xml:space="preserve"><value>VRR</value></data>
+  <data name="OptiScalerCapNote" xml:space="preserve"><value>OptiScaler'ın düşük gecikmeli sınırlayıcısını kullanır. Kare oluşturma ile RTSS'den daha iyi çalışır.</value></data>
+  <data name="OptiScalerCapVrrNote" xml:space="preserve"><value>OptiScaler'ın düşük gecikmeli sınırlayıcısıyla {1} Hz ekranınız için {0} FPS ile sınırlar.</value></data>
+  <data name="SpoofNvidia" xml:space="preserve"><value>Nvidia ekran kartı gibi görün</value></data>
+  <data name="SpoofNvidiaDetail" xml:space="preserve"><value>DirectX ve Vulkan oyunlarının OptiScaler için DLSS seçeneklerini göstermesini sağlar</value></data>
+  <data name="OptiPatcher" xml:space="preserve"><value>OptiPatcher</value></data>
+  <data name="OptiPatcherDetail" xml:space="preserve"><value>GPU taklidi olmadan DLSS'yi açar</value></data>
+  <data name="OptiPatcherNote" xml:space="preserve"><value>Yalnızca desteklenen oyunlar için. Uyumluluk listesini kontrol edin.</value></data>
+  <data name="OptiPatcherLockedBuild" xml:space="preserve"><value>Önce Sürüm ve Eklentileri İndir bölümünden OptiPatcher'ı indirin.</value></data>
+  <data name="OptiPatcherBadge" xml:space="preserve"><value>OptiPatcher açık</value></data>
+  <data name="OptiPatcherBadgeVersion" xml:space="preserve"><value>OptiPatcher {0}</value></data>
+  <data name="InstallAs" xml:space="preserve"><value>Şu dosya olarak kur</value></data>
+  <data name="LoadsAs" xml:space="preserve"><value>{0} olarak yüklenir</value></data>
+  <data name="LoadsAsDetail" xml:space="preserve"><value>dxgi.dll çoğu DirectX oyununa uygundur. Vulkan veya Xbox Game Pass oyunları için winmm.dll kullanın.</value></data>
+  <data name="LoadsAsOccupied" xml:space="preserve"><value>Bu klasörde zaten {0} var ve yedeklenecek. İkisini de korumak için winmm.dll veya dbghelp.dll seçin.</value></data>
+  <data name="LoadsAsLockedInstalled" xml:space="preserve"><value>{0} olarak kurulu. Değiştirmek için yeniden kurun.</value></data>
+  <data name="LoadsAsLockedExisting" xml:space="preserve"><value>Mevcut kurulum {0} kullanıyor.</value></data>
+  <data name="ProxyDxgiHint" xml:space="preserve"><value>DirectX 11 ve 12 (çoğu oyun)</value></data>
+  <data name="ProxyWinmmHint" xml:space="preserve"><value>Vulkan ve Xbox Game Pass</value></data>
+  <data name="ProxyVersionHint" xml:space="preserve"><value>Xbox ve başlatıcıyla açılan oyunlar</value></data>
+  <data name="ProxyDbghelpHint" xml:space="preserve"><value>ReShade / Special K ile birlikte</value></data>
+  <data name="ProxyD3d12Hint" xml:space="preserve"><value>Yalnızca DirectX 12 oyunları</value></data>
+  <data name="ProxyWininetHint" xml:space="preserve"><value>WinINet kancası (diğerleri çakışırsa)</value></data>
+  <data name="ProxyWinhttpHint" xml:space="preserve"><value>WinHTTP kancası (diğerleri çakışırsa)</value></data>
+  <data name="ProxyAsiHint" xml:space="preserve"><value>ASI yükleyici eklentisi</value></data>
+  <data name="XmxLockedBuild" xml:space="preserve"><value>Etkinleştirmek için Sürüm ve Eklentileri İndir bölümüne XMX arşivini ekleyin.</value></data>
+  <data name="XmxLockedUpdate" xml:space="preserve"><value>XMX eklemek için yukarıdaki Güncelle'ye basın.</value></data>
+  <data name="MultiplierIntelOnly" xml:space="preserve"><value>3× ve 4× için Intel Arc GPU gerekir.</value></data>
+
+  <!-- OptiScaler: the build -->
+
+  <data name="NightlyOf" xml:space="preserve"><value>{0} gecelik sürümü</value></data>
+  <data name="NoBuildOnDisk" xml:space="preserve"><value>İndirilmedi</value></data>
+  <data name="NightlyExplained" xml:space="preserve"><value>~75 MB indirme, çıkarıldığında ~300 MB.</value></data>
+  <data name="CheckForNewerBuild" xml:space="preserve"><value>Güncellemeleri kontrol et</value></data>
+  <data name="CheckingNewerBuild" xml:space="preserve"><value>Güncellemeler kontrol ediliyor…</value></data>
+  <data name="NewerBuildAvailableHeading" xml:space="preserve"><value>YENİ SÜRÜM MEVCUT</value></data>
+  <data name="BuildAvailableHeading" xml:space="preserve"><value>SÜRÜM MEVCUT</value></data>
+  <data name="DownloadingBuildHeading" xml:space="preserve"><value>SÜRÜM İNDİRİLİYOR</value></data>
+  <data name="DownloadBuild" xml:space="preserve"><value>İndir</value></data>
+  <data name="Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="CancelDownload" xml:space="preserve"><value>İndirmeyi iptal et</value></data>
+  <data name="CheckCancelled" xml:space="preserve"><value>Kontrol iptal edildi.</value></data>
+  <data name="DownloadCancelled" xml:space="preserve"><value>İndirme iptal edildi.</value></data>
+  <data name="HaveNewest" xml:space="preserve"><value>Zaten güncel.</value></data>
+  <data name="GotNewer" xml:space="preserve"><value>{0} gecelik sürümü indirildi.</value></data>
+  <data name="UpdateGames" xml:space="preserve"><value>{0} oyunu güncelle</value></data>
+  <data name="UpdateOneGame" xml:space="preserve"><value>1 oyunu güncelle</value></data>
+  <data name="UpdateAllGames" xml:space="preserve"><value>Tüm oyunları güncelle</value></data>
+  <data name="AllGamesCurrent" xml:space="preserve"><value>Tüm oyunlar zaten güncel.</value></data>
+  <data name="RemoveOldBuilds" xml:space="preserve"><value>Eskileri kaldır</value></data>
+  <data name="RemoveOldBuildsSized" xml:space="preserve"><value>Eskileri kaldır ({0})</value></data>
+  <data name="NoOldBuilds" xml:space="preserve"><value>Kaldırılacak eski sürüm yok.</value></data>
+  <data name="RemovedOldBuilds" xml:space="preserve"><value>Eski sürümler kaldırıldı ({0} boşaltıldı).</value></data>
+  <data name="OldBuildsInUse" xml:space="preserve"><value>Dosyalar kullanımda olduğu için eski sürümler kaldırılamadı.</value></data>
+  <data name="SizeKB" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="SizeMB" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="SizeGB" xml:space="preserve"><value>{0:0.0} GB</value></data>
+  <data name="GamesUpToDate" xml:space="preserve"><value>Tüm oyunlar güncel</value></data>
+  <data name="UpdatedGames" xml:space="preserve"><value>Güncellenen: {0}.</value></data>
+  <data name="CouldNotUpdate" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="ExtrasHeading" xml:space="preserve"><value>EKSTRALAR</value></data>
+  <data name="ExtrasExplained" xml:space="preserve"><value>Buraya konulan dosyalar kurulum sırasında her oyunun OptiScaler klasörüne kopyalanır.</value></data>
+  <data name="OpenExtras" xml:space="preserve"><value>Ekstralar klasörünü aç</value></data>
+  <data name="ExtrasEmpty" xml:space="preserve"><value>Boş</value></data>
+  <data name="ExtrasCount" xml:space="preserve"><value>{0} dosya</value></data>
+  <data name="ExtrasOne" xml:space="preserve"><value>1 dosya</value></data>
+
+  <!-- OptiScaler: defaults, and adding a game -->
+
+  <data name="AutoInstallOptiScaler" xml:space="preserve"><value>Tüm oyunlara otomatik kur</value></data>
+  <data name="AutoInstallOptiScalerDetail" xml:space="preserve"><value>Bu varsayılanlarla desteklenen her oyuna OptiScaler kurar. Anti-cheat içeren oyunları atlar.</value></data>
+  <data name="AutoInstalledGames" xml:space="preserve"><value>{0} oyuna kuruldu.</value></data>
+  <data name="AutoInstalledOneGame" xml:space="preserve"><value>1 oyuna kuruldu.</value></data>
+  <data name="AutoInstallNoneNeeded" xml:space="preserve"><value>Uygun tüm oyunlarda zaten OptiScaler kurulu.</value></data>
+  <data name="DefaultsExplained" xml:space="preserve"><value>Yeni oyunlar için başlangıç ayarları. Düzenlediğiniz oyunlar kendi ayarlarını korur.</value></data>
+  <data name="BrowseHint" xml:space="preserve"><value>Oyunun .exe dosyasını seçin.</value></data>
+  <data name="BrowseFolderHint" xml:space="preserve"><value>Bir oyun klasörü açın, ardından Bu klasörü ekle'ye basın.</value></data>
+  <data name="BrowseFolderSavedHint" xml:space="preserve"><value>Bu klasör oyunlar için otomatik olarak taranır.</value></data>
+  <data name="UseThisFolder" xml:space="preserve"><value>Bu klasörü ekle</value></data>
+  <data name="RemoveThisFolder" xml:space="preserve"><value>Bu klasörü kaldır</value></data>
+  <data name="SavedFoldersHeading" xml:space="preserve"><value>KAYITLI KLASÖRLER</value></data>
+  <data name="DrivesHeading" xml:space="preserve"><value>SÜRÜCÜLER</value></data>
+  <data name="RemoveFolder" xml:space="preserve"><value>Klasörü kaldır</value></data>
+  <data name="FolderMissingDetail" xml:space="preserve"><value>{0} (klasör eksik)</value></data>
+  <data name="NoSubfolders" xml:space="preserve"><value>Burada alt klasör yok.</value></data>
+  <data name="BrowseUp" xml:space="preserve"><value>Yukarı</value></data>
+  <data name="ThisPC" xml:space="preserve"><value>Bu Bilgisayar</value></data>
+  <data name="CannotOpenFolder" xml:space="preserve"><value>Klasör açılamadı.</value></data>
+
+  <!-- OptiScaler: when something goes wrong -->
+
+  <data name="TroubleOffline" xml:space="preserve"><value>GitHub'a ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.</value></data>
+  <data name="TroubleNoBuildPublished" xml:space="preserve"><value>GitHub'da doğrulanabilir OptiScaler sürümü bulunamadı.</value></data>
+  <data name="TroubleDownloadDamaged" xml:space="preserve"><value>İndirme doğrulama kontrolünden geçemedi. Lütfen tekrar deneyin.</value></data>
+  <data name="TroubleCannotUnpack" xml:space="preserve"><value>Sürüm paketi açılamadı.</value></data>
+  <data name="TroubleBuildIncomplete" xml:space="preserve"><value>Sürümde gerekli OptiScaler dosyaları eksik.</value></data>
+  <data name="TroubleBuildDamaged" xml:space="preserve"><value>İndirilen sürüm diskte değiştirildiği için temizlendi. Yeniden indirmek için tekrar deneyin.</value></data>
+  <data name="TroubleNoBuild" xml:space="preserve"><value>Henüz indirilmiş sürüm yok.</value></data>
+  <data name="TroubleGameRunning" xml:space="preserve"><value>Oyun çalışıyor. Önce kapatın.</value></data>
+  <data name="TroubleFolderMissing" xml:space="preserve"><value>Oyun klasörü bulunamadı.</value></data>
+  <data name="TroubleNotWritable" xml:space="preserve"><value>Bu klasör yönetici izni gerektiriyor, ancak Tsume bu izne sahip değil.</value></data>
+  <data name="TroubleDiskFull" xml:space="preserve"><value>Yeterli disk alanı yok. OptiScaler yaklaşık 300 MB gerektirir.</value></data>
+  <data name="TroubleFileInUse" xml:space="preserve"><value>Bir dosya kullanımda. Oyunu ve başlatıcısını kapatıp tekrar deneyin.</value></data>
+  <data name="TroubleAlreadyInstalled" xml:space="preserve"><value>OptiScaler buraya zaten kurulu.</value></data>
+  <data name="UpscalerXmxDetail" xml:space="preserve"><value>Intel XMX üzerinde FSR 4 (yalnızca DX12). Oyunda XeSS yerine FSR veya DLSS seçin.</value></data>
+  <data name="UpscalerXmxMissing" xml:space="preserve"><value>Önce Sürüm ve Eklentileri İndir bölümüne XMX arşivini ekleyin. O zamana kadar FSR 4 kullanılır.</value></data>
+  <data name="XmxModelAutoDetail" xml:space="preserve"><value>OptiScaler menüsünde seçilen modeli kullanır</value></data>
+  <data name="XmxModelFullDetail" xml:space="preserve"><value>En iyi kalite için tam FSR 4.1.2 modeli</value></data>
+  <data name="XmxModelLiteDetail" xml:space="preserve"><value>Daha yüksek performans için daha küçük FSR 4.1.2 modeli</value></data>
+  <data name="XmxHeading" xml:space="preserve"><value>XMX ÖLÇEKLEYİCİ</value></data>
+  <data name="XmxExplained" xml:space="preserve"><value>Intel XMX üzerinde FSR 4.1.2 çalıştırır. amd_fidelityfx_upscaler_dx12.7z dosyasını Masaüstü veya İndirilenler'e kaydedip buradan ekleyin.</value></data>
+  <data name="AddXmx" xml:space="preserve"><value>XMX ölçekleyici ekle</value></data>
+  <data name="ReplaceXmx" xml:space="preserve"><value>XMX ölçekleyiciyi güncelle</value></data>
+  <data name="XmxNotAdded" xml:space="preserve"><value>Eklenmedi</value></data>
+  <data name="XmxHeld" xml:space="preserve"><value>Sürüm {0}, eklenme: {1}</value></data>
+  <data name="XmxNotFound" xml:space="preserve"><value>amd_fidelityfx_upscaler_dx12.7z Masaüstü veya İndirilenler'de bulunamadı.</value></data>
+  <data name="XmxAdded" xml:space="preserve"><value>XMX ölçekleyici eklendi. Oyunlar bunu bir sonraki kurulum veya güncellemede alır.</value></data>
+  <data name="XmxSame" xml:space="preserve"><value>Zaten bu XMX ölçekleyici kullanılıyor.</value></data>
+  <data name="XmxReady" xml:space="preserve"><value>XMX ölçekleyiciyi eklemek için güncelleyin.</value></data>
+  <data name="XmxNotInGame" xml:space="preserve"><value>XMX bu oyunda henüz yok. Güncellenene kadar FSR 4 kullanılır.</value></data>
+  <data name="OptiPatcherHeading" xml:space="preserve"><value>OPTIPATCHER</value></data>
+  <data name="OptiPatcherExplained" xml:space="preserve"><value>Desteklenen oyunlarda GPU taklidi olmadan DLSS ve DLSS-FG'yi açar.</value></data>
+  <data name="CompatibilityHeading" xml:space="preserve"><value>UYUMLULUK</value></data>
+  <data name="OptiScalerCompatibility" xml:space="preserve"><value>OptiScaler listesi</value></data>
+  <data name="OptiPatcherCompatibility" xml:space="preserve"><value>OptiPatcher listesi</value></data>
+  <data name="DownloadOptiPatcher" xml:space="preserve"><value>OptiPatcher'ı indir</value></data>
+  <data name="CheckForNewerOptiPatcher" xml:space="preserve"><value>Güncellemeleri kontrol et</value></data>
+  <data name="OptiPatcherNotDownloaded" xml:space="preserve"><value>İndirilmedi</value></data>
+  <data name="OptiPatcherHeld" xml:space="preserve"><value>{0}, indirilme: {1}</value></data>
+  <data name="CheckingOptiPatcher" xml:space="preserve"><value>OptiPatcher kontrol ediliyor…</value></data>
+  <data name="DownloadingOptiPatcher" xml:space="preserve"><value>OptiPatcher {0} indiriliyor…</value></data>
+  <data name="DownloadingOptiPatcherProgress" xml:space="preserve"><value>OptiPatcher {0} indiriliyor… %{1}</value></data>
+  <data name="NewerOptiPatcherAvailableHeading" xml:space="preserve"><value>YENİ OPTIPATCHER MEVCUT</value></data>
+  <data name="DownloadingOptiPatcherHeading" xml:space="preserve"><value>OPTIPATCHER İNDİRİLİYOR</value></data>
+  <data name="HaveNewestOptiPatcher" xml:space="preserve"><value>OptiPatcher {0} güncel.</value></data>
+  <data name="GotOptiPatcher" xml:space="preserve"><value>OptiPatcher {0} indirildi. Her oyun için ayrı ayrı açın.</value></data>
+  <data name="OptiPatcherUpdateReady" xml:space="preserve"><value>OptiPatcher {0} hazır. Kurmak için Güncelle'ye basın.</value></data>
+  <data name="OptiPatcherNotInGame" xml:space="preserve"><value>OptiPatcher bu oyun için henüz kullanılamıyor.</value></data>
+  <data name="BuildLineWithOptiPatcher" xml:space="preserve"><value>{0}, OptiPatcher {1}</value></data>
+  <data name="TroubleNotXmx" xml:space="preserve"><value>Bu arşiv XMX ölçekleyiciyi içermiyor.</value></data>
+  <data name="TroubleNoOptiPatcherPublished" xml:space="preserve"><value>GitHub'da doğrulanabilir OptiPatcher sürümü bulunamadı.</value></data>
+  <data name="TroubleOptiPatcherInvalid" xml:space="preserve"><value>İndirilen OptiPatcher dosyası geçerli bir eklenti değil.</value></data>
+  <data name="TroubleOptiPatcherDamaged" xml:space="preserve"><value>OptiPatcher diskte değiştirildiği için temizlendi. Sürüm ve Eklentileri İndir bölümünden yeniden indirin.</value></data>
+  <data name="TroubleNotInstalled" xml:space="preserve"><value>OptiScaler buraya kurulu değil.</value></data>
+  <data name="TroubleAntiCheat" xml:space="preserve"><value>Anti-cheat içeren oyunlarda kullanılamaz.</value></data>
+  <data name="TroubleOther" xml:space="preserve"><value>İşlem başarısız oldu: {0}</value></data>
+
+  <!-- Outside the panel -->
+
+  <data name="ShortcutDescription" xml:space="preserve"><value>Tsume panelini aç</value></data>
+
+  <!-- The window shown while Tsume is being uninstalled -->
+
+  <data name="UninstallTitle" xml:space="preserve"><value>Tsume kaldırılıyor</value></data>
+  <data name="RestoreGames" xml:space="preserve"><value>Oyunlarımı geri yükle</value></data>
+  <data name="RestoreGamesDetail" xml:space="preserve"><value>OptiScaler'ı {0} oyundan kaldırır ve oyunların orijinal dosyalarını geri yükler.</value></data>
+  <data name="RestoreOneGameDetail" xml:space="preserve"><value>OptiScaler'ı 1 oyundan kaldırır ve oyunun orijinal dosyalarını geri yükler.</value></data>
+  <data name="RestoreGamesExplained" xml:space="preserve"><value>Kapalı bırakılırsa OptiScaler bu oyunlarda kalır ve çalışmaya devam eder. Tsume'yi yeniden kurarak daha sonra kaldırabilirsiniz.</value></data>
+  <data name="RestoreGamesRetry" xml:space="preserve"><value>Sorunu giderip tekrar denemek için devam edin veya bu oyunları olduğu gibi bırakmak için anahtarı kapatın.</value></data>
+  <data name="ContinueUninstall" xml:space="preserve"><value>Devam et</value></data>
+
+  <!-- OptiScaler: restore all games -->
+
+  <data name="RestoreAllGames" xml:space="preserve"><value>Tüm oyunları geri yükle</value></data>
+  <data name="RestoreAllDetail" xml:space="preserve"><value>OptiScaler'ı tüm oyunlardan kaldırır</value></data>
+  <data name="RestoreAllHeading" xml:space="preserve"><value>TÜM OYUNLAR GERİ YÜKLENSİN Mİ?</value></data>
+  <data name="KeepOptiScaler" xml:space="preserve"><value>OptiScaler'ı koru</value></data>
+  <data name="RestoredGames" xml:space="preserve"><value>Geri yüklenen: {0}.</value></data>
+
+  <!-- RTSS overlay -->
+
+  <data name="Rtss" xml:space="preserve"><value>FPS Katmanı</value></data>
+  <data name="RtssNotInstalledTitle" xml:space="preserve"><value>RivaTuner Statistics Server kurulu değil</value></data>
+  <data name="RtssNotInstalledExplained" xml:space="preserve"><value>Tsume yerden tasarruf etmek için RTSS'yi paketlemek yerine ona bağlanır. Otomatik olarak kurun veya Guru3D'den RTSS 7.3.7'yi indirip kendiniz kurun.</value></data>
+  <data name="RtssDownloadOfficial" xml:space="preserve"><value>RTSS 7.3.7'yi indir</value></data>
+  <data name="RtssDownloadOfficialDetail" xml:space="preserve"><value>Guru3D'nin resmi indirme sayfasını açar</value></data>
+  <data name="RtssRunInstaller" xml:space="preserve"><value>İndirilen yükleyiciyi çalıştır</value></data>
+  <data name="RtssRunInstallerDetail" xml:space="preserve"><value>Bulundu: {0}</value></data>
+  <data name="RtssCheckAgain" xml:space="preserve"><value>Tekrar kontrol et</value></data>
+  <data name="RtssCheckAgainDetail" xml:space="preserve"><value>Kurulumdan sonra RTSS'yi ara</value></data>
+  <data name="RtssStillNotFound" xml:space="preserve"><value>RTSS henüz bulunamadı. Kurulumu tamamlayıp tekrar kontrol edin.</value></data>
+  <data name="RtssOpeningDownload" xml:space="preserve"><value>Guru3D'nin resmi RTSS 7.3.7 sayfası açıldı.</value></data>
+  <data name="RtssInstallerFailed" xml:space="preserve"><value>İndirilen RTSS yükleyicisi başlatılamadı.</value></data>
+  <data name="RtssInstallAuto" xml:space="preserve"><value>RTSS'yi otomatik kur</value></data>
+  <data name="RtssInstallAutoDetail" xml:space="preserve"><value>Resmi yükleyiciyi Windows Paket Yöneticisi üzerinden indirir</value></data>
+  <data name="RtssInstallAutoBusy" xml:space="preserve"><value>İndiriliyor ve kuruluyor… bu birkaç dakika sürebilir</value></data>
+  <data name="RtssInstallStagePreparing" xml:space="preserve"><value>Windows Paket Yöneticisi'ne bağlanılıyor…</value></data>
+  <data name="RtssInstallStageDownloading" xml:space="preserve"><value>Resmi RTSS yükleyicisi indiriliyor… Windows izin istemi göründüğünde onaylayın (görev çubuğunda bekliyor olabilir).</value></data>
+  <data name="RtssInstallStageInstalling" xml:space="preserve"><value>RTSS kuruluyor…</value></data>
+  <data name="RtssInstallStageFinishing" xml:space="preserve"><value>Tamamlanıyor…</value></data>
+  <data name="RtssInstallAlreadyRunning" xml:space="preserve"><value>RTSS zaten kuruluyor. Bitmesini bekleyin, ardından tekrar kontrol edin.</value></data>
+  <data name="RtssInstallOffline" xml:space="preserve"><value>İnternet bağlantısı yok. Bağlanıp tekrar deneyin.</value></data>
+  <data name="RtssInstallNoWinget" xml:space="preserve"><value>Windows Paket Yöneticisi bu bilgisayarda yok. Bunun yerine Guru3D'nin indirme sayfasını kullanın.</value></data>
+  <data name="RtssInstallTimedOut" xml:space="preserve"><value>RTSS kurulumu çok uzun sürdü ve durduruldu. Tekrar deneyin veya Guru3D'nin indirme sayfasını kullanın.</value></data>
+  <data name="RtssInstallFailed" xml:space="preserve"><value>RTSS kurulamadı (hata {0}). Windows izin istemini onaylayıp tekrar deneyin veya Guru3D'nin indirme sayfasını kullanın.</value></data>
+  <data name="RtssInstallNotFoundAfter" xml:space="preserve"><value>Kurulum tamamlandı ancak RTSS bulunamadı. Biraz sonra Tekrar kontrol et'i seçin.</value></data>
+  <data name="RtssInstallDone" xml:space="preserve"><value>RTSS {0} kuruldu. Katmanı göstermek için başlatın.</value></data>
+  <data name="RtssInstallDonePlain" xml:space="preserve"><value>RTSS kuruldu. Katmanı göstermek için başlatın.</value></data>
+  <data name="RtssAlreadyInstalled" xml:space="preserve"><value>RTSS zaten kurulu.</value></data>
+
+  <data name="RtssDownloadTitle" xml:space="preserve"><value>RTSS İndir</value></data>
+  <data name="RtssDownloadPage" xml:space="preserve"><value>RTSS'yi indir</value></data>
+  <data name="RtssDownloadPageDetail" xml:space="preserve"><value>Otomatik olarak kurun veya Guru3D'den indirin</value></data>
+  <data name="RtssDownloadPageInstalled" xml:space="preserve"><value>İndir veya Kaldır</value></data>
+  <data name="RtssDownloadPageInstalledDetail" xml:space="preserve"><value>Guru3D'nin indirme sayfası veya RTSS'yi bu bilgisayardan kaldır</value></data>
+  <data name="RtssDownloadPageUpdateDetail" xml:space="preserve"><value>RTSS {0} kurulmaya hazır</value></data>
+  <data name="RtssUpdateHeading" xml:space="preserve"><value>GÜNCELLEME</value></data>
+  <data name="RtssUpdateChecking" xml:space="preserve"><value>Güncellemeler kontrol ediliyor…</value></data>
+  <data name="RtssUpdateUpToDate" xml:space="preserve"><value>Güncel</value></data>
+  <data name="RtssUpdateCheckFailed" xml:space="preserve"><value>Güncellemeler kontrol edilemedi</value></data>
+  <data name="RtssUpdate" xml:space="preserve"><value>RTSS {0} sürümüne güncelle</value></data>
+  <data name="RtssUpdateDetail" xml:space="preserve"><value>Kurulu: {0} · Güncellenirken RTSS kapanır</value></data>
+  <data name="RtssUpdateDetailPlain" xml:space="preserve"><value>Güncellenirken RTSS kapanır</value></data>
+  <data name="RtssUpdateBusy" xml:space="preserve"><value>Güncelleniyor…</value></data>
+  <data name="RtssUpdateStageInstalling" xml:space="preserve"><value>RTSS güncelleniyor…</value></data>
+  <data name="RtssUpdateDone" xml:space="preserve"><value>RTSS {0} sürümüne güncellendi.</value></data>
+  <data name="RtssUpdateFailed" xml:space="preserve"><value>RTSS güncellenemedi (hata {0}). Windows izin istemini onaylayıp tekrar deneyin.</value></data>
+  <data name="RtssUpdateTimedOut" xml:space="preserve"><value>RTSS güncellemesi çok uzun sürdü ve durduruldu. Daha sonra tekrar deneyin.</value></data>
+  <data name="RtssUpdateStillRunning" xml:space="preserve"><value>RTSS kapatılamadığı için güncellenmedi. Sistem tepsisinden kapatıp tekrar deneyin.</value></data>
+  <data name="RtssAutomaticHeading" xml:space="preserve"><value>OTOMATİK KURULUM</value></data>
+  <data name="RtssManualHeading" xml:space="preserve"><value>MANUEL İNDİRME</value></data>
+  <data name="RtssUninstallHeading" xml:space="preserve"><value>KALDIR</value></data>
+  <data name="RtssUninstall" xml:space="preserve"><value>RTSS'yi kaldır</value></data>
+  <data name="RtssUninstallDetail" xml:space="preserve"><value>RTSS {0} sürümünü durdurur ve bu bilgisayardan kaldırır</value></data>
+  <data name="RtssUninstallDetailPlain" xml:space="preserve"><value>RTSS'yi durdurur ve bu bilgisayardan kaldırır</value></data>
+  <data name="RtssUninstallConfirm" xml:space="preserve"><value>Kaldırmak için tekrar basın</value></data>
+  <data name="RtssUninstallConfirmDetail" xml:space="preserve"><value>RTSS kapatılıp kaldırılacak. İptal etmek için geri dönün.</value></data>
+  <data name="RtssUninstallBusy" xml:space="preserve"><value>Kaldırılıyor…</value></data>
+  <data name="RtssUninstalling" xml:space="preserve"><value>RTSS kaldırılıyor… Windows izin istemi göründüğünde onaylayın (görev çubuğunda bekliyor olabilir).</value></data>
+  <data name="RtssUninstallDone" xml:space="preserve"><value>RTSS bu bilgisayardan kaldırıldı.</value></data>
+  <data name="RtssUninstallFailed" xml:space="preserve"><value>RTSS hâlâ kurulu. RTSS'yi kullanan oyunları kapatıp tekrar deneyin veya Windows Ayarları › Uygulamalar'dan kaldırın.</value></data>
+  <data name="RtssUninstallCancelled" xml:space="preserve"><value>RTSS kaldırılmadı. Kaldırmak için Windows izin istemini onaylayın.</value></data>
+  <data name="RtssUninstallStillRunning" xml:space="preserve"><value>RTSS kapatılamadığı için kaldırılmadı. Sistem tepsisinden kapatıp tekrar deneyin.</value></data>
+  <data name="RtssUninstallNotFound" xml:space="preserve"><value>RTSS kaldırıcısı bulunamadı. Bunun yerine Windows Ayarları › Uygulamalar'dan kaldırın.</value></data>
+
+  <data name="RtssOverlayHeading" xml:space="preserve"><value>KATMAN</value></data>
+  <data name="RtssUseTsumeOverlay" xml:space="preserve"><value>FPS Katmanı</value></data>
+  <data name="RtssUseTsumeOverlayOn" xml:space="preserve"><value>RTSS oyunlarda Tsume'nin performans katmanını gösterir</value></data>
+  <data name="RtssUseTsumeOverlayOff" xml:space="preserve"><value>Kapalı. RTSS bunun yerine kendi katman düzeninizi gösterir</value></data>
+
+  <data name="RtssLevelOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="RtssLevelFps" xml:space="preserve"><value>FPS</value></data>
+  <data name="RtssLevelLine" xml:space="preserve"><value>Satır</value></data>
+  <data name="RtssLevelBar" xml:space="preserve"><value>Çubuk</value></data>
+  <data name="RtssLevelDetailed" xml:space="preserve"><value>Ayrıntı</value></data>
+  <data name="RtssLevelFull" xml:space="preserve"><value>Tam</value></data>
+
+  <data name="RtssLevelOffDetail" xml:space="preserve"><value>Tsume'nin katmanı gizli.</value></data>
+  <data name="RtssLevelFpsDetail" xml:space="preserve"><value>Kare hızını ve %1 low değerini gösteren küçük bir kapsül.</value></data>
+  <data name="RtssLevelLineDetail" xml:space="preserve"><value>CPU, GPU, RAM, VRAM, sıcaklık, FPS ve kare süresi grafiği içeren ince tek satırlı şerit.</value></data>
+  <data name="RtssLevelBarDetail" xml:space="preserve"><value>CPU ve GPU kullanım halkaları, sıcaklık, güç, FPS ve %1 low.</value></data>
+  <data name="RtssLevelDetailedDetail" xml:space="preserve"><value>Saat hızları, RAM, VRAM, %0,1 low, kare süresi ve kare süresi grafiğini ekler.</value></data>
+  <data name="RtssLevelFullDetail" xml:space="preserve"><value>CPU, GPU ve kare süresi grafiklerini içeren tam yan panel.</value></data>
+
+  <data name="RtssPositionHeading" xml:space="preserve"><value>Konum ({0})</value></data>
+  <data name="RtssAlignTopLeft" xml:space="preserve"><value>Sol üst</value></data>
+  <data name="RtssAlignTopCenter" xml:space="preserve"><value>Üst orta</value></data>
+  <data name="RtssAlignTopRight" xml:space="preserve"><value>Sağ üst</value></data>
+  <data name="RtssAlignMiddleLeft" xml:space="preserve"><value>Sol orta</value></data>
+  <data name="RtssAlignCenter" xml:space="preserve"><value>Orta</value></data>
+  <data name="RtssAlignMiddleRight" xml:space="preserve"><value>Sağ orta</value></data>
+  <data name="RtssAlignBottomLeft" xml:space="preserve"><value>Sol alt</value></data>
+  <data name="RtssAlignBottomCenter" xml:space="preserve"><value>Alt orta</value></data>
+  <data name="RtssAlignBottomRight" xml:space="preserve"><value>Sağ alt</value></data>
+  <data name="RtssAlignCustom" xml:space="preserve"><value>Özel</value></data>
+  <data name="RtssTouchDrag" xml:space="preserve"><value>Katmanı sürüklemek için dokunun</value></data>
+  <data name="RtssTouchDragDetail" xml:space="preserve"><value>Tsume'yi açmadan ekrandaki etkin FPS katmanını doğrudan sürükleyin</value></data>
+  <data name="RtssAidaConflictAida64" xml:space="preserve"><value>AIDA64 zaten RTSS'nin sensör kanalını kullanıyor. AIDA64 paylaşımlı belleğini kapatın veya kendi düzeninizi korumak için FPS Katmanı'nı kapatın.</value></data>
+  <data name="RtssAidaConflictWinhanced" xml:space="preserve"><value>Winhanced zaten RTSS'nin sensör kanalını kullanıyor. Tsume'nin katmanını kullanmak için Winhanced'i kapatın veya RTSS'de WinhancedOverlayBridge.dll'yi devre dışı bırakın.</value></data>
+  <data name="RtssAidaConflictOther" xml:space="preserve"><value>Başka bir uygulama zaten RTSS'nin AIDA64 sensör kanalını kullanıyor. Kapatın veya kendi düzeninizi korumak için FPS Katmanı'nı kapatın.</value></data>
+
+  <data name="RtssShowOwnOsd" xml:space="preserve"><value>Ekran üstü göstergeyi göster</value></data>
+  <data name="RtssShowOwnOsdDetail" xml:space="preserve"><value>Kendi RTSS katmanınızı açar veya kapatır</value></data>
+
+  <data name="RtssFrameCapHeading" xml:space="preserve"><value>KARE HIZI SINIRI</value></data>
+  <data name="RtssOptiScalerCapHint" xml:space="preserve"><value>OptiScaler kullanıyorsanız bunun yerine OptiScaler'ın kare hızı sınırlayıcısını kullanın.</value></data>
+  <data name="RtssCapCustom" xml:space="preserve"><value>Özel</value></data>
+  <data name="RtssCapSlider" xml:space="preserve"><value>Sınır</value></data>
+  <data name="RtssCapNote" xml:space="preserve"><value>RTSS'nin genel kare hızı sınırını ayarlar. Tsume'nin katmanıyla veya kendi katmanınızla çalışır.</value></data>
+  <data name="RtssCapVrrNote" xml:space="preserve"><value>RTSS'nin genel kare hızı sınırıyla {1} Hz ekranınız için {0} FPS ile sınırlar.</value></data>
+  <data name="RtssFpsShort" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="RtssOsdOn" xml:space="preserve"><value>OSD açık</value></data>
+
+  <data name="RtssOnlineWarning" xml:space="preserve"><value>Çevrimiçi oyunlarda RTSS kullanmak anti-cheat'i tetikleyebilir ve hesap yasaklanmasına yol açabilir. Oynamadan önce RTSS'yi kapatın.</value></data>
+
+  <data name="RtssAppHeading" xml:space="preserve"><value>RIVATUNER</value></data>
+  <data name="RtssStart" xml:space="preserve"><value>RTSS'yi başlat</value></data>
+  <data name="RtssOpenMenu" xml:space="preserve"><value>RTSS'yi aç</value></data>
+  <data name="RtssOpenMenuDetail" xml:space="preserve"><value>RivaTuner Statistics Server penceresini getirir</value></data>
+  <data name="RtssClose" xml:space="preserve"><value>RTSS'yi kapat</value></data>
+  <data name="RtssCloseDetail" xml:space="preserve"><value>RTSS'yi durdurur ve siz yeniden başlatana kadar bağlantısını keser</value></data>
+  <data name="RtssClosing" xml:space="preserve"><value>RTSS kapatılıyor…</value></data>
+  <data name="RtssClosed" xml:space="preserve"><value>RTSS kapatıldı.</value></data>
+  <data name="RtssCloseFailed" xml:space="preserve"><value>RTSS kapatılamadı. Sistem tepsisinden kapatın.</value></data>
+  <data name="RtssOpenMenuFailed" xml:space="preserve"><value>RTSS penceresi açılamadı. Sistem tepsisinden açın.</value></data>
+  <data name="RtssStartWithWindowsDetail" xml:space="preserve"><value>Oturum açtıktan sonra RTSS'yi simge durumunda başlatır</value></data>
+  <data name="RtssStartWithWindowsFailed" xml:space="preserve"><value>RTSS başlangıç ayarı güncellenemedi. Yardımcı hizmetin çalıştığından emin olun.</value></data>
+  <data name="RtssSkipAntiCheat" xml:space="preserve"><value>Anti-cheat oyunlarını atla</value></data>
+  <data name="RtssSkipAntiCheatOn" xml:space="preserve"><value>Anti-cheat içeren {0} oyun RTSS kancasından hariç tutuldu</value></data>
+  <data name="RtssSkipAntiCheatOne" xml:space="preserve"><value>Anti-cheat içeren 1 oyun RTSS kancasından hariç tutuldu</value></data>
+  <data name="RtssSkipAntiCheatNone" xml:space="preserve"><value>Anti-cheat içerdiği algılanan oyunları kancalamadan hariç tutar</value></data>
+  <data name="RtssSkipAntiCheatOff" xml:space="preserve"><value>RTSS imzalıdır ve çoğu oyunda çalışır (EAC dahil)</value></data>
+  <data name="RtssSkipAntiCheatBusy" xml:space="preserve"><value>Kurulu oyunlarda anti-cheat taranıyor…</value></data>
+  <data name="RtssStatusRunning" xml:space="preserve"><value>RTSS {0} · Çalışıyor</value></data>
+  <data name="RtssStatusStopped" xml:space="preserve"><value>RTSS {0} · Çalışmıyor</value></data>
+  <data name="RtssRunningPlain" xml:space="preserve"><value>Çalışıyor</value></data>
+  <data name="RtssStoppedPlain" xml:space="preserve"><value>Çalışmıyor</value></data>
+  <data name="RtssStarting" xml:space="preserve"><value>RTSS başlatılıyor…</value></data>
+  <data name="RtssStartFailed" xml:space="preserve"><value>RTSS başlatılamadı. İzin istemini onaylayın veya Başlat menüsünden açın.</value></data>
+  <data name="RtssNotRunningNote" xml:space="preserve"><value>Katmanı göstermek veya kare hızı sınırı ayarlamak için RTSS'yi başlatın.</value></data>
+  <data name="RtssSavedNote" xml:space="preserve"><value>Değişiklikler RTSS üzerinden anında uygulanır ve kaydedilir.</value></data>
+  <data name="RtssRunningSavedNote" xml:space="preserve"><value>RTSS {0} çalışıyor · Değişiklikler anında uygulanır.</value></data>
+
+  <!-- Controls & layout screen -->
+
+  <data name="ControlsAndLayout" xml:space="preserve"><value>Kontroller ve Düzen</value></data>
+  <data name="ControlsAndLayoutDetail" xml:space="preserve"><value>Hızlı kutucuklar, sistem düzeni ve tuşlar</value></data>
+
+  <data name="PanelPositionHeading" xml:space="preserve"><value>PANEL</value></data>
+  <data name="OpenOnRight" xml:space="preserve"><value>Sağ taraftan aç</value></data>
+  <data name="OpenOnRightDetail" xml:space="preserve"><value>Tsume'yi ekranın sol kenarı yerine sağ kenarından kaydırarak açar</value></data>
+  <data name="RememberLastPage" xml:space="preserve"><value>Son açık sayfayı hatırla</value></data>
+  <data name="RememberLastPageDetail" xml:space="preserve"><value>Tsume'yi ana ekrana dönmek yerine bıraktığınız sayfada yeniden açar</value></data>
+
+  <data name="MainTilesHeading" xml:space="preserve"><value>ANA EKRAN</value></data>
+  <data name="MainTilesTitle" xml:space="preserve"><value>Hızlı kutucuklar</value></data>
+  <data name="MainTilesSummary" xml:space="preserve"><value>{1} kutucuktan {0} tanesi, satır başına {2}</value></data>
+  <data name="MainTilesSummaryNone" xml:space="preserve"><value>Gösterilen kutucuk yok</value></data>
+  <data name="MainTilesCountChip" xml:space="preserve"><value>{0} / {1} kutucuk</value></data>
+  <data name="MainTilesColumnsChip" xml:space="preserve"><value>Satır başına {0}</value></data>
+  <data name="MainTilesPreviewHeading" xml:space="preserve"><value>ANA EKRANDA</value></data>
+  <data name="MainTilesCountBadge" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="MainTilesEmptyPreview" xml:space="preserve"><value>Ana ekranda hızlı kutucuk yok. Eklemek için aşağıdan kutucuk seçin.</value></data>
+  <data name="MainTilesSelectedPosition" xml:space="preserve"><value>Konum {0} / {1}</value></data>
+  <data name="MainTilesMoveLeft" xml:space="preserve"><value>Öne taşı</value></data>
+  <data name="MainTilesMoveRight" xml:space="preserve"><value>Arkaya taşı</value></data>
+  <data name="MainTilesHide" xml:space="preserve"><value>Gizle</value></data>
+  <data name="MainTilesRemoveTile" xml:space="preserve"><value>Kutucuğu gizle</value></data>
+  <data name="MainTilesColumnsHeading" xml:space="preserve"><value>SATIR BAŞINA KUTUCUK</value></data>
+  <data name="MainTilesColumnsChoice" xml:space="preserve"><value>{0} sütun</value></data>
+  <data name="MainTilesAvailableHeading" xml:space="preserve"><value>MEVCUT KUTUCUKLAR</value></data>
+  <data name="MainTilesAvailableHint" xml:space="preserve"><value>Ana ekrana eklemek için bir kutucuk seçin</value></data>
+  <data name="MainTilesAllShown" xml:space="preserve"><value>Mevcut tüm kutucuklar ana ekranda.</value></data>
+  <data name="MainTilesReset" xml:space="preserve"><value>Kutucukları varsayılana sıfırla</value></data>
+  <data name="MainTilesFooterHint" xml:space="preserve"><value>Değişiklikler anında uygulanır. Taşımak veya gizlemek için kutucukları sürükleyin ya da birini seçin.</value></data>
+  <data name="TileMute" xml:space="preserve"><value>Sessize al</value></data>
+  <data name="TileMuted" xml:space="preserve"><value>Sessiz</value></data>
+  <data name="TileSoundOn" xml:space="preserve"><value>Ses açık</value></data>
+  <data name="TileSteam" xml:space="preserve"><value>Steam</value></data>
+  <data name="TileGameBar" xml:space="preserve"><value>Game Bar</value></data>
+  <data name="TileCpuBoost" xml:space="preserve"><value>CPU Boost</value></data>
+  <data name="TileCpuBoostOn" xml:space="preserve"><value>Açık</value></data>
+  <data name="TileCpuBoostOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="TileCpuBoostUnavailable" xml:space="preserve"><value>Kullanılamıyor</value></data>
+
+  <data name="HardwareButtonsHeading" xml:space="preserve"><value>ÖZEL TUŞLAR</value></data>
+  <data name="GameBarButton" xml:space="preserve"><value>Game Bar tuşu</value></data>
+  <data name="GameBarDefault" xml:space="preserve"><value>Xbox Game Bar (Varsayılan)</value></data>
+  <data name="GameBarOpenTsume" xml:space="preserve"><value>Tsume'yi aç</value></data>
+  <data name="GameBarSteam" xml:space="preserve"><value>Steam Big Picture</value></data>
+  <data name="GameBarTaskManager" xml:space="preserve"><value>Görev Yöneticisi</value></data>
+  <data name="GameBarTouchKeyboard" xml:space="preserve"><value>Dokunmatik Klavye</value></data>
+  <data name="GameBarScreenshot" xml:space="preserve"><value>Ekran görüntüsü</value></data>
+  <data name="GameBarShowDesktop" xml:space="preserve"><value>Masaüstünü göster</value></data>
+  <data name="GameBarDisabled" xml:space="preserve"><value>Devre dışı</value></data>
+  <data name="GameBarDefaultDetail" xml:space="preserve"><value>Win+G'ye dokunmaz, böylece Windows, Xbox Game Bar'ı normal şekilde açar</value></data>
+  <data name="GameBarNonNativeDefaultDetail" xml:space="preserve"><value>Basıldığında Xbox Game Bar'ı açar</value></data>
+  <data name="GameBarCustomDetail" xml:space="preserve"><value>Xbox Game Bar'ın açılmaması için tuşu yakalar</value></data>
+  <data name="GameBarMsiCenterWarning" xml:space="preserve"><value>MSI Center M çalışıyor ve Hızlı Ayarlar penceresini açmaya devam edebilir. Ayarlar'dan duraklatın</value></data>
+  <data name="GameBarAcerSenseWarning" xml:space="preserve"><value>PredatorSense çalışıyor ve Hızlı Menü penceresini açmaya devam edebilir. Ayarlar'dan duraklatın</value></data>
+
+  <data name="MButton" xml:space="preserve"><value>M tuşu</value></data>
+  <data name="OemButton" xml:space="preserve"><value>OEM tuşu</value></data>
+  <data name="MButtonDefault" xml:space="preserve"><value>Tsume'yi aç (Varsayılan)</value></data>
+  <data name="MButtonXboxGameBar" xml:space="preserve"><value>Xbox Game Bar</value></data>
+  <data name="MButtonDetailTsume" xml:space="preserve"><value>Tsume'yi açıp kapatmak için M tuşuna kısa basın (MSI Center M duraklatılmışken)</value></data>
+  <data name="MButtonDetailCustom" xml:space="preserve"><value>Kısa basmada bu eylemi çalıştırır (MSI Center M duraklatılmışken)</value></data>
+  <data name="MButtonDetailDisabled" xml:space="preserve"><value>M tuşu Tsume tarafından yok sayılır</value></data>
+  <data name="MButtonMsiCenterWarning" xml:space="preserve"><value>MSI Center M çalışıyor ve M tuşunu kontrol ediyor. Yeniden atamak için Ayarlar'dan duraklatın</value></data>
+  <data name="MButtonAcerSenseWarning" xml:space="preserve"><value>PredatorSense çalışıyor ve OEM tuşunu kontrol ediyor. Yeniden atamak için Ayarlar'dan duraklatın</value></data>
+  <data name="PredatorButtonDetailTsume" xml:space="preserve"><value>Tsume'yi açıp kapatmak için OEM tuşuna kısa basın (PredatorSense duraklatılmışken)</value></data>
+  <data name="PredatorButtonDetailCustom" xml:space="preserve"><value>Kısa basmada bu eylemi çalıştırır (PredatorSense duraklatılmışken)</value></data>
+  <data name="PredatorButtonDetailDisabled" xml:space="preserve"><value>OEM tuşu Tsume tarafından yok sayılır</value></data>
+
+  <data name="BackButtonsHeading" xml:space="preserve"><value>ARKA TUŞLAR</value></data>
+  <data name="BackButtonUnbound" xml:space="preserve"><value>Atanmamış</value></data>
+  <data name="BackButtonMacro" xml:space="preserve"><value>Makro (OEM)</value></data>
+  <data name="BackButtonKeySlot" xml:space="preserve"><value>Tuş {0}</value></data>
+  <data name="BackButtonAddKey" xml:space="preserve"><value>Eş zamanlı tuş ekle</value></data>
+  <data name="BackButtonRemoveKey" xml:space="preserve"><value>Tuşu kaldır</value></data>
+  <data name="BackButtonMultiHint" xml:space="preserve"><value>Aynı anda birlikte basılır (en fazla {0} tuş)</value></data>
+  <data name="DedicatedActionsHeading" xml:space="preserve"><value>ÖZEL EYLEMLER</value></data>
+  <data name="DedicatedActionsTitle" xml:space="preserve"><value>Özel eylemler</value></data>
+  <data name="DedicatedActionsNoneActive" xml:space="preserve"><value>Atanmış kısayol yok</value></data>
+  <data name="DedicatedActionsActiveSummary" xml:space="preserve"><value>{0} etkin: {1}</value></data>
+  <data name="DedicatedActionsOneActiveSummary" xml:space="preserve"><value>1 etkin: {0}</value></data>
+  <data name="DedicatedActionsActiveChip" xml:space="preserve"><value>{0} etkin</value></data>
+  <data name="DedicatedActionsOneActiveChip" xml:space="preserve"><value>1 etkin</value></data>
+  <data name="DedicatedActionsTabActive" xml:space="preserve"><value>Etkin</value></data>
+  <data name="DedicatedActionsTabTsume" xml:space="preserve"><value>Tsume</value></data>
+  <data name="DedicatedActionsTabSystem" xml:space="preserve"><value>Sistem</value></data>
+  <data name="DedicatedActionsBrowseHint" xml:space="preserve"><value>Daha fazla eylem atamak için yukarıdan Tsume veya Sistem sekmesine geçin.</value></data>
+  <data name="DedicatedActionsSystemButtonHint" xml:space="preserve"><value>Bir sistem tuşunu tek başına atamak önceki eylemini kaldırır. İkisini de korumak için başka bir tuş ekleyin.</value></data>
+  <data name="DedicatedActionsFooterHint" xml:space="preserve"><value>En fazla {0} tuşu aynı anda basılı tutun. Değişiklikler anında kaydedilir.</value></data>
+  <data name="SystemButtonsHeading" xml:space="preserve"><value>SİSTEM TUŞLARI</value></data>
+  <data name="SystemButtonsTitle" xml:space="preserve"><value>Sistem tuşları</value></data>
+  <data name="SystemButtonsDetailAll" xml:space="preserve"><value>Donanım tuşları ve arka pedallar</value></data>
+  <data name="SystemButtonsDetailHardware" xml:space="preserve"><value>Özel donanım tuşlarını yeniden ata</value></data>
+  <data name="SystemButtonsDetailBack" xml:space="preserve"><value>Arka pedalları yeniden ata</value></data>
+  <data name="SystemButtonCustomDetail" xml:space="preserve"><value>Özel eylemler bölümünde atandı</value></data>
+  <data name="DedicatedActionOpenTsume" xml:space="preserve"><value>Tsume'yi aç</value></data>
+  <data name="DedicatedActionOpenTsumeDetail" xml:space="preserve"><value>Tsume panelini açar veya kapatır</value></data>
+  <data name="DedicatedActionFpsOverlay" xml:space="preserve"><value>FPS katmanı</value></data>
+  <data name="DedicatedActionFpsOverlayDetail" xml:space="preserve"><value>RTSS performans katmanını açar veya kapatır</value></data>
+  <data name="DedicatedActionCyclePerformance" xml:space="preserve"><value>Performans modunu değiştir</value></data>
+  <data name="DedicatedActionCyclePerformanceDetail" xml:space="preserve"><value>Cihazınızın güç profilleri arasında geçiş yapar</value></data>
+  <data name="DedicatedActionCycleRefreshRate" xml:space="preserve"><value>Yenileme hızını değiştir</value></data>
+  <data name="DedicatedActionCycleRefreshRateDetail" xml:space="preserve"><value>Mevcut ekran yenileme hızları arasında geçiş yapar</value></data>
+  <data name="DedicatedActionToggleFanBoost" xml:space="preserve"><value>Fan modunu değiştir</value></data>
+  <data name="DedicatedActionToggleFanBoostDetail" xml:space="preserve"><value>Otomatik ile özel fan profilleriniz arasında geçiş yapar</value></data>
+  <data name="DedicatedActionToggleControllerMode" xml:space="preserve"><value>Kontrolcü modu</value></data>
+  <data name="DedicatedActionToggleControllerModeDetail" xml:space="preserve"><value>Dahili kontrolcüyü Oyun kumandası ve İmleç modu arasında değiştirir</value></data>
+  <data name="DedicatedActionScreenshot" xml:space="preserve"><value>Ekran görüntüsü</value></data>
+  <data name="DedicatedActionScreenshotDetail" xml:space="preserve"><value>Pictures\Screenshots klasörüne tam ekran görüntüsü kaydeder</value></data>
+  <data name="DedicatedActionTouchKeyboard" xml:space="preserve"><value>Dokunmatik klavye</value></data>
+  <data name="DedicatedActionTouchKeyboardDetail" xml:space="preserve"><value>Windows ekran klavyesini gösterir veya gizler</value></data>
+  <data name="DedicatedActionShowDesktop" xml:space="preserve"><value>Masaüstünü göster</value></data>
+  <data name="DedicatedActionShowDesktopDetail" xml:space="preserve"><value>Tüm pencereleri simge durumuna küçültür veya Xbox Tam Ekran Deneyimi'nden çıkar</value></data>
+  <data name="DedicatedActionTaskManager" xml:space="preserve"><value>Görev Yöneticisi</value></data>
+  <data name="DedicatedActionTaskManagerDetail" xml:space="preserve"><value>Windows Görev Yöneticisi'ni açar</value></data>
+  <data name="DedicatedActionToggleMute" xml:space="preserve"><value>Sesi kapat</value></data>
+  <data name="DedicatedActionToggleMuteDetail" xml:space="preserve"><value>Sistem hoparlörlerinin sesini kapatır veya açar</value></data>
+  <data name="DedicatedActionSteamBigPicture" xml:space="preserve"><value>Steam Big Picture</value></data>
+  <data name="DedicatedActionSteamBigPictureDetail" xml:space="preserve"><value>Steam Big Picture modunu başlatır veya öne getirir</value></data>
+  <data name="DedicatedActionXboxGameBar" xml:space="preserve"><value>Xbox Game Bar</value></data>
+  <data name="DedicatedActionXboxGameBarDetail" xml:space="preserve"><value>Xbox Game Bar katmanını açar veya kapatır</value></data>
+  <data name="ControlsSaved" xml:space="preserve"><value>Panel ve tuş ayarları anında kaydedilir; arka tuşlar çıktığınızda kontrolcüye kaydedilir.</value></data>
+  <data name="ControlsSavedPanelOnly" xml:space="preserve"><value>Panel ve tuş ayarları anında kaydedilir.</value></data>
+  <data name="ControlsMsiCenterRuns" xml:space="preserve"><value>MSI Center M çalışıyor ve arka tuş atamalarını geri alabilir.</value></data>
+  <data name="ControlsAcerSenseRuns" xml:space="preserve"><value>PredatorSense çalışıyor ve arka tuş atamalarını geri alabilir.</value></data>
+
+  <!-- Developer options & Hardware Discovery -->
+
+  <data name="DeveloperOptions" xml:space="preserve"><value>Geliştirici seçenekleri</value></data>
+  <data name="DeveloperOptionsDetail" xml:space="preserve"><value>Donanım keşfi, tuş eşleme ve cihaz desteği günlüğü</value></data>
+  <data name="DeveloperDiscoveryHeading" xml:space="preserve"><value>CİHAZ DESTEĞİ</value></data>
+  <data name="OpenHardwareDiscovery" xml:space="preserve"><value>Donanım Keşfi</value></data>
+  <data name="OpenHardwareDiscoveryDetail" xml:space="preserve"><value>Hızlı taramalar, rehberli yakalama, izleme modu ve tuş eşleme için ayrı bir pencere açar</value></data>
+  <data name="QuickHardwareSnapshot" xml:space="preserve"><value>Hızlı donanım anlık görüntüsü</value></data>
+  <data name="QuickHardwareSnapshotDetail" xml:space="preserve"><value>Doğrudan Masaüstüne kaydedilen 10 saniyelik müdahale gerektirmeyen salt okunur tarama</value></data>
+  <data name="QuickHardwareSnapshotBusy" xml:space="preserve"><value>Donanım taranıyor (salt okunur)…</value></data>
+  <data name="QuickHardwareSnapshotDone" xml:space="preserve"><value>Masaüstüne kaydedildi ve panoya kopyalandı</value></data>
+  <data name="QuickHardwareSnapshotFailed" xml:space="preserve"><value>Anlık görüntü başarısız: {0}</value></data>
+  <data name="DeveloperDiagnosticsHeading" xml:space="preserve"><value>TANILAMA</value></data>
+  <data name="CheckEnvironment" xml:space="preserve"><value>Ortam ve geri okuma kontrolü</value></data>
+  <data name="CheckEnvironmentDetail" xml:space="preserve"><value>Yardımcı durumunu, CPU boost modunu, OEM yazılımını ve canlı değerleri doğrular</value></data>
+  <data name="CheckEnvironmentBusy" xml:space="preserve"><value>Ortam kontrol ediliyor…</value></data>
+  <data name="IncludeHardwareInLogs" xml:space="preserve"><value>Günlüklere donanım bilgisini ekle</value></data>
+  <data name="IncludeHardwareInLogsDetail" xml:space="preserve"><value>Günlükleri paylaş paketine salt okunur bir donanım envanteri ekler (desteklenmeyen cihazlarda her zaman açık)</value></data>
+  <data name="DeveloperFirmwareChecksHeading" xml:space="preserve"><value>DONANIM YAZILIMI DOĞRULAMA</value></data>
+  <data name="RunFirmwareProbe" xml:space="preserve"><value>Donanım yazılımı yoklaması</value></data>
+  <data name="RunFirmwareProbeDetail" xml:space="preserve"><value>Salt okunur EC yazmaçları, WMI tabloları ve 256 baytlık EC dökümü</value></data>
+  <data name="RunFirmwareProbeBusy" xml:space="preserve"><value>Donanım yazılımı okunuyor (salt okunur)…</value></data>
+  <data name="RunWriteCheck" xml:space="preserve"><value>Yazma kontrolü</value></data>
+  <data name="RunWriteCheckDetail" xml:space="preserve"><value>Her Tsume yazmacını mevcut değeriyle yeniden yazar ve geri okur</value></data>
+  <data name="RunWriteCheckBusy" xml:space="preserve"><value>Değişiklik yapmayan yazma kontrolü çalıştırılıyor…</value></data>
+  <data name="RunModeCheck" xml:space="preserve"><value>Mod kontrolü</value></data>
+  <data name="RunModeCheckDetail" xml:space="preserve"><value>Dengeli ve Tasarruf modlarını test eder (~35 sn yük, fanlar hızlanır), sonra geri yükler</value></data>
+  <data name="RunModeCheckBusy" xml:space="preserve"><value>Mod kontrolü çalıştırılıyor (~35 sn, fanlar hızlanacak)…</value></data>
+  <data name="FirmwareCheckLogged" xml:space="preserve"><value>firmware-checks.log dosyasına kaydedildi · Göndermek için Günlükleri paylaş'ı kullanın</value></data>
+  <data name="FirmwareCheckLoggedMsiWarning" xml:space="preserve"><value>Kaydedildi (MSI Center M çalışıyordu; temiz kontroller için duraklatın)</value></data>
+  <data name="FirmwareCheckFailed" xml:space="preserve"><value>Kontrol başarısız: {0}</value></data>
+  <data name="DeveloperShareLogsDetail" xml:space="preserve"><value>Masaüstüne firmware-checks.log içeren bir zip dışa aktarır</value></data>
+  <data name="HardwareDiscoveryTitle" xml:space="preserve"><value>Donanım Keşfi</value></data>
+  <data name="HardwareDiscoverySubtitle" xml:space="preserve"><value>Tsume'ye tam el konsolu desteği eklemek için %100 salt okunur cihaz günlüğü</value></data>
+
+</root>
