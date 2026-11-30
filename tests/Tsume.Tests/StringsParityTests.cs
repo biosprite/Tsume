@@ -155,6 +155,7 @@ public sealed partial class StringsParityTests
         Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.de.resx", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.es.resx", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.fr.resx", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.it.resx", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.ja.resx", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.ko.resx", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.pl.resx", StringComparison.OrdinalIgnoreCase));
@@ -247,6 +248,9 @@ public sealed partial class StringsParityTests
         Assert.Equal("fr", AppLanguage.Normalize("fr"));
         Assert.Equal("fr", AppLanguage.Normalize("fr-FR"));
         Assert.Equal("fr", AppLanguage.Normalize("fr-CA"));
+        Assert.Equal("it", AppLanguage.Normalize("it"));
+        Assert.Equal("it", AppLanguage.Normalize("it-IT"));
+        Assert.Equal("it", AppLanguage.Normalize("it-CH"));
         Assert.Equal("ja", AppLanguage.Normalize("ja"));
         Assert.Equal("ja", AppLanguage.Normalize("ja-JP"));
         Assert.Equal("ko", AppLanguage.Normalize("ko"));
@@ -326,6 +330,24 @@ public sealed partial class StringsParityTests
             Assert.Equal("2 actives : Ouvrir Tsume, Capture", Strings.DedicatedActionsActiveSummary(2, "Ouvrir Tsume, Capture"));
             Assert.Equal("dimanche 29 novembre", new DateTime(2026, 11, 29).ToString(Strings.HeaderDate, AppLanguage.DateCulture));
             Assert.Equal("29 nov. 26", new DateTime(2026, 11, 29).ToString(Strings.ShortDate, AppLanguage.DateCulture));
+
+            AppLanguage.Apply("it");
+            Assert.Equal("it", AppLanguage.CurrentCode);
+            Assert.Equal("Impostazioni", Strings.Settings);
+            Assert.Equal("Lingua dell'app", Strings.AppLanguage);
+            Assert.Equal("OptiScaler", Strings.OptiScaler);
+            Assert.Equal("Impostazioni", LocSource.Instance["Settings"]);
+            Assert.Contains("DLSS", Strings.SpoofNvidiaDetail, StringComparison.Ordinal);
+            var itFanChip = Tsume.App.Controls.FanCurveEditor.HintChip.WithButtonA(Strings.FanEditPrompt);
+            Assert.Equal("Premi", itFanChip.Prefix);
+            Assert.Equal(Tsume.App.Theme.Glyphs.ButtonA, itFanChip.Glyph);
+            Assert.Equal("per modificare", itFanChip.Suffix);
+            Assert.Equal("1 attiva", Strings.DedicatedActionsActiveChip(1));
+            Assert.Equal("2 attive", Strings.DedicatedActionsActiveChip(2));
+            Assert.Equal("1 attiva: Apri Tsume", Strings.DedicatedActionsActiveSummary(1, "Apri Tsume"));
+            Assert.Equal("2 attive: Apri Tsume, Screenshot", Strings.DedicatedActionsActiveSummary(2, "Apri Tsume, Screenshot"));
+            Assert.Equal("29/11/2026", new DateTime(2026, 11, 29).ToString(Strings.ShortDate, AppLanguage.DateCulture));
+            Assert.Equal("domenica 29 novembre", new DateTime(2026, 11, 29).ToString(Strings.HeaderDate, AppLanguage.DateCulture));
 
             AppLanguage.Apply("ja");
             Assert.Equal("ja", AppLanguage.CurrentCode);
@@ -462,8 +484,8 @@ public sealed partial class StringsParityTests
             Assert.Equal("2 active", Strings.DedicatedActionsActiveChip(2));
             Assert.Equal("1 active: Open Tsume", Strings.DedicatedActionsActiveSummary(1, "Open Tsume"));
 
-            Assert.True(locNotified >= 11);
-            Assert.True(appChanged >= 11);
+            Assert.True(locNotified >= 12);
+            Assert.True(appChanged >= 12);
         }
         finally
         {
