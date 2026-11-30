@@ -26,6 +26,7 @@ public static class AppLanguage
         new("fr", "Français"),
         new("ja", "日本語"),
         new("ko", "한국어"),
+        new("pl", "Polski"),
         new("pt-BR", "Português (Brasil)"),
         new("ru", "Русский"),
         new("zh-Hans", "简体中文"),
