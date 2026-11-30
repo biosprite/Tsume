@@ -156,6 +156,7 @@ public sealed partial class StringsParityTests
         Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.es.resx", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.fr.resx", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.ja.resx", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.zh-Hans.resx", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.zh-Hant.resx", StringComparison.OrdinalIgnoreCase));
 
         foreach (var supported in AppLanguage.Supported.Where(entry => !entry.Code.Equals("en", StringComparison.OrdinalIgnoreCase)))
@@ -244,13 +245,15 @@ public sealed partial class StringsParityTests
         Assert.Equal("fr", AppLanguage.Normalize("fr-CA"));
         Assert.Equal("ja", AppLanguage.Normalize("ja"));
         Assert.Equal("ja", AppLanguage.Normalize("ja-JP"));
+        Assert.Equal("zh-Hans", AppLanguage.Normalize("zh-Hans"));
+        Assert.Equal("zh-Hans", AppLanguage.Normalize("zh-CN"));
+        Assert.Equal("zh-Hans", AppLanguage.Normalize("zh-SG"));
+        Assert.Equal("zh-Hans", AppLanguage.Normalize("zh-Hans-CN"));
         Assert.Equal("zh-Hant", AppLanguage.Normalize("zh-Hant"));
         Assert.Equal("zh-Hant", AppLanguage.Normalize("zh-TW"));
         Assert.Equal("zh-Hant", AppLanguage.Normalize("zh-HK"));
         Assert.Equal("zh-Hant", AppLanguage.Normalize("zh-MO"));
         Assert.Equal("zh-Hant", AppLanguage.Normalize("zh-Hant-TW"));
-        Assert.Null(AppLanguage.Normalize("zh-CN"));
-        Assert.Null(AppLanguage.Normalize("zh-Hans"));
 
         var locNotified = 0;
         var appChanged = 0;
@@ -328,6 +331,24 @@ public sealed partial class StringsParityTests
             Assert.Equal("2026/11/29", new DateTime(2026, 11, 29).ToString(Strings.ShortDate, AppLanguage.DateCulture));
             Assert.Equal("11月29日 (日)", new DateTime(2026, 11, 29).ToString(Strings.HeaderDate, AppLanguage.DateCulture));
 
+            AppLanguage.Apply("zh-Hans");
+            Assert.Equal("zh-Hans", AppLanguage.CurrentCode);
+            Assert.Equal("设置", Strings.Settings);
+            Assert.Equal("应用语言", Strings.AppLanguage);
+            Assert.Equal("OptiScaler", Strings.OptiScaler);
+            Assert.Equal("设置", LocSource.Instance["Settings"]);
+            Assert.Contains("DLSS", Strings.SpoofNvidiaDetail, StringComparison.Ordinal);
+            var zhHansFanChip = Tsume.App.Controls.FanCurveEditor.HintChip.WithButtonA(Strings.FanEditPrompt);
+            Assert.Equal("按", zhHansFanChip.Prefix);
+            Assert.Equal(Tsume.App.Theme.Glyphs.ButtonA, zhHansFanChip.Glyph);
+            Assert.Equal("编辑", zhHansFanChip.Suffix);
+            Assert.Equal("已启用 1 项", Strings.DedicatedActionsActiveChip(1));
+            Assert.Equal("已启用 2 项", Strings.DedicatedActionsActiveChip(2));
+            Assert.Equal("已启用 1 项：打开 Tsume", Strings.DedicatedActionsActiveSummary(1, "打开 Tsume"));
+            Assert.Equal("已启用 2 项：打开 Tsume, 截图", Strings.DedicatedActionsActiveSummary(2, "打开 Tsume, 截图"));
+            Assert.Equal("2026/11/29", new DateTime(2026, 11, 29).ToString(Strings.ShortDate, AppLanguage.DateCulture));
+            Assert.Equal("11月29日 (周日)", new DateTime(2026, 11, 29).ToString(Strings.HeaderDate, AppLanguage.DateCulture));
+
             AppLanguage.Apply("zh-Hant");
             Assert.Equal("zh-Hant", AppLanguage.CurrentCode);
             Assert.Equal("設定", Strings.Settings);
@@ -355,8 +376,8 @@ public sealed partial class StringsParityTests
             Assert.Equal("2 active", Strings.DedicatedActionsActiveChip(2));
             Assert.Equal("1 active: Open Tsume", Strings.DedicatedActionsActiveSummary(1, "Open Tsume"));
 
-            Assert.True(locNotified >= 6);
-            Assert.True(appChanged >= 6);
+            Assert.True(locNotified >= 7);
+            Assert.True(appChanged >= 7);
         }
         finally
         {

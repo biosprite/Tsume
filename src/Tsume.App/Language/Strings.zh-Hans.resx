@@ -1,0 +1,802 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+
+  <!--
+       Tsume 的简体中文翻译文件。
+       专有名词、品牌名称与常见技术术语（DLSS、FSR、XeSS、XMX、OptiScaler、
+       OptiPatcher、RTSS、VRR、FPS、DirectX、Vulkan 等）保持原文。
+  -->
+
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Header -->
+
+  <data name="HeaderDate" xml:space="preserve">
+    <value>M月d日 (ddd)</value>
+    <comment>日期格式：M = 月，d = 日，ddd = 星期简称。</comment>
+  </data>
+  <data name="ShortDate" xml:space="preserve">
+    <value>yyyy/MM/dd</value>
+    <comment>构建日期的精简格式（例如 2026/11/22）。</comment>
+  </data>
+
+  <!-- Performance -->
+
+  <data name="PerformanceHeading" xml:space="preserve"><value>性能</value></data>
+  <data name="ModeEndurance" xml:space="preserve"><value>续航</value></data>
+  <data name="ModeBalanced" xml:space="preserve"><value>平衡</value></data>
+  <data name="ModePerformance" xml:space="preserve"><value>性能</value></data>
+  <data name="ModeManual" xml:space="preserve"><value>手动</value></data>
+  <data name="Sustained" xml:space="preserve"><value>持续</value></data>
+  <data name="Boost" xml:space="preserve"><value>加速</value></data>
+  <data name="FastBoost" xml:space="preserve"><value>瞬时加速</value></data>
+
+  <data name="Cpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="Fan" xml:space="preserve"><value>风扇</value></data>
+
+  <data name="Watts" xml:space="preserve"><value>{0} W</value></data>
+  <data name="WattsPair" xml:space="preserve"><value>{0}/{1} W</value></data>
+  <data name="BatteryCapNote" xml:space="preserve"><value>电池供电时上限为 {0} W</value></data>
+  <data name="Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="FanSpeed" xml:space="preserve"><value>{0} rpm</value></data>
+  <data name="NoReading" xml:space="preserve"><value>–</value></data>
+  <data name="HelperOffline" xml:space="preserve"><value>辅助服务离线，性能模式不可用。</value></data>
+  <data name="DeviceNotSupported" xml:space="preserve"><value>不支持此设备，性能模式不可用。</value></data>
+  <data name="OnlineGameCaution" xml:space="preserve"><value>仅限单人游戏。在联机游戏中使用 OptiScaler 可能导致封号。</value></data>
+
+  <!-- Quick actions -->
+
+  <data name="RefreshRate" xml:space="preserve"><value>刷新率</value></data>
+  <data name="RefreshRateValue" xml:space="preserve"><value>{0} Hz</value></data>
+  <data name="Resolution" xml:space="preserve"><value>分辨率</value></data>
+  <data name="ResolutionValue" xml:space="preserve"><value>{0}p</value></data>
+  <data name="Fans" xml:space="preserve"><value>风扇</value></data>
+  <data name="FansSettingsDetail" xml:space="preserve"><value>风扇模式与自定义曲线</value></data>
+  <data name="FanAuto" xml:space="preserve"><value>自动</value></data>
+  <data name="FanMax" xml:space="preserve"><value>最大</value></data>
+  <data name="FanCustom" xml:space="preserve"><value>自定义</value></data>
+  <data name="FanUnavailable" xml:space="preserve"><value>不可用</value></data>
+  <data name="FanCurve" xml:space="preserve"><value>风扇曲线</value></data>
+  <data name="FanReset" xml:space="preserve"><value>恢复默认</value></data>
+  <data name="FanSaved" xml:space="preserve"><value>更改会立即生效并保存。</value></data>
+  <data name="FanFloorHint" xml:space="preserve"><value>高温时 Tsume 会维持最低风扇转速下限，因此阴影区域不可设置。</value></data>
+  <data name="FanAutoNote" xml:space="preserve"><value>“自动”将遵循此处显示的设备默认曲线。</value></data>
+  <data name="FanCurveUnavailable" xml:space="preserve"><value>此设备不支持自定义风扇曲线。</value></data>
+  <data name="FanCustomElsewhere" xml:space="preserve"><value>风扇当前正在使用 Tsume 外部设置的自定义曲线。</value></data>
+  <data name="FanProfiles" xml:space="preserve"><value>自定义风扇配置</value></data>
+  <data name="FanProfileRename" xml:space="preserve"><value>重命名配置</value></data>
+  <data name="FanProfileRenameSave" xml:space="preserve"><value>保存名称</value></data>
+  <data name="FanStockUnknown" xml:space="preserve"><value>无法读取设备默认曲线，因此已禁用“恢复默认”。</value></data>
+  <data name="FanProfileAdrift" xml:space="preserve"><value>风扇当前未使用“{0}”的曲线。再次选择“{0}”以重新应用。</value></data>
+  <data name="FanCustomProfile" xml:space="preserve"><value>自定义 {0}</value></data>
+  <data name="FanProfile" xml:space="preserve"><value>配置 {0}</value></data>
+  <data name="FanCurveUnreadable" xml:space="preserve"><value>无法读取风扇曲线，更新 Tsume 可能会解决此问题。</value></data>
+  <data name="FanCurveReading" xml:space="preserve"><value>正在读取风扇曲线…</value></data>
+  <data name="FanEditPrompt" xml:space="preserve"><value>按 A 编辑</value></data>
+  <data name="FanEditSpeed" xml:space="preserve"><value>上下调整转速</value></data>
+  <data name="FanEditPoint" xml:space="preserve"><value>左右切换节点</value></data>
+  <data name="FanEditDone" xml:space="preserve"><value>B 完成</value></data>
+  <data name="FanPercent" xml:space="preserve"><value>{0}%</value></data>
+  <data name="FanDegreesTick" xml:space="preserve"><value>{0}°</value></data>
+  <data name="Keyboard" xml:space="preserve"><value>键盘</value></data>
+  <data name="Screenshot" xml:space="preserve"><value>截图</value></data>
+  <data name="TaskManager" xml:space="preserve"><value>任务管理器</value></data>
+  <data name="Desktop" xml:space="preserve"><value>桌面</value></data>
+  <data name="Controller" xml:space="preserve"><value>控制器</value></data>
+  <data name="PadGamepad" xml:space="preserve"><value>手柄</value></data>
+  <data name="PadCursor" xml:space="preserve"><value>光标</value></data>
+  <data name="PadUnavailable" xml:space="preserve"><value>不可用</value></data>
+
+  <!-- Footer -->
+
+  <data name="Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="Power" xml:space="preserve"><value>电源</value></data>
+  <data name="Back" xml:space="preserve"><value>返回</value></data>
+
+  <!-- Power sheet -->
+
+  <data name="PowerHeading" xml:space="preserve"><value>电源</value></data>
+  <data name="Hibernate" xml:space="preserve"><value>休眠</value></data>
+  <data name="Lock" xml:space="preserve"><value>锁定</value></data>
+  <data name="Restart" xml:space="preserve"><value>重启</value></data>
+  <data name="ShutDown" xml:space="preserve"><value>关机</value></data>
+
+  <!-- Settings screen -->
+
+  <data name="GeneralHeading" xml:space="preserve"><value>常规</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>开机自启</value></data>
+  <data name="StartWithWindowsDetail" xml:space="preserve"><value>登录 Windows 后在后台待命</value></data>
+  <data name="ShowInStartMenu" xml:space="preserve"><value>在开始菜单中显示</value></data>
+  <data name="ShowInStartMenuDetail" xml:space="preserve"><value>在应用列表中保留 Tsume 快捷方式</value></data>
+
+  <data name="ChargeLimit" xml:space="preserve"><value>充电上限</value></data>
+  <data name="Percent" xml:space="preserve"><value>{0}%</value></data>
+  <data name="ChargeLimitUnavailable" xml:space="preserve"><value>未找到辅助服务</value></data>
+  <data name="ChargeLimitFull" xml:space="preserve"><value>充至 100%</value></data>
+  <data name="ChargeLimitStops" xml:space="preserve"><value>充至 {0}% 时停止充电</value></data>
+  <data name="ChargeResting" xml:space="preserve"><value>正在使用外接电源</value></data>
+  <data name="ChargeRestingHint" xml:space="preserve"><value>电池已暂停充电，电量低于 {0}% 时恢复充电。</value></data>
+  <data name="ChargeCharging" xml:space="preserve"><value>正在充电至 {0}%</value></data>
+  <data name="ChargeDraining" xml:space="preserve"><value>已接通电源，正在使用电池供电</value></data>
+  <data name="ChargeOnBattery" xml:space="preserve"><value>使用电池中，充电上限 {0}%</value></data>
+
+  <data name="PauseMsiCenter" xml:space="preserve"><value>暂停 MSI Center M</value></data>
+  <data name="MsiCenterPaused" xml:space="preserve"><value>已暂停：按 M 键可打开 Tsume</value></data>
+  <data name="MsiCenterRunning" xml:space="preserve"><value>运行中：由其接管 M 键</value></data>
+  <data name="MsiCenterNoHelper" xml:space="preserve"><value>运行中：未找到辅助服务</value></data>
+
+  <data name="PauseAcerSense" xml:space="preserve"><value>暂停 PredatorSense</value></data>
+  <data name="AcerSensePaused" xml:space="preserve"><value>已暂停：已停止 PredatorSense 与灯光服务</value></data>
+  <data name="AcerSenseRunning" xml:space="preserve"><value>运行中：由其接管按键、模式与灯光</value></data>
+  <data name="AcerSenseNoHelper" xml:space="preserve"><value>运行中：未找到辅助服务</value></data>
+
+  <data name="TroubleshootingHeading" xml:space="preserve"><value>故障排查</value></data>
+  <data name="ShareLogs" xml:space="preserve"><value>分享日志</value></data>
+  <data name="ShareLogsDetail" xml:space="preserve"><value>将压缩包保存到桌面并复制到剪贴板</value></data>
+  <data name="ShareLogsBusy" xml:space="preserve"><value>正在收集日志…</value></data>
+  <data name="ShareLogsFailed" xml:space="preserve"><value>无法保存日志：{0}</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>打开应用数据文件夹</value></data>
+  <data name="OpenDataFolderDetail" xml:space="preserve"><value>设置、日志与 OptiScaler 文件</value></data>
+
+  <data name="QuitTsume" xml:space="preserve"><value>退出 Tsume</value></data>
+
+  <!-- Lighting screen -->
+
+  <data name="Lighting" xml:space="preserve"><value>灯光</value></data>
+  <data name="EffectHeading" xml:space="preserve"><value>灯效</value></data>
+  <data name="EffectOff" xml:space="preserve"><value>关闭</value></data>
+  <data name="EffectSteady" xml:space="preserve"><value>常亮</value></data>
+  <data name="EffectBreathe" xml:space="preserve"><value>呼吸</value></data>
+  <data name="EffectRainbow" xml:space="preserve"><value>彩虹</value></data>
+  <data name="EffectSpin" xml:space="preserve"><value>旋转</value></data>
+  <data name="LightBrightness" xml:space="preserve"><value>亮度</value></data>
+  <data name="LightSpeed" xml:space="preserve"><value>速度</value></data>
+  <data name="SticksHeading" xml:space="preserve"><value>摇杆</value></data>
+  <data name="ButtonsHeading" xml:space="preserve"><value>按键</value></data>
+  <data name="StickBrightness" xml:space="preserve"><value>摇杆亮度</value></data>
+  <data name="ButtonBrightness" xml:space="preserve"><value>按键亮度</value></data>
+  <data name="LeftStick" xml:space="preserve"><value>左摇杆</value></data>
+  <data name="RightStick" xml:space="preserve"><value>右摇杆</value></data>
+  <data name="FaceButtons" xml:space="preserve"><value>A B X Y</value></data>
+  <data name="Hue" xml:space="preserve"><value>色相</value></data>
+  <data name="Saturation" xml:space="preserve"><value>饱和度</value></data>
+  <data name="SameOnBothSticks" xml:space="preserve"><value>双摇杆使用相同颜色</value></data>
+  <data name="SameOnBothSticksDetail" xml:space="preserve"><value>右摇杆同步跟随左摇杆</value></data>
+  <data name="StickLights" xml:space="preserve"><value>摇杆灯光</value></data>
+  <data name="StickLightsDetail" xml:space="preserve"><value>左右摇杆周围的灯环</value></data>
+  <data name="ButtonLights" xml:space="preserve"><value>A B X Y 灯光</value></data>
+  <data name="ButtonLightsDetail" xml:space="preserve"><value>四个正面动作按键</value></data>
+  <data name="ButtonsSteady" xml:space="preserve"><value>保持常亮</value></data>
+  <data name="ButtonsSteadyDetail" xml:space="preserve"><value>摇杆动态变色时，A B X Y 仍保持固定颜色</value></data>
+  <data name="BothSticks" xml:space="preserve"><value>双摇杆</value></data>
+  <data name="ControllerNotFound" xml:space="preserve"><value>未找到控制器</value></data>
+  <data name="ControllerNotAnswering" xml:space="preserve"><value>控制器无响应</value></data>
+  <data name="ControllerFirmwareTooOld" xml:space="preserve"><value>控制器固件 {0} 版本过旧，请在 MSI Center M 中更新</value></data>
+  <data name="LightingMsiCenterRuns" xml:space="preserve"><value>MSI Center M 正在运行，可能会覆盖这些更改</value></data>
+  <data name="LightingAcerSenseRuns" xml:space="preserve"><value>PredatorSense 灯光服务正在运行，可能会覆盖这些更改</value></data>
+  <data name="LightingSaved" xml:space="preserve"><value>离开此页面时会保存到控制器</value></data>
+  <data name="LightingAcerSaved" xml:space="preserve"><value>将直接应用，并由 Tsume 在开机和唤醒时自动恢复</value></data>
+  <data name="LogoHeading" xml:space="preserve"><value>背面徽标</value></data>
+  <data name="LogoLights" xml:space="preserve"><value>徽标灯光</value></data>
+  <data name="LogoLightsDetail" xml:space="preserve"><value>机身背面的 Predator 徽标</value></data>
+  <data name="LogoSteadyDetail" xml:space="preserve"><value>摇杆动态变色时，背面徽标仍保持固定颜色</value></data>
+  <data name="RearLogo" xml:space="preserve"><value>背面徽标</value></data>
+
+  <!-- Quit confirmation -->
+
+  <data name="QuitHeading" xml:space="preserve"><value>确定要退出 Tsume 吗？</value></data>
+  <data name="QuitExplanation" xml:space="preserve"><value>在重新启动 Tsume 之前，M 键和快捷键将无法打开面板。</value></data>
+  <data name="QuitExplanationOem" xml:space="preserve"><value>在重新启动 Tsume 之前，OEM 键和快捷键将无法打开面板。</value></data>
+  <data name="KeepRunning" xml:space="preserve"><value>继续运行</value></data>
+
+  <!-- Performance presets & Customization -->
+
+  <data name="PerformancePresets" xml:space="preserve"><value>性能预设</value></data>
+  <data name="PerformancePresetsDetail" xml:space="preserve"><value>各模式对应的功率瓦数设置</value></data>
+  <data name="PerformancePresetsSaved" xml:space="preserve"><value>更改会立即生效并保存。</value></data>
+  <data name="PresetsReset" xml:space="preserve"><value>恢复默认</value></data>
+  <data name="PresetsPluggedIn" xml:space="preserve"><value>接通电源</value></data>
+  <data name="PresetsOnBattery" xml:space="preserve"><value>使用电池</value></data>
+  <data name="PresetOnBattery" xml:space="preserve"><value>{0}（使用电池）</value></data>
+  <data name="PresetStock" xml:space="preserve"><value>默认 {0} W / {1} W</value></data>
+  <data name="PresetStock3" xml:space="preserve"><value>默认 {0} W / {1} W / {2} W</value></data>
+  <data name="PresetLimit" xml:space="preserve"><value>{0}：{1}</value></data>
+
+  <data name="CustomizationHeading" xml:space="preserve"><value>个性化</value></data>
+  <data name="Customization" xml:space="preserve"><value>应用配色</value></data>
+  <data name="CustomizationDetail" xml:space="preserve"><value>自定义整个 Tsume 界面的配色</value></data>
+  <data name="CustomizationSaved" xml:space="preserve"><value>更改会立即生效并保存。</value></data>
+  <data name="AppLanguage" xml:space="preserve"><value>应用语言</value></data>
+  <data name="AppLanguageDetail" xml:space="preserve"><value>Tsume 界面的显示语言</value></data>
+  <data name="LanguageSystemDefault" xml:space="preserve"><value>系统默认</value></data>
+  <data name="PresetsHeading" xml:space="preserve"><value>预设配色</value></data>
+  <data name="ColoursHeading" xml:space="preserve"><value>自定义配色</value></data>
+  <data name="ColourAccent" xml:space="preserve"><value>强调色</value></data>
+  <data name="ColourBackground" xml:space="preserve"><value>背景</value></data>
+  <data name="ColourText" xml:space="preserve"><value>文字</value></data>
+  <data name="AccentBrightness" xml:space="preserve"><value>强调色亮度</value></data>
+  <data name="BackgroundBrightness" xml:space="preserve"><value>背景亮度</value></data>
+  <data name="TextBrightness" xml:space="preserve"><value>文字亮度</value></data>
+  <data name="PresetDefault" xml:space="preserve"><value>默认</value></data>
+  <data name="PresetEmber" xml:space="preserve"><value>余烬</value></data>
+  <data name="PresetLeaf" xml:space="preserve"><value>嫩叶</value></data>
+  <data name="PresetViolet" xml:space="preserve"><value>紫罗兰</value></data>
+  <data name="PresetGold" xml:space="preserve"><value>鎏金</value></data>
+  <data name="PresetRose" xml:space="preserve"><value>玫瑰</value></data>
+  <data name="PresetMono" xml:space="preserve"><value>单色</value></data>
+  <data name="PresetDaylight" xml:space="preserve"><value>日光</value></data>
+
+  <!-- OptiScaler: the tile and its switch -->
+
+  <data name="OptiScaler" xml:space="preserve"><value>OptiScaler</value></data>
+  <data name="GamesWithOptiScaler" xml:space="preserve"><value>{0} 款游戏</value></data>
+  <data name="OneGameWithOptiScaler" xml:space="preserve"><value>1 款游戏</value></data>
+
+  <!-- OptiScaler: the list of games -->
+
+  <data name="GamesHeading" xml:space="preserve"><value>游戏</value></data>
+  <data name="ToolsHeading" xml:space="preserve"><value>OPTISCALER</value></data>
+  <data name="NoGamesYet" xml:space="preserve"><value>未找到支持的游戏。请使用“添加游戏”选择 .exe，或使用“添加文件夹”扫描游戏文件夹。</value></data>
+  <data name="LookingForGames" xml:space="preserve"><value>正在查找游戏…</value></data>
+  <data name="RescanGames" xml:space="preserve"><value>重新扫描商店和游戏文件夹</value></data>
+  <data name="ScanningGames" xml:space="preserve"><value>正在扫描…</value></data>
+  <data name="ScanFoundGames" xml:space="preserve"><value>找到 {0} 款游戏</value></data>
+  <data name="ScanFoundOneGame" xml:space="preserve"><value>找到 1 款游戏</value></data>
+  <data name="ScanFoundNoGames" xml:space="preserve"><value>未找到游戏</value></data>
+  <data name="AddGame" xml:space="preserve"><value>添加游戏</value></data>
+  <data name="AddFolder" xml:space="preserve"><value>添加文件夹</value></data>
+  <data name="FolderCount" xml:space="preserve"><value>{0} 个文件夹</value></data>
+  <data name="OneFolder" xml:space="preserve"><value>1 个文件夹</value></data>
+  <data name="Defaults" xml:space="preserve"><value>全局默认设置</value></data>
+  <data name="DefaultsDetail" xml:space="preserve"><value>新游戏的初始设置</value></data>
+  <data name="OptiScalerBuild" xml:space="preserve"><value>下载版本与附加组件</value></data>
+  <data name="OpenGameMenu" xml:space="preserve"><value>打开游戏内菜单</value></data>
+  <data name="OpenGameMenuDetail" xml:space="preserve"><value>在游戏中发送 Insert 键</value></data>
+  <data name="TagUpdateReady" xml:space="preserve"><value>可更新</value></data>
+  <data name="GameInstalled" xml:space="preserve"><value>已安装（{0}）</value></data>
+  <data name="GameInstalledWithOptiPatcher" xml:space="preserve"><value>已安装（{0}），已开启 OptiPatcher</value></data>
+  <data name="GameUpdateReady" xml:space="preserve"><value>已安装，有可用更新</value></data>
+  <data name="GameUpdateReadyWithOptiPatcher" xml:space="preserve"><value>已安装，已开启 OptiPatcher，有可用更新</value></data>
+  <data name="GameNeedsRepair" xml:space="preserve"><value>需要修复</value></data>
+  <data name="GameCutShort" xml:space="preserve"><value>安装中断</value></data>
+  <data name="GameFolderGone" xml:space="preserve"><value>文件夹缺失</value></data>
+  <data name="GameNothingToRun" xml:space="preserve"><value>未找到 .exe</value></data>
+  <data name="GameNoUpscaler" xml:space="preserve"><value>未找到超分组件</value></data>
+  <data name="GameAntiCheat" xml:space="preserve"><value>{0}，{1}</value></data>
+
+  <!-- OptiScaler: one game -->
+
+  <data name="NotInstalled" xml:space="preserve"><value>未安装</value></data>
+  <data name="StateInstalled" xml:space="preserve"><value>已安装（{0}），加载为 {1}</value></data>
+  <data name="StateReplaced" xml:space="preserve"><value>需要修复。游戏更新替换了 OptiScaler 的文件。</value></data>
+  <data name="StateCutShort" xml:space="preserve"><value>安装中断。请点击“修复”完成安装，或点击“移除”还原。</value></data>
+  <data name="StateFolderGone" xml:space="preserve"><value>游戏文件夹缺失，你可以清除此安装记录。</value></data>
+  <data name="AntiCheatWarning" xml:space="preserve"><value>此游戏使用了 {0}。反作弊系统可能会检测到 OptiScaler 并封禁你的账号，即使在单人模式下也存在风险。请确认愿意承担风险后再继续。</value></data>
+  <data name="AcceptAntiCheat" xml:space="preserve"><value>我了解风险，允许使用 OptiScaler</value></data>
+  <data name="StateNothingToRun" xml:space="preserve"><value>此文件夹中未找到游戏 .exe 文件。</value></data>
+  <data name="FoundUpscalers" xml:space="preserve"><value>已检测到：{0}</value></data>
+  <data name="FoundNoUpscalers" xml:space="preserve"><value>未找到 DLSS、FSR 或 XeSS 文件。若游戏内置相关功能，仍可能正常工作。</value></data>
+  <data name="SomeoneElsesOptiScaler" xml:space="preserve"><value>此处已安装 OptiScaler（{0}）。安装将会替换它，移除时会将其还原。</value></data>
+  <data name="NewerBuildReady" xml:space="preserve"><value>有可用更新：{0} 构建版本。</value></data>
+  <data name="InstallOptiScaler" xml:space="preserve"><value>安装 OptiScaler</value></data>
+  <data name="UpdateOptiScaler" xml:space="preserve"><value>更新 OptiScaler</value></data>
+  <data name="RepairOptiScaler" xml:space="preserve"><value>修复</value></data>
+  <data name="RemoveOptiScaler" xml:space="preserve"><value>移除 OptiScaler</value></data>
+  <data name="ForgetInstall" xml:space="preserve"><value>清除安装记录</value></data>
+  <data name="TakeOffList" xml:space="preserve"><value>从列表中移除</value></data>
+  <data name="OpenGameFolder" xml:space="preserve"><value>打开游戏文件夹</value></data>
+  <data name="CheckingBuild" xml:space="preserve"><value>正在从 GitHub 检查最新版本…</value></data>
+  <data name="Downloading" xml:space="preserve"><value>正在下载构建版本… {0}%</value></data>
+  <data name="Unpacking" xml:space="preserve"><value>正在解压…</value></data>
+  <data name="Installing" xml:space="preserve"><value>正在安装…</value></data>
+  <data name="Removing" xml:space="preserve"><value>正在移除…</value></data>
+  <data name="InstalledDone" xml:space="preserve"><value>安装完成。在游戏中按 Insert 键即可打开 OptiScaler。</value></data>
+  <data name="RemovedDone" xml:space="preserve"><value>已移除并还原原始文件。</value></data>
+  <data name="RemovedButLeft" xml:space="preserve"><value>已移除。保留了 {0} 个已修改的文件；原始文件已备份在 Tsume 中。</value></data>
+  <data name="Forgotten" xml:space="preserve"><value>已清除安装记录。</value></data>
+  <data name="SettingsSaved" xml:space="preserve"><value>已保存，将在下次启动游戏时生效。</value></data>
+
+  <!-- OptiScaler: the settings -->
+
+  <data name="UpscalerHeading" xml:space="preserve"><value>超分辨率</value></data>
+  <data name="ChoiceAuto" xml:space="preserve"><value>自动</value></data>
+  <data name="UpscalerAutoDetail" xml:space="preserve"><value>交由 OptiScaler 自动选择</value></data>
+  <data name="UpscalerXessDetail" xml:space="preserve"><value>Intel XeSS 超分辨率</value></data>
+  <data name="UpscalerFsr4Detail" xml:space="preserve"><value>AMD FSR 4（DX12 使用 INT8；DX11 和 Vulkan 使用 FSR 3.1）</value></data>
+  <data name="UpscalerFsr3Detail" xml:space="preserve"><value>AMD FSR 3.1</value></data>
+  <data name="ModelAutoDetail" xml:space="preserve"><value>交由 OptiScaler 自动选择模型</value></data>
+  <data name="ModelInt8Detail" xml:space="preserve"><value>完整 INT8 模型，画质最佳</value></data>
+  <data name="ModelLiteDetail" xml:space="preserve"><value>轻量模型，速度更快但画面略柔和</value></data>
+  <data name="FrameGenOutputHeading" xml:space="preserve"><value>帧生成输出</value></data>
+  <data name="FrameGenXefgDetail" xml:space="preserve"><value>Intel XeSS 帧生成（仅限 DirectX 12）</value></data>
+  <data name="FrameGenFsrDetail" xml:space="preserve"><value>AMD FSR 3.1 帧生成（DirectX 12 和 Vulkan）</value></data>
+  <data name="FrameGenInputHeading" xml:space="preserve"><value>帧生成输入</value></data>
+  <data name="FrameGenMultiplierHeading" xml:space="preserve"><value>倍率</value></data>
+  <data name="ChoiceOff" xml:space="preserve"><value>关闭</value></data>
+  <data name="SourceAny" xml:space="preserve"><value>任意游戏</value></data>
+  <data name="SourceAnyDetail" xml:space="preserve"><value>通过超分通道工作。适用于任意游戏并保持 Steam Input 可用，但 HUD 元素可能会轻微闪烁。</value></data>
+  <data name="SourceDlssgDetail" xml:space="preserve"><value>使用游戏内置的 DLSS 帧生成，请在游戏内开启。</value></data>
+  <data name="SourceFsrDetail" xml:space="preserve"><value>使用游戏内置的 FSR 帧生成，请在游戏内开启。</value></data>
+  <data name="SourceXefgDetail" xml:space="preserve"><value>使用游戏内置的 XeSS 帧生成，请在游戏内开启。</value></data>
+  <data name="InGameHeading" xml:space="preserve"><value>游戏内设置</value></data>
+  <data name="FrameCapVrr" xml:space="preserve"><value>VRR</value></data>
+  <data name="OptiScalerCapNote" xml:space="preserve"><value>使用 OptiScaler 的低延迟帧率限制器，搭配帧生成时效果优于 RTSS。</value></data>
+  <data name="OptiScalerCapVrrNote" xml:space="preserve"><value>使用 OptiScaler 的低延迟帧率限制器，为 {1} Hz 屏幕将帧率限制在 {0} FPS。</value></data>
+  <data name="SpoofNvidia" xml:space="preserve"><value>伪装为 Nvidia 显卡</value></data>
+  <data name="SpoofNvidiaDetail" xml:space="preserve"><value>让 DirectX 和 Vulkan 游戏显示可供 OptiScaler 使用的 DLSS 选项</value></data>
+  <data name="OptiPatcher" xml:space="preserve"><value>OptiPatcher</value></data>
+  <data name="OptiPatcherDetail" xml:space="preserve"><value>无需伪装显卡即可解锁 DLSS</value></data>
+  <data name="OptiPatcherNote" xml:space="preserve"><value>仅适用于受支持的游戏，请查看兼容性列表。</value></data>
+  <data name="OptiPatcherLockedBuild" xml:space="preserve"><value>请先在“下载版本与附加组件”中下载 OptiPatcher。</value></data>
+  <data name="OptiPatcherBadge" xml:space="preserve"><value>已开启 OptiPatcher</value></data>
+  <data name="OptiPatcherBadgeVersion" xml:space="preserve"><value>OptiPatcher {0}</value></data>
+  <data name="InstallAs" xml:space="preserve"><value>安装文件名</value></data>
+  <data name="LoadsAs" xml:space="preserve"><value>加载为 {0}</value></data>
+  <data name="LoadsAsDetail" xml:space="preserve"><value>dxgi.dll 适用于大多数 DirectX 游戏；Vulkan 或 Xbox Game Pass 游戏请改用 winmm.dll。</value></data>
+  <data name="LoadsAsOccupied" xml:space="preserve"><value>此文件夹已存在 {0}，安装时将先行备份。如需同时保留，请改选 winmm.dll 或 dbghelp.dll。</value></data>
+  <data name="LoadsAsLockedInstalled" xml:space="preserve"><value>已安装为 {0}，如需更改请重新安装。</value></data>
+  <data name="LoadsAsLockedExisting" xml:space="preserve"><value>现有安装使用 {0}。</value></data>
+  <data name="ProxyDxgiHint" xml:space="preserve"><value>DirectX 11 和 12（多数游戏）</value></data>
+  <data name="ProxyWinmmHint" xml:space="preserve"><value>Vulkan 和 Xbox Game Pass</value></data>
+  <data name="ProxyVersionHint" xml:space="preserve"><value>Xbox 和启动器封装游戏</value></data>
+  <data name="ProxyDbghelpHint" xml:space="preserve"><value>与 ReShade / Special K 共存</value></data>
+  <data name="ProxyD3d12Hint" xml:space="preserve"><value>仅限 DirectX 12 游戏</value></data>
+  <data name="ProxyWininetHint" xml:space="preserve"><value>WinINet 挂钩（其他文件名冲突时使用）</value></data>
+  <data name="ProxyWinhttpHint" xml:space="preserve"><value>WinHTTP 挂钩（其他文件名冲突时使用）</value></data>
+  <data name="ProxyAsiHint" xml:space="preserve"><value>ASI 加载器插件</value></data>
+  <data name="XmxLockedBuild" xml:space="preserve"><value>请在“下载版本与附加组件”中添加 XMX 压缩包以启用。</value></data>
+  <data name="XmxLockedUpdate" xml:space="preserve"><value>请点击上方的“更新”以添加 XMX。</value></data>
+  <data name="MultiplierIntelOnly" xml:space="preserve"><value>3× 和 4× 需要 Intel Arc 显卡。</value></data>
+
+  <!-- OptiScaler: the build -->
+
+  <data name="NightlyOf" xml:space="preserve"><value>{0} 每日构建</value></data>
+  <data name="NoBuildOnDisk" xml:space="preserve"><value>尚未下载</value></data>
+  <data name="NightlyExplained" xml:space="preserve"><value>下载约 75 MB，解压后约 300 MB。</value></data>
+  <data name="CheckForNewerBuild" xml:space="preserve"><value>检查更新</value></data>
+  <data name="CheckingNewerBuild" xml:space="preserve"><value>正在检查更新…</value></data>
+  <data name="NewerBuildAvailableHeading" xml:space="preserve"><value>有可用的较新版本</value></data>
+  <data name="BuildAvailableHeading" xml:space="preserve"><value>有可用版本</value></data>
+  <data name="DownloadingBuildHeading" xml:space="preserve"><value>正在下载版本</value></data>
+  <data name="DownloadBuild" xml:space="preserve"><value>下载</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="CancelDownload" xml:space="preserve"><value>取消下载</value></data>
+  <data name="CheckCancelled" xml:space="preserve"><value>已取消检查。</value></data>
+  <data name="DownloadCancelled" xml:space="preserve"><value>已取消下载。</value></data>
+  <data name="HaveNewest" xml:space="preserve"><value>已是最新版本。</value></data>
+  <data name="GotNewer" xml:space="preserve"><value>已下载 {0} 的每日构建。</value></data>
+  <data name="UpdateGames" xml:space="preserve"><value>更新 {0} 款游戏</value></data>
+  <data name="UpdateOneGame" xml:space="preserve"><value>更新 1 款游戏</value></data>
+  <data name="UpdateAllGames" xml:space="preserve"><value>更新所有游戏</value></data>
+  <data name="AllGamesCurrent" xml:space="preserve"><value>所有游戏均已是最新版本。</value></data>
+  <data name="RemoveOldBuilds" xml:space="preserve"><value>清理旧版本</value></data>
+  <data name="RemoveOldBuildsSized" xml:space="preserve"><value>清理旧版本（{0}）</value></data>
+  <data name="NoOldBuilds" xml:space="preserve"><value>没有可清理的旧版本。</value></data>
+  <data name="RemovedOldBuilds" xml:space="preserve"><value>已清理旧版本（释放 {0} 空间）。</value></data>
+  <data name="OldBuildsInUse" xml:space="preserve"><value>旧版本文件正在使用中，无法清理。</value></data>
+  <data name="SizeKB" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="SizeMB" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="SizeGB" xml:space="preserve"><value>{0:0.0} GB</value></data>
+  <data name="GamesUpToDate" xml:space="preserve"><value>所有游戏均为最新版本</value></data>
+  <data name="UpdatedGames" xml:space="preserve"><value>已更新：{0} 款。</value></data>
+  <data name="CouldNotUpdate" xml:space="preserve"><value>{0}：{1}</value></data>
+  <data name="ExtrasHeading" xml:space="preserve"><value>额外文件</value></data>
+  <data name="ExtrasExplained" xml:space="preserve"><value>放置于此的文件会在安装时自动复制到每款游戏的 OptiScaler 文件夹。</value></data>
+  <data name="OpenExtras" xml:space="preserve"><value>打开额外文件文件夹</value></data>
+  <data name="ExtrasEmpty" xml:space="preserve"><value>空</value></data>
+  <data name="ExtrasCount" xml:space="preserve"><value>{0} 个文件</value></data>
+  <data name="ExtrasOne" xml:space="preserve"><value>1 个文件</value></data>
+
+  <!-- OptiScaler: defaults, and adding a game -->
+
+  <data name="AutoInstallOptiScaler" xml:space="preserve"><value>自动安装到所有游戏</value></data>
+  <data name="AutoInstallOptiScalerDetail" xml:space="preserve"><value>使用这些默认设置将 OptiScaler 安装到所有支持的游戏，自动跳过带反作弊系统的游戏。</value></data>
+  <data name="AutoInstalledGames" xml:space="preserve"><value>已安装到 {0} 款游戏。</value></data>
+  <data name="AutoInstalledOneGame" xml:space="preserve"><value>已安装到 1 款游戏。</value></data>
+  <data name="AutoInstallNoneNeeded" xml:space="preserve"><value>所有符合条件的游戏均已安装 OptiScaler。</value></data>
+  <data name="DefaultsExplained" xml:space="preserve"><value>新游戏的初始设置。已单独调整过的游戏会保留各自的设置。</value></data>
+  <data name="BrowseHint" xml:space="preserve"><value>请选择游戏的 .exe 文件。</value></data>
+  <data name="BrowseFolderHint" xml:space="preserve"><value>打开游戏文件夹后，点击“添加此文件夹”。</value></data>
+  <data name="BrowseFolderSavedHint" xml:space="preserve"><value>系统会自动扫描此文件夹中的游戏。</value></data>
+  <data name="UseThisFolder" xml:space="preserve"><value>添加此文件夹</value></data>
+  <data name="RemoveThisFolder" xml:space="preserve"><value>移除此文件夹</value></data>
+  <data name="SavedFoldersHeading" xml:space="preserve"><value>已保存的文件夹</value></data>
+  <data name="DrivesHeading" xml:space="preserve"><value>驱动器</value></data>
+  <data name="RemoveFolder" xml:space="preserve"><value>移除文件夹</value></data>
+  <data name="FolderMissingDetail" xml:space="preserve"><value>{0}（文件夹缺失）</value></data>
+  <data name="NoSubfolders" xml:space="preserve"><value>此处没有子文件夹。</value></data>
+  <data name="BrowseUp" xml:space="preserve"><value>上一级</value></data>
+  <data name="ThisPC" xml:space="preserve"><value>此电脑</value></data>
+  <data name="CannotOpenFolder" xml:space="preserve"><value>无法打开文件夹。</value></data>
+
+  <!-- OptiScaler: when something goes wrong -->
+
+  <data name="TroubleOffline" xml:space="preserve"><value>无法连接到 GitHub，请检查网络连接后重试。</value></data>
+  <data name="TroubleNoBuildPublished" xml:space="preserve"><value>在 GitHub 上未找到可验证的 OptiScaler 构建版本。</value></data>
+  <data name="TroubleDownloadDamaged" xml:space="preserve"><value>下载文件哈希校验失败，请重试。</value></data>
+  <data name="TroubleCannotUnpack" xml:space="preserve"><value>无法解压该构建版本。</value></data>
+  <data name="TroubleBuildIncomplete" xml:space="preserve"><value>该构建版本缺少必需的 OptiScaler 文件。</value></data>
+  <data name="TroubleBuildDamaged" xml:space="preserve"><value>已下载的构建文件被修改并已清除，请重试以重新下载。</value></data>
+  <data name="TroubleNoBuild" xml:space="preserve"><value>尚未下载任何构建版本。</value></data>
+  <data name="TroubleGameRunning" xml:space="preserve"><value>游戏正在运行，请先关闭游戏。</value></data>
+  <data name="TroubleFolderMissing" xml:space="preserve"><value>未找到游戏文件夹。</value></data>
+  <data name="TroubleNotWritable" xml:space="preserve"><value>此文件夹需要管理员权限，但 Tsume 没有该权限。</value></data>
+  <data name="TroubleDiskFull" xml:space="preserve"><value>磁盘空间不足。OptiScaler 需要约 300 MB 空间。</value></data>
+  <data name="TroubleFileInUse" xml:space="preserve"><value>文件正在被占用。请关闭游戏及其启动器后重试。</value></data>
+  <data name="TroubleAlreadyInstalled" xml:space="preserve"><value>此处已安装 OptiScaler。</value></data>
+  <data name="UpscalerXmxDetail" xml:space="preserve"><value>在 Intel XMX 上运行 FSR 4（仅限 DX12）。请在游戏内选择 FSR 或 DLSS，而非 XeSS。</value></data>
+  <data name="UpscalerXmxMissing" xml:space="preserve"><value>请先在“下载版本与附加组件”中添加 XMX 压缩包，在此之前将暂时使用 FSR 4。</value></data>
+  <data name="XmxModelAutoDetail" xml:space="preserve"><value>使用 OptiScaler 菜单中所选的模型</value></data>
+  <data name="XmxModelFullDetail" xml:space="preserve"><value>完整 FSR 4.1.2 模型，画质最佳</value></data>
+  <data name="XmxModelLiteDetail" xml:space="preserve"><value>轻量 FSR 4.1.2 模型，性能更高</value></data>
+  <data name="XmxHeading" xml:space="preserve"><value>XMX 超分辨率</value></data>
+  <data name="XmxExplained" xml:space="preserve"><value>可在 Intel XMX 上运行 FSR 4.1.2。请将 amd_fidelityfx_upscaler_dx12.7z 保存到桌面或“下载”文件夹，然后在此添加。</value></data>
+  <data name="AddXmx" xml:space="preserve"><value>添加 XMX 超分</value></data>
+  <data name="ReplaceXmx" xml:space="preserve"><value>更新 XMX 超分</value></data>
+  <data name="XmxNotAdded" xml:space="preserve"><value>未添加</value></data>
+  <data name="XmxHeld" xml:space="preserve"><value>版本 {0}，添加于 {1}</value></data>
+  <data name="XmxNotFound" xml:space="preserve"><value>在桌面或“下载”文件夹中未找到 amd_fidelityfx_upscaler_dx12.7z。</value></data>
+  <data name="XmxAdded" xml:space="preserve"><value>已添加 XMX 超分，将在游戏下次安装或更新时应用。</value></data>
+  <data name="XmxSame" xml:space="preserve"><value>当前已在使用此版本的 XMX 超分。</value></data>
+  <data name="XmxReady" xml:space="preserve"><value>请执行更新以添加 XMX 超分。</value></data>
+  <data name="XmxNotInGame" xml:space="preserve"><value>此游戏尚未包含 XMX，更新前将暂时使用 FSR 4。</value></data>
+  <data name="OptiPatcherHeading" xml:space="preserve"><value>OPTIPATCHER</value></data>
+  <data name="OptiPatcherExplained" xml:space="preserve"><value>无需伪装显卡即可在受支持的游戏中解锁 DLSS 和 DLSS-FG。</value></data>
+  <data name="CompatibilityHeading" xml:space="preserve"><value>兼容性</value></data>
+  <data name="OptiScalerCompatibility" xml:space="preserve"><value>OptiScaler 列表</value></data>
+  <data name="OptiPatcherCompatibility" xml:space="preserve"><value>OptiPatcher 列表</value></data>
+  <data name="DownloadOptiPatcher" xml:space="preserve"><value>下载 OptiPatcher</value></data>
+  <data name="CheckForNewerOptiPatcher" xml:space="preserve"><value>检查更新</value></data>
+  <data name="OptiPatcherNotDownloaded" xml:space="preserve"><value>尚未下载</value></data>
+  <data name="OptiPatcherHeld" xml:space="preserve"><value>{0}，下载于 {1}</value></data>
+  <data name="CheckingOptiPatcher" xml:space="preserve"><value>正在检查 OptiPatcher…</value></data>
+  <data name="DownloadingOptiPatcher" xml:space="preserve"><value>正在下载 OptiPatcher {0}…</value></data>
+  <data name="DownloadingOptiPatcherProgress" xml:space="preserve"><value>正在下载 OptiPatcher {0}… {1}%</value></data>
+  <data name="NewerOptiPatcherAvailableHeading" xml:space="preserve"><value>有可用的较新 OptiPatcher</value></data>
+  <data name="DownloadingOptiPatcherHeading" xml:space="preserve"><value>正在下载 OptiPatcher</value></data>
+  <data name="HaveNewestOptiPatcher" xml:space="preserve"><value>OptiPatcher {0} 已是最新版本。</value></data>
+  <data name="GotOptiPatcher" xml:space="preserve"><value>已下载 OptiPatcher {0}，请在各游戏页面中单独开启。</value></data>
+  <data name="OptiPatcherUpdateReady" xml:space="preserve"><value>OptiPatcher {0} 已就绪，请点击“更新”安装。</value></data>
+  <data name="OptiPatcherNotInGame" xml:space="preserve"><value>此游戏尚不可使用 OptiPatcher。</value></data>
+  <data name="BuildLineWithOptiPatcher" xml:space="preserve"><value>{0}，OptiPatcher {1}</value></data>
+  <data name="TroubleNotXmx" xml:space="preserve"><value>该压缩包未包含 XMX 超分组件。</value></data>
+  <data name="TroubleNoOptiPatcherPublished" xml:space="preserve"><value>在 GitHub 上未找到可验证的 OptiPatcher 版本。</value></data>
+  <data name="TroubleOptiPatcherInvalid" xml:space="preserve"><value>下载的 OptiPatcher 文件不是有效的插件。</value></data>
+  <data name="TroubleOptiPatcherDamaged" xml:space="preserve"><value>OptiPatcher 文件被修改并已清除，请在“下载版本与附加组件”中重新下载。</value></data>
+  <data name="TroubleNotInstalled" xml:space="preserve"><value>此处尚未安装 OptiScaler。</value></data>
+  <data name="TroubleAntiCheat" xml:space="preserve"><value>不适用于带有反作弊系统的游戏。</value></data>
+  <data name="TroubleOther" xml:space="preserve"><value>操作失败：{0}</value></data>
+
+  <!-- Outside the panel -->
+
+  <data name="ShortcutDescription" xml:space="preserve"><value>打开 Tsume 面板</value></data>
+
+  <!-- The window shown while Tsume is being uninstalled -->
+
+  <data name="UninstallTitle" xml:space="preserve"><value>正在卸载 Tsume</value></data>
+  <data name="RestoreGames" xml:space="preserve"><value>还原我的游戏</value></data>
+  <data name="RestoreGamesDetail" xml:space="preserve"><value>从 {0} 款游戏中移除 OptiScaler 并还原原始文件。</value></data>
+  <data name="RestoreOneGameDetail" xml:space="preserve"><value>从 1 款游戏中移除 OptiScaler 并还原原始文件。</value></data>
+  <data name="RestoreGamesExplained" xml:space="preserve"><value>关闭此选项时，OptiScaler 会保留在游戏中并继续生效。日后重新安装 Tsume 即可随时移除。</value></data>
+  <data name="RestoreGamesRetry" xml:space="preserve"><value>请排除问题后点击“继续”重试，或关闭此开关以保持这些游戏不变。</value></data>
+  <data name="ContinueUninstall" xml:space="preserve"><value>继续</value></data>
+
+  <!-- OptiScaler: restore all games -->
+
+  <data name="RestoreAllGames" xml:space="preserve"><value>还原所有游戏</value></data>
+  <data name="RestoreAllDetail" xml:space="preserve"><value>从所有游戏中移除 OptiScaler</value></data>
+  <data name="RestoreAllHeading" xml:space="preserve"><value>确定要还原所有游戏吗？</value></data>
+  <data name="KeepOptiScaler" xml:space="preserve"><value>保留 OptiScaler</value></data>
+  <data name="RestoredGames" xml:space="preserve"><value>已还原：{0} 款。</value></data>
+
+  <!-- RTSS overlay -->
+
+  <data name="Rtss" xml:space="preserve"><value>FPS 浮层</value></data>
+  <data name="RtssNotInstalledTitle" xml:space="preserve"><value>未安装 RivaTuner Statistics Server</value></data>
+  <data name="RtssNotInstalledExplained" xml:space="preserve"><value>为节省空间，Tsume 通过关联方式调用而非内置 RTSS。你可以自动安装，或自行从 Guru3D 下载并安装 RTSS 7.3.7。</value></data>
+  <data name="RtssDownloadOfficial" xml:space="preserve"><value>下载 RTSS 7.3.7</value></data>
+  <data name="RtssDownloadOfficialDetail" xml:space="preserve"><value>打开 Guru3D 官方下载页面</value></data>
+  <data name="RtssRunInstaller" xml:space="preserve"><value>运行已下载的安装程序</value></data>
+  <data name="RtssRunInstallerDetail" xml:space="preserve"><value>已找到 {0}</value></data>
+  <data name="RtssCheckAgain" xml:space="preserve"><value>重新检查</value></data>
+  <data name="RtssCheckAgainDetail" xml:space="preserve"><value>安装完成后再次检测 RTSS</value></data>
+  <data name="RtssStillNotFound" xml:space="preserve"><value>仍未检测到 RTSS。请先完成安装程序，再点击“重新检查”。</value></data>
+  <data name="RtssOpeningDownload" xml:space="preserve"><value>已打开 Guru3D 官方 RTSS 7.3.7 下载页面。</value></data>
+  <data name="RtssInstallerFailed" xml:space="preserve"><value>无法启动已下载的 RTSS 安装程序。</value></data>
+  <data name="RtssInstallAuto" xml:space="preserve"><value>自动安装 RTSS</value></data>
+  <data name="RtssInstallAutoDetail" xml:space="preserve"><value>通过 Windows 程序包管理器获取官方安装程序</value></data>
+  <data name="RtssInstallAutoBusy" xml:space="preserve"><value>正在下载并安装…这可能需要几分钟</value></data>
+  <data name="RtssInstallStagePreparing" xml:space="preserve"><value>正在连接 Windows 程序包管理器…</value></data>
+  <data name="RtssInstallStageDownloading" xml:space="preserve"><value>正在下载官方 RTSS 安装程序…出现 Windows 权限提示时请点击“是”（可能停留在任务栏上）。</value></data>
+  <data name="RtssInstallStageInstalling" xml:space="preserve"><value>正在安装 RTSS…</value></data>
+  <data name="RtssInstallStageFinishing" xml:space="preserve"><value>正在完成配置…</value></data>
+  <data name="RtssInstallAlreadyRunning" xml:space="preserve"><value>RTSS 正在安装中，请等待完成后重新检查。</value></data>
+  <data name="RtssInstallOffline" xml:space="preserve"><value>无网络连接，请联网后重试。</value></data>
+  <data name="RtssInstallNoWinget" xml:space="preserve"><value>此电脑上的 Windows 程序包管理器不可用，请改用 Guru3D 下载页面。</value></data>
+  <data name="RtssInstallTimedOut" xml:space="preserve"><value>RTSS 安装超时并已中止。请重试，或改用 Guru3D 下载页面。</value></data>
+  <data name="RtssInstallFailed" xml:space="preserve"><value>未能安装 RTSS（错误 {0}）。请在 Windows 权限提示中点击“是”后重试，或改用 Guru3D 下载页面。</value></data>
+  <data name="RtssInstallNotFoundAfter" xml:space="preserve"><value>安装程序已结束，但尚未检测到 RTSS。请稍后点击“重新检查”。</value></data>
+  <data name="RtssInstallDone" xml:space="preserve"><value>已安装 RTSS {0}，启动后即可显示浮层。</value></data>
+  <data name="RtssInstallDonePlain" xml:space="preserve"><value>已安装 RTSS，启动后即可显示浮层。</value></data>
+  <data name="RtssAlreadyInstalled" xml:space="preserve"><value>RTSS 已安装。</value></data>
+
+  <data name="RtssDownloadTitle" xml:space="preserve"><value>下载 RTSS</value></data>
+  <data name="RtssDownloadPage" xml:space="preserve"><value>下载 RTSS</value></data>
+  <data name="RtssDownloadPageDetail" xml:space="preserve"><value>自动安装或从 Guru3D 下载</value></data>
+  <data name="RtssDownloadPageInstalled" xml:space="preserve"><value>下载或卸载</value></data>
+  <data name="RtssDownloadPageInstalledDetail" xml:space="preserve"><value>打开 Guru3D 下载页面，或从此电脑移除 RTSS</value></data>
+  <data name="RtssDownloadPageUpdateDetail" xml:space="preserve"><value>可安装新版 RTSS {0}</value></data>
+  <data name="RtssUpdateHeading" xml:space="preserve"><value>更新</value></data>
+  <data name="RtssUpdateChecking" xml:space="preserve"><value>正在检查更新…</value></data>
+  <data name="RtssUpdateUpToDate" xml:space="preserve"><value>已是最新版本</value></data>
+  <data name="RtssUpdateCheckFailed" xml:space="preserve"><value>无法检查更新</value></data>
+  <data name="RtssUpdate" xml:space="preserve"><value>更新至 RTSS {0}</value></data>
+  <data name="RtssUpdateDetail" xml:space="preserve"><value>已安装：{0} · 更新期间会暂时关闭 RTSS</value></data>
+  <data name="RtssUpdateDetailPlain" xml:space="preserve"><value>更新期间会暂时关闭 RTSS</value></data>
+  <data name="RtssUpdateBusy" xml:space="preserve"><value>正在更新…</value></data>
+  <data name="RtssUpdateStageInstalling" xml:space="preserve"><value>正在更新 RTSS…</value></data>
+  <data name="RtssUpdateDone" xml:space="preserve"><value>RTSS 已更新至 {0}。</value></data>
+  <data name="RtssUpdateFailed" xml:space="preserve"><value>未能更新 RTSS（错误 {0}）。请在 Windows 权限提示中点击“是”后重试。</value></data>
+  <data name="RtssUpdateTimedOut" xml:space="preserve"><value>RTSS 更新超时并已中止，请稍后重试。</value></data>
+  <data name="RtssUpdateStillRunning" xml:space="preserve"><value>无法关闭 RTSS，因此未能完成更新。请从系统托盘退出后重试。</value></data>
+  <data name="RtssAutomaticHeading" xml:space="preserve"><value>自动安装</value></data>
+  <data name="RtssManualHeading" xml:space="preserve"><value>手动下载</value></data>
+  <data name="RtssUninstallHeading" xml:space="preserve"><value>卸载</value></data>
+  <data name="RtssUninstall" xml:space="preserve"><value>卸载 RTSS</value></data>
+  <data name="RtssUninstallDetail" xml:space="preserve"><value>停止 RTSS {0} 并从此电脑移除</value></data>
+  <data name="RtssUninstallDetailPlain" xml:space="preserve"><value>停止 RTSS 并从此电脑移除</value></data>
+  <data name="RtssUninstallConfirm" xml:space="preserve"><value>再次点击以卸载</value></data>
+  <data name="RtssUninstallConfirmDetail" xml:space="preserve"><value>将关闭并移除 RTSS。返回上一页即可取消。</value></data>
+  <data name="RtssUninstallBusy" xml:space="preserve"><value>正在移除…</value></data>
+  <data name="RtssUninstalling" xml:space="preserve"><value>正在移除 RTSS…出现 Windows 权限提示时请点击“是”（可能停留在任务栏上）。</value></data>
+  <data name="RtssUninstallDone" xml:space="preserve"><value>已从此电脑移除 RTSS。</value></data>
+  <data name="RtssUninstallFailed" xml:space="preserve"><value>RTSS 尚未移除。请关闭正在使用它的游戏后重试，或从 Windows“设置”›“应用”中卸载。</value></data>
+  <data name="RtssUninstallCancelled" xml:space="preserve"><value>未移除 RTSS。请在 Windows 权限提示中点击“是”以卸载。</value></data>
+  <data name="RtssUninstallStillRunning" xml:space="preserve"><value>无法关闭 RTSS，因此未能移除。请从系统托盘退出后重试。</value></data>
+  <data name="RtssUninstallNotFound" xml:space="preserve"><value>未找到 RTSS 卸载程序，请改从 Windows“设置”›“应用”中卸载。</value></data>
+
+  <data name="RtssOverlayHeading" xml:space="preserve"><value>浮层</value></data>
+  <data name="RtssUseTsumeOverlay" xml:space="preserve"><value>FPS 浮层</value></data>
+  <data name="RtssUseTsumeOverlayOn" xml:space="preserve"><value>由 RTSS 在游戏中显示 Tsume 性能浮层</value></data>
+  <data name="RtssUseTsumeOverlayOff" xml:space="preserve"><value>已关闭，RTSS 将改用你自定义的浮层配置</value></data>
+
+  <data name="RtssLevelOff" xml:space="preserve"><value>关闭</value></data>
+  <data name="RtssLevelFps" xml:space="preserve"><value>FPS</value></data>
+  <data name="RtssLevelLine" xml:space="preserve"><value>单行</value></data>
+  <data name="RtssLevelBar" xml:space="preserve"><value>横条</value></data>
+  <data name="RtssLevelDetailed" xml:space="preserve"><value>详细</value></data>
+  <data name="RtssLevelFull" xml:space="preserve"><value>完整</value></data>
+
+  <data name="RtssLevelOffDetail" xml:space="preserve"><value>隐藏 Tsume 浮层。</value></data>
+  <data name="RtssLevelFpsDetail" xml:space="preserve"><value>显示帧率与 1% low 的小巧胶囊样式。</value></data>
+  <data name="RtssLevelLineDetail" xml:space="preserve"><value>紧凑的单行信息条，显示 CPU、GPU、RAM、VRAM、温度、FPS 和帧时间曲线图。</value></data>
+  <data name="RtssLevelBarDetail" xml:space="preserve"><value>显示 CPU 与 GPU 占用环形图、温度、功耗、FPS 和 1% low。</value></data>
+  <data name="RtssLevelDetailedDetail" xml:space="preserve"><value>额外显示频率、RAM、VRAM、0.1% low、帧时间和帧时间曲线图。</value></data>
+  <data name="RtssLevelFullDetail" xml:space="preserve"><value>完整的侧边信息面板，包含 CPU、GPU 和帧时间曲线图。</value></data>
+
+  <data name="RtssPositionHeading" xml:space="preserve"><value>“{0}”显示位置</value></data>
+  <data name="RtssAlignTopLeft" xml:space="preserve"><value>左上</value></data>
+  <data name="RtssAlignTopCenter" xml:space="preserve"><value>顶部居中</value></data>
+  <data name="RtssAlignTopRight" xml:space="preserve"><value>右上</value></data>
+  <data name="RtssAlignMiddleLeft" xml:space="preserve"><value>左侧居中</value></data>
+  <data name="RtssAlignCenter" xml:space="preserve"><value>正中</value></data>
+  <data name="RtssAlignMiddleRight" xml:space="preserve"><value>右侧居中</value></data>
+  <data name="RtssAlignBottomLeft" xml:space="preserve"><value>左下</value></data>
+  <data name="RtssAlignBottomCenter" xml:space="preserve"><value>底部居中</value></data>
+  <data name="RtssAlignBottomRight" xml:space="preserve"><value>右下</value></data>
+  <data name="RtssAlignCustom" xml:space="preserve"><value>自定义</value></data>
+  <data name="RtssTouchDrag" xml:space="preserve"><value>触摸拖动浮层</value></data>
+  <data name="RtssTouchDragDetail" xml:space="preserve"><value>无需打开 Tsume，直接在屏幕上拖动任意显示中的 FPS 浮层</value></data>
+  <data name="RtssAidaConflictAida64" xml:space="preserve"><value>AIDA64 正在占用 RTSS 的传感器通道。请关闭 AIDA64 的共享内存，或关闭 FPS 浮层以保留你的原有配置。</value></data>
+  <data name="RtssAidaConflictWinhanced" xml:space="preserve"><value>Winhanced 正在占用 RTSS 的传感器通道。请关闭 Winhanced，或在 RTSS 中禁用 WinhancedOverlayBridge.dll 以使用 Tsume 的浮层。</value></data>
+  <data name="RtssAidaConflictOther" xml:space="preserve"><value>其他应用正在占用 RTSS 的 AIDA64 传感器通道。请关闭该应用，或关闭 FPS 浮层以保留你的原有配置。</value></data>
+
+  <data name="RtssShowOwnOsd" xml:space="preserve"><value>显示屏幕浮层</value></data>
+  <data name="RtssShowOwnOsdDetail" xml:space="preserve"><value>开关你自定义的 RTSS 浮层</value></data>
+
+  <data name="RtssFrameCapHeading" xml:space="preserve"><value>帧率上限</value></data>
+  <data name="RtssOptiScalerCapHint" xml:space="preserve"><value>如果正在使用 OptiScaler，建议改用 OptiScaler 的帧率限制器。</value></data>
+  <data name="RtssCapCustom" xml:space="preserve"><value>自定义</value></data>
+  <data name="RtssCapSlider" xml:space="preserve"><value>上限</value></data>
+  <data name="RtssCapNote" xml:space="preserve"><value>设置 RTSS 的全局帧率上限，可配合 Tsume 或你自定义的浮层使用。</value></data>
+  <data name="RtssCapVrrNote" xml:space="preserve"><value>通过 RTSS 全局帧率上限，为 {1} Hz 屏幕将帧率限制在 {0} FPS。</value></data>
+  <data name="RtssFpsShort" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="RtssOsdOn" xml:space="preserve"><value>OSD 开启</value></data>
+
+  <data name="RtssOnlineWarning" xml:space="preserve"><value>在联机游戏中使用 RTSS 可能触发反作弊并导致封号。游玩前请先关闭 RTSS。</value></data>
+
+  <data name="RtssAppHeading" xml:space="preserve"><value>RIVATUNER</value></data>
+  <data name="RtssStart" xml:space="preserve"><value>启动 RTSS</value></data>
+  <data name="RtssOpenMenu" xml:space="preserve"><value>打开 RTSS</value></data>
+  <data name="RtssOpenMenuDetail" xml:space="preserve"><value>打开 RivaTuner Statistics Server 窗口</value></data>
+  <data name="RtssClose" xml:space="preserve"><value>关闭 RTSS</value></data>
+  <data name="RtssCloseDetail" xml:space="preserve"><value>停止 RTSS 并解除挂钩，直到再次启动</value></data>
+  <data name="RtssClosing" xml:space="preserve"><value>正在关闭 RTSS…</value></data>
+  <data name="RtssClosed" xml:space="preserve"><value>已关闭 RTSS。</value></data>
+  <data name="RtssCloseFailed" xml:space="preserve"><value>无法关闭 RTSS，请从系统托盘中退出。</value></data>
+  <data name="RtssOpenMenuFailed" xml:space="preserve"><value>无法打开 RTSS 窗口，请从系统托盘中打开。</value></data>
+  <data name="RtssStartWithWindowsDetail" xml:space="preserve"><value>登录后最小化启动 RTSS</value></data>
+  <data name="RtssStartWithWindowsFailed" xml:space="preserve"><value>无法更新 RTSS 开机启动设置，请确认辅助服务正在运行。</value></data>
+  <data name="RtssSkipAntiCheat" xml:space="preserve"><value>跳过反作弊游戏</value></data>
+  <data name="RtssSkipAntiCheatOn" xml:space="preserve"><value>已排除 {0} 款反作弊游戏，避免 RTSS 挂钩</value></data>
+  <data name="RtssSkipAntiCheatOne" xml:space="preserve"><value>已排除 1 款反作弊游戏，避免 RTSS 挂钩</value></data>
+  <data name="RtssSkipAntiCheatNone" xml:space="preserve"><value>自动排除检测到的反作弊游戏，避免挂钩</value></data>
+  <data name="RtssSkipAntiCheatOff" xml:space="preserve"><value>RTSS 已数字签名，适用于大多数游戏（包括 EAC）</value></data>
+  <data name="RtssSkipAntiCheatBusy" xml:space="preserve"><value>正在扫描已安装游戏的反作弊系统…</value></data>
+  <data name="RtssStatusRunning" xml:space="preserve"><value>RTSS {0} · 运行中</value></data>
+  <data name="RtssStatusStopped" xml:space="preserve"><value>RTSS {0} · 未运行</value></data>
+  <data name="RtssRunningPlain" xml:space="preserve"><value>运行中</value></data>
+  <data name="RtssStoppedPlain" xml:space="preserve"><value>未运行</value></data>
+  <data name="RtssStarting" xml:space="preserve"><value>正在启动 RTSS…</value></data>
+  <data name="RtssStartFailed" xml:space="preserve"><value>未能启动 RTSS。请在权限提示中点击“是”，或从开始菜单手动启动。</value></data>
+  <data name="RtssNotRunningNote" xml:space="preserve"><value>请启动 RTSS 以显示浮层或设置帧率上限。</value></data>
+  <data name="RtssSavedNote" xml:space="preserve"><value>更改会立即通过 RTSS 生效并保存。</value></data>
+  <data name="RtssRunningSavedNote" xml:space="preserve"><value>RTSS {0} 运行中 · 更改立即生效。</value></data>
+
+  <!-- Controls & layout screen -->
+
+  <data name="ControlsAndLayout" xml:space="preserve"><value>控制与布局</value></data>
+  <data name="ControlsAndLayoutDetail" xml:space="preserve"><value>快捷磁贴、面板布局与按键</value></data>
+
+  <data name="PanelPositionHeading" xml:space="preserve"><value>面板</value></data>
+  <data name="OpenOnRight" xml:space="preserve"><value>从右侧打开</value></data>
+  <data name="OpenOnRightDetail" xml:space="preserve"><value>让 Tsume 从屏幕右侧滑出，而非左侧</value></data>
+  <data name="RememberLastPage" xml:space="preserve"><value>记住上次打开的页面</value></data>
+  <data name="RememberLastPageDetail" xml:space="preserve"><value>重新打开 Tsume 时回到上次离开的页面，而非主界面</value></data>
+
+  <data name="MainTilesHeading" xml:space="preserve"><value>主界面</value></data>
+  <data name="MainTilesTitle" xml:space="preserve"><value>快捷磁贴</value></data>
+  <data name="MainTilesSummary" xml:space="preserve"><value>已显示 {0} / {1} 个磁贴，每行 {2} 个</value></data>
+  <data name="MainTilesSummaryNone" xml:space="preserve"><value>未显示任何磁贴</value></data>
+  <data name="MainTilesCountChip" xml:space="preserve"><value>{0} / {1} 个磁贴</value></data>
+  <data name="MainTilesColumnsChip" xml:space="preserve"><value>每行 {0} 个</value></data>
+  <data name="MainTilesPreviewHeading" xml:space="preserve"><value>主界面显示项</value></data>
+  <data name="MainTilesCountBadge" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="MainTilesEmptyPreview" xml:space="preserve"><value>主界面目前没有快捷磁贴，请从下方选择要添加的项目。</value></data>
+  <data name="MainTilesSelectedPosition" xml:space="preserve"><value>第 {0} 格，共 {1} 格</value></data>
+  <data name="MainTilesMoveLeft" xml:space="preserve"><value>前移</value></data>
+  <data name="MainTilesMoveRight" xml:space="preserve"><value>后移</value></data>
+  <data name="MainTilesHide" xml:space="preserve"><value>隐藏</value></data>
+  <data name="MainTilesRemoveTile" xml:space="preserve"><value>隐藏磁贴</value></data>
+  <data name="MainTilesColumnsHeading" xml:space="preserve"><value>每行磁贴数</value></data>
+  <data name="MainTilesColumnsChoice" xml:space="preserve"><value>{0} 列</value></data>
+  <data name="MainTilesAvailableHeading" xml:space="preserve"><value>可用磁贴</value></data>
+  <data name="MainTilesAvailableHint" xml:space="preserve"><value>选择一个磁贴以添加到主界面</value></data>
+  <data name="MainTilesAllShown" xml:space="preserve"><value>所有可用磁贴均已显示在主界面上。</value></data>
+  <data name="MainTilesReset" xml:space="preserve"><value>恢复默认磁贴</value></data>
+  <data name="MainTilesFooterHint" xml:space="preserve"><value>更改立即生效。拖动或选中磁贴即可移动或隐藏。</value></data>
+  <data name="TileMute" xml:space="preserve"><value>静音</value></data>
+  <data name="TileMuted" xml:space="preserve"><value>已静音</value></data>
+  <data name="TileSoundOn" xml:space="preserve"><value>声音开启</value></data>
+  <data name="TileSteam" xml:space="preserve"><value>Steam</value></data>
+  <data name="TileGameBar" xml:space="preserve"><value>Game Bar</value></data>
+  <data name="TileCpuBoost" xml:space="preserve"><value>CPU 加速</value></data>
+  <data name="TileCpuBoostOn" xml:space="preserve"><value>开启</value></data>
+  <data name="TileCpuBoostOff" xml:space="preserve"><value>关闭</value></data>
+  <data name="TileCpuBoostUnavailable" xml:space="preserve"><value>不可用</value></data>
+
+  <data name="HardwareButtonsHeading" xml:space="preserve"><value>专用按键</value></data>
+  <data name="GameBarButton" xml:space="preserve"><value>Game Bar 键</value></data>
+  <data name="GameBarDefault" xml:space="preserve"><value>Xbox Game Bar（默认）</value></data>
+  <data name="GameBarOpenTsume" xml:space="preserve"><value>打开 Tsume</value></data>
+  <data name="GameBarSteam" xml:space="preserve"><value>Steam Big Picture</value></data>
+  <data name="GameBarTaskManager" xml:space="preserve"><value>任务管理器</value></data>
+  <data name="GameBarTouchKeyboard" xml:space="preserve"><value>触摸键盘</value></data>
+  <data name="GameBarScreenshot" xml:space="preserve"><value>截图</value></data>
+  <data name="GameBarShowDesktop" xml:space="preserve"><value>显示桌面</value></data>
+  <data name="GameBarDisabled" xml:space="preserve"><value>已禁用</value></data>
+  <data name="GameBarDefaultDetail" xml:space="preserve"><value>不拦截 Win+G，让 Windows 正常打开 Xbox Game Bar</value></data>
+  <data name="GameBarNonNativeDefaultDetail" xml:space="preserve"><value>按下时打开 Xbox Game Bar</value></data>
+  <data name="GameBarCustomDetail" xml:space="preserve"><value>拦截此按键，避免打开 Xbox Game Bar</value></data>
+  <data name="GameBarMsiCenterWarning" xml:space="preserve"><value>MSI Center M 正在运行，仍可能打开其快速设置小组件。请在“设置”中暂停它</value></data>
+  <data name="GameBarAcerSenseWarning" xml:space="preserve"><value>PredatorSense 正在运行，仍可能打开其快速菜单小组件。请在“设置”中暂停它</value></data>
+
+  <data name="MButton" xml:space="preserve"><value>M 键</value></data>
+  <data name="OemButton" xml:space="preserve"><value>OEM 键</value></data>
+  <data name="MButtonDefault" xml:space="preserve"><value>打开 Tsume（默认）</value></data>
+  <data name="MButtonXboxGameBar" xml:space="preserve"><value>Xbox Game Bar</value></data>
+  <data name="MButtonDetailTsume" xml:space="preserve"><value>短按 M 键切换 Tsume（需先暂停 MSI Center M）</value></data>
+  <data name="MButtonDetailCustom" xml:space="preserve"><value>短按时执行此操作（需先暂停 MSI Center M）</value></data>
+  <data name="MButtonDetailDisabled" xml:space="preserve"><value>Tsume 将忽略 M 键</value></data>
+  <data name="MButtonMsiCenterWarning" xml:space="preserve"><value>MSI Center M 正在运行并接管了 M 键。请在“设置”中暂停它以重新映射</value></data>
+  <data name="MButtonAcerSenseWarning" xml:space="preserve"><value>PredatorSense 正在运行并接管了 OEM 键。请在“设置”中暂停它以重新映射</value></data>
+  <data name="PredatorButtonDetailTsume" xml:space="preserve"><value>短按 OEM 键切换 Tsume（需先暂停 PredatorSense）</value></data>
+  <data name="PredatorButtonDetailCustom" xml:space="preserve"><value>短按时执行此操作（需先暂停 PredatorSense）</value></data>
+  <data name="PredatorButtonDetailDisabled" xml:space="preserve"><value>Tsume 将忽略 OEM 键</value></data>
+
+  <data name="BackButtonsHeading" xml:space="preserve"><value>背键</value></data>
+  <data name="BackButtonUnbound" xml:space="preserve"><value>未绑定</value></data>
+  <data name="BackButtonMacro" xml:space="preserve"><value>宏（原厂）</value></data>
+  <data name="BackButtonKeySlot" xml:space="preserve"><value>按键 {0}</value></data>
+  <data name="BackButtonAddKey" xml:space="preserve"><value>添加组合按键</value></data>
+  <data name="BackButtonRemoveKey" xml:space="preserve"><value>移除按键</value></data>
+  <data name="BackButtonMultiHint" xml:space="preserve"><value>按下背键时同时输出（最多 {0} 个按键）</value></data>
+  <data name="DedicatedActionsHeading" xml:space="preserve"><value>快捷操作</value></data>
+  <data name="DedicatedActionsTitle" xml:space="preserve"><value>快捷操作</value></data>
+  <data name="DedicatedActionsNoneActive" xml:space="preserve"><value>尚未绑定快捷键</value></data>
+  <data name="DedicatedActionsActiveSummary" xml:space="preserve"><value>已启用 {0} 项：{1}</value></data>
+  <data name="DedicatedActionsOneActiveSummary" xml:space="preserve"><value>已启用 1 项：{0}</value></data>
+  <data name="DedicatedActionsActiveChip" xml:space="preserve"><value>已启用 {0} 项</value></data>
+  <data name="DedicatedActionsOneActiveChip" xml:space="preserve"><value>已启用 1 项</value></data>
+  <data name="DedicatedActionsTabActive" xml:space="preserve"><value>已启用</value></data>
+  <data name="DedicatedActionsTabTsume" xml:space="preserve"><value>Tsume</value></data>
+  <data name="DedicatedActionsTabSystem" xml:space="preserve"><value>系统</value></data>
+  <data name="DedicatedActionsBrowseHint" xml:space="preserve"><value>切换到上方的“Tsume”或“系统”标签页以绑定更多操作。</value></data>
+  <data name="DedicatedActionsSystemButtonHint" xml:space="preserve"><value>单独绑定系统按键会解除其原有操作；添加另一个按键即可同时保留。</value></data>
+  <data name="DedicatedActionsFooterHint" xml:space="preserve"><value>最多可同时按住 {0} 个键盘或手柄按键，更改立即保存。</value></data>
+  <data name="SystemButtonsHeading" xml:space="preserve"><value>系统按键</value></data>
+  <data name="SystemButtonsTitle" xml:space="preserve"><value>系统按键</value></data>
+  <data name="SystemButtonsDetailAll" xml:space="preserve"><value>实体按键与背面拨片</value></data>
+  <data name="SystemButtonsDetailHardware" xml:space="preserve"><value>重新映射专用实体按键</value></data>
+  <data name="SystemButtonsDetailBack" xml:space="preserve"><value>重新映射背面拨片</value></data>
+  <data name="SystemButtonCustomDetail" xml:space="preserve"><value>已在“快捷操作”中分配</value></data>
+  <data name="DedicatedActionOpenTsume" xml:space="preserve"><value>打开 Tsume</value></data>
+  <data name="DedicatedActionOpenTsumeDetail" xml:space="preserve"><value>打开或关闭 Tsume 面板</value></data>
+  <data name="DedicatedActionFpsOverlay" xml:space="preserve"><value>FPS 浮层</value></data>
+  <data name="DedicatedActionFpsOverlayDetail" xml:space="preserve"><value>开启或关闭 RTSS 性能浮层</value></data>
+  <data name="DedicatedActionCyclePerformance" xml:space="preserve"><value>切换性能模式</value></data>
+  <data name="DedicatedActionCyclePerformanceDetail" xml:space="preserve"><value>循环切换设备的性能模式</value></data>
+  <data name="DedicatedActionCycleRefreshRate" xml:space="preserve"><value>切换刷新率</value></data>
+  <data name="DedicatedActionCycleRefreshRateDetail" xml:space="preserve"><value>在可用的屏幕刷新率之间切换</value></data>
+  <data name="DedicatedActionToggleFanBoost" xml:space="preserve"><value>切换风扇模式</value></data>
+  <data name="DedicatedActionToggleFanBoostDetail" xml:space="preserve"><value>在自动与自定义风扇配置之间切换</value></data>
+  <data name="DedicatedActionToggleControllerMode" xml:space="preserve"><value>控制器模式</value></data>
+  <data name="DedicatedActionToggleControllerModeDetail" xml:space="preserve"><value>在手柄与光标模式之间切换内置控制器</value></data>
+  <data name="DedicatedActionScreenshot" xml:space="preserve"><value>截图</value></data>
+  <data name="DedicatedActionScreenshotDetail" xml:space="preserve"><value>截取全屏画面并保存到 Pictures\Screenshots</value></data>
+  <data name="DedicatedActionTouchKeyboard" xml:space="preserve"><value>触摸键盘</value></data>
+  <data name="DedicatedActionTouchKeyboardDetail" xml:space="preserve"><value>显示或隐藏 Windows 屏幕键盘</value></data>
+  <data name="DedicatedActionShowDesktop" xml:space="preserve"><value>显示桌面</value></data>
+  <data name="DedicatedActionShowDesktopDetail" xml:space="preserve"><value>最小化所有窗口或退出 Xbox 全屏体验</value></data>
+  <data name="DedicatedActionTaskManager" xml:space="preserve"><value>任务管理器</value></data>
+  <data name="DedicatedActionTaskManagerDetail" xml:space="preserve"><value>打开 Windows 任务管理器</value></data>
+  <data name="DedicatedActionToggleMute" xml:space="preserve"><value>静音</value></data>
+  <data name="DedicatedActionToggleMuteDetail" xml:space="preserve"><value>将系统扬声器静音或取消静音</value></data>
+  <data name="DedicatedActionSteamBigPicture" xml:space="preserve"><value>Steam Big Picture</value></data>
+  <data name="DedicatedActionSteamBigPictureDetail" xml:space="preserve"><value>启动或切换到 Steam Big Picture 模式</value></data>
+  <data name="DedicatedActionXboxGameBar" xml:space="preserve"><value>Xbox Game Bar</value></data>
+  <data name="DedicatedActionXboxGameBarDetail" xml:space="preserve"><value>打开或关闭 Xbox Game Bar 浮层</value></data>
+  <data name="ControlsSaved" xml:space="preserve"><value>面板与按键设置会立即保存；背键设置会在离开此页面时保存到控制器。</value></data>
+  <data name="ControlsSavedPanelOnly" xml:space="preserve"><value>面板与按键设置会立即保存。</value></data>
+  <data name="ControlsMsiCenterRuns" xml:space="preserve"><value>MSI Center M 正在运行，可能会覆盖背键绑定。</value></data>
+  <data name="ControlsAcerSenseRuns" xml:space="preserve"><value>PredatorSense 正在运行，可能会覆盖背键绑定。</value></data>
+
+  <!-- Developer options & Hardware Discovery -->
+
+  <data name="DeveloperOptions" xml:space="preserve"><value>开发者选项</value></data>
+  <data name="DeveloperOptionsDetail" xml:space="preserve"><value>硬件发现、按键映射与设备支持日志</value></data>
+  <data name="DeveloperDiscoveryHeading" xml:space="preserve"><value>设备支持</value></data>
+  <data name="OpenHardwareDiscovery" xml:space="preserve"><value>硬件发现</value></data>
+  <data name="OpenHardwareDiscoveryDetail" xml:space="preserve"><value>打开专用窗口，进行快速扫描、引导采集、监视模式和按键映射</value></data>
+  <data name="QuickHardwareSnapshot" xml:space="preserve"><value>快速硬件快照</value></data>
+  <data name="QuickHardwareSnapshotDetail" xml:space="preserve"><value>全自动 10 秒只读扫描，直接保存到桌面</value></data>
+  <data name="QuickHardwareSnapshotBusy" xml:space="preserve"><value>正在扫描硬件（只读）…</value></data>
+  <data name="QuickHardwareSnapshotDone" xml:space="preserve"><value>已保存到桌面并复制到剪贴板</value></data>
+  <data name="QuickHardwareSnapshotFailed" xml:space="preserve"><value>快照失败：{0}</value></data>
+  <data name="DeveloperDiagnosticsHeading" xml:space="preserve"><value>诊断</value></data>
+  <data name="CheckEnvironment" xml:space="preserve"><value>环境与回读检查</value></data>
+  <data name="CheckEnvironmentDetail" xml:space="preserve"><value>验证辅助服务状态、CPU 加速模式、原厂软件与实时读数</value></data>
+  <data name="CheckEnvironmentBusy" xml:space="preserve"><value>正在检查环境…</value></data>
+  <data name="IncludeHardwareInLogs" xml:space="preserve"><value>在日志中包含硬件信息</value></data>
+  <data name="IncludeHardwareInLogsDetail" xml:space="preserve"><value>在“分享日志”中附带只读硬件清单（未支持的设备默认始终开启）</value></data>
+  <data name="DeveloperFirmwareChecksHeading" xml:space="preserve"><value>固件验证</value></data>
+  <data name="RunFirmwareProbe" xml:space="preserve"><value>固件探测</value></data>
+  <data name="RunFirmwareProbeDetail" xml:space="preserve"><value>只读 EC 寄存器、WMI 表与 256 字节 EC 转储</value></data>
+  <data name="RunFirmwareProbeBusy" xml:space="preserve"><value>正在读取固件（只读）…</value></data>
+  <data name="RunWriteCheck" xml:space="preserve"><value>写入检查</value></data>
+  <data name="RunWriteCheckDetail" xml:space="preserve"><value>以当前值重新写入每个 Tsume 寄存器并回读验证</value></data>
+  <data name="RunWriteCheckBusy" xml:space="preserve"><value>正在执行无变更写入检查…</value></data>
+  <data name="RunModeCheck" xml:space="preserve"><value>模式检查</value></data>
+  <data name="RunModeCheckDetail" xml:space="preserve"><value>测试“平衡”和“续航”模式（约 35 秒负载，风扇会加速）并自动恢复</value></data>
+  <data name="RunModeCheckBusy" xml:space="preserve"><value>正在执行模式检查（约 35 秒，风扇将加速运转）…</value></data>
+  <data name="FirmwareCheckLogged" xml:space="preserve"><value>已记录到 firmware-checks.log · 点击“分享日志”即可发送</value></data>
+  <data name="FirmwareCheckLoggedMsiWarning" xml:space="preserve"><value>已记录（MSI Center M 当时正在运行，建议暂停以获得干净的检查结果）</value></data>
+  <data name="FirmwareCheckFailed" xml:space="preserve"><value>检查失败：{0}</value></data>
+  <data name="DeveloperShareLogsDetail" xml:space="preserve"><value>导出包含 firmware-checks.log 的压缩包到桌面</value></data>
+  <data name="HardwareDiscoveryTitle" xml:space="preserve"><value>硬件发现</value></data>
+  <data name="HardwareDiscoverySubtitle" xml:space="preserve"><value>100% 只读设备日志采集，协助为 Tsume 添加完整掌机支持</value></data>
+
+</root>

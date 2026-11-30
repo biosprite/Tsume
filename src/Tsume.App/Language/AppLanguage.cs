@@ -25,6 +25,7 @@ public static class AppLanguage
         new("es", "Español"),
         new("fr", "Français"),
         new("ja", "日本語"),
+        new("zh-Hans", "简体中文"),
         new("zh-Hant", "繁體中文"),
     ];
 
@@ -69,7 +70,7 @@ public static class AppLanguage
         }
 
         // Walk the culture fallback chain so regional tags match their supported script/language
-        // (e.g. "es-MX" -> "es", "zh-TW" / "zh-HK" / "zh-MO" -> "zh-Hant", while "zh-CN" stays null).
+        // (e.g. "es-MX" -> "es", "zh-CN" / "zh-SG" -> "zh-Hans", "zh-TW" / "zh-HK" / "zh-MO" -> "zh-Hant").
         try
         {
             return MatchCulture(CultureInfo.GetCultureInfo(trimmed));
@@ -109,7 +110,7 @@ public static class AppLanguage
 
     /// <summary>
     /// WPF XML language matching the active UI language so CJK font fallback selects the proper
-    /// script typeface (e.g. Microsoft JhengHei for zh-Hant, Meiryo for ja) instead of defaulting to en-US.
+    /// script typeface (e.g. Microsoft YaHei for zh-Hans, Microsoft JhengHei for zh-Hant, Meiryo for ja) instead of defaulting to en-US.
     /// </summary>
     public static XmlLanguage CurrentXmlLanguage => XmlLanguage.GetLanguage(EffectiveCode(CurrentCode));
 
