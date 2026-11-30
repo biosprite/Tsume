@@ -42,52 +42,52 @@
 
         <!-- Three custom profiles, on Custom only; the chart below edits the active one. -->
         <controls:Reveal IsOpen="{Binding ShowsProfiles}">
-          <Grid Margin="0,8,0,0">
+          <StackPanel Margin="0,8,0,0">
 
-            <DockPanel Visibility="{Binding IsNotRenamingProfile, Converter={StaticResource VisibleWhenTrue}}">
-              <controls:Tile x:Name="RenameButton" DockPanel.Dock="Right"
-                             Style="{StaticResource Tile.MiniIcon}" Width="40" Height="40" Margin="8,0,0,0"
+            <controls:SegmentedControl x:Name="ProfileSelector" Height="40"
+                                       AutomationProperties.Name="{lang:Loc FanProfiles}"
+                                       Segments="{Binding Profiles}" SelectedIndex="{Binding ProfileIndex}"
+                                       Reselect="{Binding ReselectProfile}" />
+
+            <Grid Margin="0,8,0,0">
+              <controls:Tile x:Name="RenameButton"
+                             Style="{StaticResource Tile.Mini}" Height="40" Margin="0"
                              Glyph="{x:Static theme:Glyphs.Edit}"
-                             ToolTip="{lang:Loc FanProfileRename}"
-                             AutomationProperties.Name="{lang:Loc FanProfileRename}"
-                             Command="{Binding StartRename}" />
+                             Label="{lang:Loc FanProfileRename}"
+                             Command="{Binding StartRename}"
+                             Visibility="{Binding IsNotRenamingProfile, Converter={StaticResource VisibleWhenTrue}}" />
 
-              <controls:SegmentedControl x:Name="ProfileSelector" Height="40"
-                                         AutomationProperties.Name="{lang:Loc FanProfiles}"
-                                         Segments="{Binding Profiles}" SelectedIndex="{Binding ProfileIndex}"
-                                         Reselect="{Binding ReselectProfile}" />
-            </DockPanel>
+              <DockPanel Visibility="{Binding IsRenamingProfile, Converter={StaticResource VisibleWhenTrue}}">
+                <controls:Tile x:Name="CancelRenameButton" DockPanel.Dock="Right"
+                               Style="{StaticResource Tile.MiniIcon}" Width="40" Height="40" Margin="6,0,0,0"
+                               Glyph="{x:Static theme:Glyphs.Quit}"
+                               ToolTip="{lang:Loc Cancel}"
+                               AutomationProperties.Name="{lang:Loc Cancel}"
+                               Command="{Binding CancelRename}" />
 
-            <DockPanel Visibility="{Binding IsRenamingProfile, Converter={StaticResource VisibleWhenTrue}}">
-              <controls:Tile x:Name="CancelRenameButton" DockPanel.Dock="Right"
-                             Style="{StaticResource Tile.MiniIcon}" Width="40" Height="40" Margin="6,0,0,0"
-                             Glyph="{x:Static theme:Glyphs.Quit}"
-                             ToolTip="{lang:Loc Cancel}"
-                             AutomationProperties.Name="{lang:Loc Cancel}"
-                             Command="{Binding CancelRename}" />
+                <controls:Tile x:Name="ConfirmRenameButton" DockPanel.Dock="Right"
+                               Style="{StaticResource Tile.MiniIcon}" Width="40" Height="40" Margin="6,0,0,0"
+                               Glyph="{x:Static theme:Glyphs.Tick}"
+                               ToolTip="{lang:Loc FanProfileRenameSave}"
+                               AutomationProperties.Name="{lang:Loc FanProfileRenameSave}"
+                               Command="{Binding CommitRename}" />
 
-              <controls:Tile x:Name="ConfirmRenameButton" DockPanel.Dock="Right"
-                             Style="{StaticResource Tile.MiniIcon}" Width="40" Height="40" Margin="6,0,0,0"
-                             Glyph="{x:Static theme:Glyphs.Tick}"
-                             ToolTip="{lang:Loc FanProfileRenameSave}"
-                             AutomationProperties.Name="{lang:Loc FanProfileRenameSave}"
-                             Command="{Binding CommitRename}" />
+                <controls:Tile x:Name="TouchKeyboardButton" DockPanel.Dock="Right"
+                               Style="{StaticResource Tile.MiniIcon}" Width="40" Height="40" Margin="6,0,0,0"
+                               Glyph="{x:Static theme:Glyphs.Keyboard}"
+                               ToolTip="{lang:Loc Keyboard}"
+                               AutomationProperties.Name="{lang:Loc Keyboard}"
+                               Click="OnTouchKeyboardClick" />
 
-              <controls:Tile x:Name="TouchKeyboardButton" DockPanel.Dock="Right"
-                             Style="{StaticResource Tile.MiniIcon}" Width="40" Height="40" Margin="6,0,0,0"
-                             Glyph="{x:Static theme:Glyphs.Keyboard}"
-                             ToolTip="{lang:Loc Keyboard}"
-                             AutomationProperties.Name="{lang:Loc Keyboard}"
-                             Click="OnTouchKeyboardClick" />
+                <TextBox x:Name="ProfileNameBox" Style="{StaticResource Input.Text}"
+                         Height="40" MaxLength="20"
+                         AutomationProperties.Name="{lang:Loc FanProfileRename}"
+                         Text="{Binding DraftProfileName, UpdateSourceTrigger=PropertyChanged}"
+                         PreviewKeyDown="OnProfileNameKeyDown" />
+              </DockPanel>
+            </Grid>
 
-              <TextBox x:Name="ProfileNameBox" Style="{StaticResource Input.Text}"
-                       Height="40" MaxLength="20"
-                       AutomationProperties.Name="{lang:Loc FanProfileRename}"
-                       Text="{Binding DraftProfileName, UpdateSourceTrigger=PropertyChanged}"
-                       PreviewKeyDown="OnProfileNameKeyDown" />
-            </DockPanel>
-
-          </Grid>
+          </StackPanel>
         </controls:Reveal>
 
         <!-- Editable on Custom; on Auto it shows the machine's own curve, on Max full speed. -->

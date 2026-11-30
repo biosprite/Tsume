@@ -137,15 +137,18 @@ public sealed class FanCurveEditor : Control
 
         public static HintChip Text(string text) => new("", null, text);
 
-        public static HintChip WithButtonA(string text)
+        public static HintChip WithButtonA(string text) => WithButton(text, "A", Glyphs.ButtonA);
+        public static HintChip WithButtonB(string text) => WithButton(text, "B", Glyphs.ButtonB);
+
+        private static HintChip WithButton(string text, string letter, string glyph)
         {
-            const string token = " A ";
+            var token = $" {letter} ";
             var index = text.IndexOf(token, StringComparison.Ordinal);
             if (index >= 0)
-                return new HintChip(text[..index], Glyphs.ButtonA, text[(index + token.Length)..]);
-            if (text.StartsWith("A ", StringComparison.Ordinal))
-                return new HintChip("", Glyphs.ButtonA, text[2..]);
-            return new HintChip("", Glyphs.ButtonA, text);
+                return new HintChip(text[..index], glyph, text[(index + token.Length)..]);
+            if (text.StartsWith(letter, StringComparison.Ordinal) && text.Length > letter.Length)
+                return new HintChip("", glyph, text[letter.Length..].TrimStart(' ', ':', '—', '-'));
+            return new HintChip("", glyph, text);
         }
     }
 
@@ -158,7 +161,7 @@ public sealed class FanCurveEditor : Control
     [
         HintChip.Text(Strings.FanEditSpeed),
         HintChip.Text(Strings.FanEditPoint),
-        HintChip.Text(Strings.FanEditDone),
+        HintChip.WithButtonB(Strings.FanEditDone),
     ];
 
     private static readonly DependencyPropertyKey PointTemperatureKey = DependencyProperty.RegisterReadOnly(

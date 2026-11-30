@@ -495,6 +495,7 @@ public sealed class FanViewModel : LayerViewModel
         {
             Keep(send: false);
             IsEditing = false;
+            IsRenamingProfile = false;
 
             var custom = Mode == FanMode.Custom && _performance.IsHelperOnline && _performance.FanCurve is not null;
             _performance.ChooseFanProfile(profile, send: custom);

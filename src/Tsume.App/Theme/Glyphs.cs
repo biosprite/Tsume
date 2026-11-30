@@ -92,6 +92,7 @@ public static class Glyphs
     public const string Steam       = "vector:steam";
     public const string Xbox        = "vector:xbox";
     public const string ButtonA     = "vector:button-a";
+    public const string ButtonB     = "vector:button-b";
 
     private static readonly Lazy<Geometry> SteamGeometry = FrozenGeometry(
         "F1 M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z" +
@@ -110,6 +111,12 @@ public static class Glyphs
         "M10.85,6.0 L13.15,6.0 L17.35,17.6 L15.0,17.6 L14.1,15.0 L9.9,15.0 L9.0,17.6 L6.65,17.6 Z " +
         "M12,8.9 L10.52,13.2 L13.48,13.2 Z");
 
+    private static readonly Lazy<Geometry> ButtonBGeometry = FrozenGeometry(
+        "F0 M12,0 A12,12 0 1 1 12,24 A12,12 0 1 1 12,0 Z " +
+        "M7.6,6.2 L13.0,6.2 Q14.4,6.2 15.3,7.1 Q16.2,8.0 16.2,9.2 Q16.2,10.5 15.3,11.6 Q16.4,12.7 16.4,14.4 Q16.4,15.8 15.4,16.8 Q14.4,17.8 13.0,17.8 L7.6,17.8 Z " +
+        "M9.8,8.2 L12.8,8.2 Q14.0,8.2 14.0,9.4 Q14.0,10.6 12.8,10.6 L9.8,10.6 Z " +
+        "M9.8,12.8 L12.9,12.8 Q14.2,12.8 14.2,14.3 Q14.2,15.8 12.9,15.8 L9.8,15.8 Z");
+
     /// <summary>Returns the frozen vector geometry when <paramref name="glyph"/> names a custom vector icon.</summary>
     public static bool TryGetVector(string? glyph, out Geometry? geometry)
     {
@@ -118,6 +125,7 @@ public static class Glyphs
             Steam   => SteamGeometry.Value,
             Xbox    => XboxGeometry.Value,
             ButtonA => ButtonAGeometry.Value,
+            ButtonB => ButtonBGeometry.Value,
             _       => null,
         };
         return geometry is not null;

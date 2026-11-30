@@ -32,10 +32,9 @@ public partial class FanScreen
         ResetTile.IsVisibleChanged += (_, e) => { if (e.NewValue is false) RestoreFocus(preferCurve: true); };
         CurveEditor.IsVisibleChanged += (_, e) => { if (e.NewValue is false) RestoreFocus(preferCurve: false); };
 
-        // Make the inline pencil button beside the profile selector reachable via D-pad for every profile.
-        ProfileSelector.PreviewKeyDown += OnProfileSelectorKeyDown;
-        RenameButton.PreviewKeyDown += OnRenameButtonKeyDown;
-        CurveEditor.PreviewKeyDown += OnCurveEditorKeyDown;
+        TouchKeyboardButton.PreviewKeyDown += OnRenameToolbarKeyDown;
+        ConfirmRenameButton.PreviewKeyDown += OnRenameToolbarKeyDown;
+        CancelRenameButton.PreviewKeyDown += OnRenameToolbarKeyDown;
 
         DataContextChanged += (_, _) => AttachViewModel();
         Loaded += (_, _) => AttachViewModel();
@@ -181,6 +180,38 @@ public partial class FanScreen
             _fan.CancelRename.Execute(null);
             e.Handled = true;
         }
+        else if (e.Key == Key.Right
+            && (ProfileNameBox.SelectionLength == ProfileNameBox.Text.Length
+                || (ProfileNameBox.SelectionLength == 0 && ProfileNameBox.CaretIndex >= ProfileNameBox.Text.Length))
+            && TouchKeyboardButton is { IsVisible: true, IsEnabled: true })
+        {
+            e.Handled = TouchKeyboardButton.Focus();
+        }
+    }
+
+    private void OnRenameToolbarKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Left)
+        {
+            UIElement? target = ReferenceEquals(sender, TouchKeyboardButton) ? ProfileNameBox
+                : ReferenceEquals(sender, ConfirmRenameButton) ? TouchKeyboardButton
+                : ReferenceEquals(sender, CancelRenameButton) ? ConfirmRenameButton
+                : null;
+
+            if (target is { IsVisible: true, IsEnabled: true })
+                e.Handled = target.Focus();
+        }
+        else if (e.Key == Key.Right)
+        {
+            UIElement? target = ReferenceEquals(sender, TouchKeyboardButton) ? ConfirmRenameButton
+                : ReferenceEquals(sender, ConfirmRenameButton) ? CancelRenameButton
+                : null;
+
+            if (target is { IsVisible: true, IsEnabled: true })
+                e.Handled = target.Focus();
+            else if (ReferenceEquals(sender, CancelRenameButton))
+                e.Handled = true;
+        }
     }
 
     private async void OnTouchKeyboardClick(object sender, RoutedEventArgs e)
@@ -217,26 +248,6 @@ public partial class FanScreen
         {
             AsyncCommand.LogError(error);
         }
-    }
-
-    private void OnProfileSelectorKeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Down && RenameButton is { IsVisible: true, IsEnabled: true })
-            e.Handled = RenameButton.Focus();
-    }
-
-    private void OnRenameButtonKeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key is Key.Up or Key.Left && ProfileSelector is { IsVisible: true, IsEnabled: true })
-            e.Handled = ProfileSelector.Focus();
-        else if (e.Key == Key.Down && CurveEditor is { IsVisible: true, IsEnabled: true })
-            e.Handled = CurveEditor.Focus();
-    }
-
-    private void OnCurveEditorKeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Up && !CurveEditor.IsEditing && ProfileSelector is { IsVisible: true, IsEnabled: true })
-            e.Handled = ProfileSelector.Focus();
     }
 
     private nint WindowHandle() =>
