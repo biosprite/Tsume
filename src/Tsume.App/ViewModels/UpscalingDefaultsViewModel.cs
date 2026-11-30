@@ -18,7 +18,11 @@ public sealed class UpscalingDefaultsViewModel : LayerViewModel
         _hub = hub;
         _hub.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(UpscalingViewModel.IsBusy)) Notify(nameof(CanAct));
+            if (e.PropertyName == nameof(UpscalingViewModel.IsBusy))
+            {
+                Notify(nameof(CanAct));
+                if (!_hub.IsBusy && IsOpen) Settled?.Invoke();
+            }
         };
 
         Tuning.Changed += () =>
@@ -34,6 +38,9 @@ public sealed class UpscalingDefaultsViewModel : LayerViewModel
 
         ToggleAutoInstall = new Command(() => _ = ToggleAutoInstallAsync());
     }
+
+    /// <summary>Raised when an action finishes and controls re-enable, so the screen can restore focus.</summary>
+    public event Action? Settled;
 
     public UpscalerTuningViewModel Tuning { get; } = new();
 
