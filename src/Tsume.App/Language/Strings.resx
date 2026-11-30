@@ -997,7 +997,9 @@
   <data name="DedicatedActionsTitle" xml:space="preserve"><value>Dedicated actions</value></data>
   <data name="DedicatedActionsNoneActive" xml:space="preserve"><value>No shortcuts bound</value></data>
   <data name="DedicatedActionsActiveSummary" xml:space="preserve"><value>{0} active: {1}</value></data>
+  <data name="DedicatedActionsOneActiveSummary" xml:space="preserve"><value>1 active: {0}</value></data>
   <data name="DedicatedActionsActiveChip" xml:space="preserve"><value>{0} active</value></data>
+  <data name="DedicatedActionsOneActiveChip" xml:space="preserve"><value>1 active</value></data>
   <data name="DedicatedActionsTabActive" xml:space="preserve"><value>Active</value></data>
   <data name="DedicatedActionsTabTsume" xml:space="preserve"><value>Tsume</value></data>
   <data name="DedicatedActionsTabSystem" xml:space="preserve"><value>System</value></data>

@@ -175,7 +175,7 @@
   <data name="LightingMsiCenterRuns" xml:space="preserve"><value>MSI Center M está en ejecución y puede deshacer estos cambios</value></data>
   <data name="LightingAcerSenseRuns" xml:space="preserve"><value>La iluminación de PredatorSense está en ejecución y puede deshacer estos cambios</value></data>
   <data name="LightingSaved" xml:space="preserve"><value>Se guarda en el mando al salir de esta pantalla</value></data>
-  <data name="LightingAcerSaved" xml:space="preserve"><value>Se aplica directamente y Tsume lo restaura al iniciar y al despertar</value></data>
+  <data name="LightingAcerSaved" xml:space="preserve"><value>Se aplica directamente y Tsume lo restaura al iniciar y al salir de suspensión</value></data>
   <data name="LogoHeading" xml:space="preserve"><value>LOGO TRASERO</value></data>
   <data name="LogoLights" xml:space="preserve"><value>Luz del logo</value></data>
   <data name="LogoLightsDetail" xml:space="preserve"><value>El logo Predator en la parte trasera</value></data>
@@ -187,7 +187,7 @@
   <data name="QuitHeading" xml:space="preserve"><value>¿SALIR DE TSUME?</value></data>
   <data name="QuitExplanation" xml:space="preserve"><value>El botón M y los atajos dejarán de abrir el panel hasta que vuelvas a iniciar Tsume.</value></data>
   <data name="QuitExplanationOem" xml:space="preserve"><value>El botón OEM y los atajos dejarán de abrir el panel hasta que vuelvas a iniciar Tsume.</value></data>
-  <data name="KeepRunning" xml:space="preserve"><value>Seguir abierto</value></data>
+  <data name="KeepRunning" xml:space="preserve"><value>Mantener en ejecución</value></data>
 
   <!-- Performance presets & Customization -->
 
@@ -224,7 +224,7 @@
   <data name="PresetGold" xml:space="preserve"><value>Oro</value></data>
   <data name="PresetRose" xml:space="preserve"><value>Rosa</value></data>
   <data name="PresetMono" xml:space="preserve"><value>Mono</value></data>
-  <data name="PresetDaylight" xml:space="preserve"><value>Luz</value></data>
+  <data name="PresetDaylight" xml:space="preserve"><value>Claro</value></data>
 
   <data name="OptiScaler" xml:space="preserve"><value>OptiScaler</value></data>
   <data name="GamesWithOptiScaler" xml:space="preserve"><value>{0} juegos</value></data>
@@ -247,7 +247,7 @@
   <data name="OneFolder" xml:space="preserve"><value>1 carpeta</value></data>
   <data name="Defaults" xml:space="preserve"><value>Valores globales</value></data>
   <data name="DefaultsDetail" xml:space="preserve"><value>Ajustes iniciales para juegos nuevos</value></data>
-  <data name="OptiScalerBuild" xml:space="preserve"><value>Build y complementos</value></data>
+  <data name="OptiScalerBuild" xml:space="preserve"><value>Compilación y complementos</value></data>
   <data name="OpenGameMenu" xml:space="preserve"><value>Abrir menú en el juego</value></data>
   <data name="OpenGameMenuDetail" xml:space="preserve"><value>Pulsa Insert dentro del juego</value></data>
   <data name="TagUpdateReady" xml:space="preserve"><value>Actualización lista</value></data>
@@ -273,7 +273,7 @@
   <data name="AcceptAntiCheat" xml:space="preserve"><value>Lo entiendo, permitir OptiScaler</value></data>
   <data name="StateNothingToRun" xml:space="preserve"><value>No se encontró ningún .exe del juego en esta carpeta.</value></data>
   <data name="FoundUpscalers" xml:space="preserve"><value>Detectado: {0}</value></data>
-  <data name="FoundNoUpscalers" xml:space="preserve"><value>No se encontraron archivos de DLSS, FSR ni XeSS. Aún podría funcionar si están integrados.</value></data>
+  <data name="FoundNoUpscalers" xml:space="preserve"><value>No se encontraron archivos de DLSS, FSR ni XeSS. Aun así, podría funcionar si están integrados.</value></data>
   <data name="SomeoneElsesOptiScaler" xml:space="preserve"><value>OptiScaler ya está instalado como {0}. Al instalar se reemplazará y al quitarlo se restaurará.</value></data>
   <data name="NewerBuildReady" xml:space="preserve"><value>Actualización lista: compilación del {0}.</value></data>
   <data name="InstallOptiScaler" xml:space="preserve"><value>Instalar OptiScaler</value></data>
@@ -325,7 +325,7 @@
   <data name="OptiPatcher" xml:space="preserve"><value>OptiPatcher</value></data>
   <data name="OptiPatcherDetail" xml:space="preserve"><value>Desbloquea DLSS sin spoofing de GPU</value></data>
   <data name="OptiPatcherNote" xml:space="preserve"><value>Solo para juegos compatibles. Consulta la lista de compatibilidad.</value></data>
-  <data name="OptiPatcherLockedBuild" xml:space="preserve"><value>Descarga OptiPatcher primero en Build y complementos.</value></data>
+  <data name="OptiPatcherLockedBuild" xml:space="preserve"><value>Descarga OptiPatcher primero en Compilación y complementos.</value></data>
   <data name="OptiPatcherBadge" xml:space="preserve"><value>OptiPatcher activo</value></data>
   <data name="OptiPatcherBadgeVersion" xml:space="preserve"><value>OptiPatcher {0}</value></data>
   <data name="InstallAs" xml:space="preserve"><value>Instalar como</value></data>
@@ -342,7 +342,7 @@
   <data name="ProxyWininetHint" xml:space="preserve"><value>Hook WinINet (si otros generan conflicto)</value></data>
   <data name="ProxyWinhttpHint" xml:space="preserve"><value>Hook WinHTTP (si otros generan conflicto)</value></data>
   <data name="ProxyAsiHint" xml:space="preserve"><value>Plugin de cargador ASI</value></data>
-  <data name="XmxLockedBuild" xml:space="preserve"><value>Añade el archivo XMX en Build y complementos para activarlo.</value></data>
+  <data name="XmxLockedBuild" xml:space="preserve"><value>Añade el archivo XMX en Compilación y complementos para activarlo.</value></data>
   <data name="XmxLockedUpdate" xml:space="preserve"><value>Pulsa Actualizar arriba para añadir XMX.</value></data>
   <data name="MultiplierIntelOnly" xml:space="preserve"><value>3× y 4× requieren una GPU Intel Arc.</value></data>
 
@@ -350,7 +350,7 @@
 
   <data name="NightlyOf" xml:space="preserve"><value>Nightly del {0}</value></data>
   <data name="NoBuildOnDisk" xml:space="preserve"><value>No descargada</value></data>
-  <data name="NightlyExplained" xml:space="preserve"><value>Descarga de ~75 MB, ~300 MB descomprimido.</value></data>
+  <data name="NightlyExplained" xml:space="preserve"><value>Descarga de ~75 MB, ~300 MB descomprimidos.</value></data>
   <data name="CheckForNewerBuild" xml:space="preserve"><value>Buscar actualizaciones</value></data>
   <data name="CheckingNewerBuild" xml:space="preserve"><value>Buscando actualizaciones…</value></data>
   <data name="NewerBuildAvailableHeading" xml:space="preserve"><value>NUEVA COMPILACIÓN DISPONIBLE</value></data>
@@ -423,7 +423,7 @@
   <data name="TroubleFileInUse" xml:space="preserve"><value>Un archivo está en uso. Cierra el juego y su lanzador e inténtalo de nuevo.</value></data>
   <data name="TroubleAlreadyInstalled" xml:space="preserve"><value>OptiScaler ya está instalado aquí.</value></data>
   <data name="UpscalerXmxDetail" xml:space="preserve"><value>FSR 4 en Intel XMX (solo DX12). Selecciona FSR o DLSS en el juego, no XeSS.</value></data>
-  <data name="UpscalerXmxMissing" xml:space="preserve"><value>Añade primero el archivo XMX en Build y complementos. Se usará FSR 4 hasta entonces.</value></data>
+  <data name="UpscalerXmxMissing" xml:space="preserve"><value>Añade primero el archivo XMX en Compilación y complementos. Se usará FSR 4 hasta entonces.</value></data>
   <data name="XmxModelAutoDetail" xml:space="preserve"><value>Usa el modelo elegido en el menú de OptiScaler</value></data>
   <data name="XmxModelFullDetail" xml:space="preserve"><value>Modelo FSR 4.1.2 completo para máxima calidad</value></data>
   <data name="XmxModelLiteDetail" xml:space="preserve"><value>Modelo FSR 4.1.2 más ligero para mayor rendimiento</value></data>
@@ -432,7 +432,7 @@
   <data name="AddXmx" xml:space="preserve"><value>Añadir upscaler XMX</value></data>
   <data name="ReplaceXmx" xml:space="preserve"><value>Actualizar upscaler XMX</value></data>
   <data name="XmxNotAdded" xml:space="preserve"><value>No añadido</value></data>
-  <data name="XmxHeld" xml:space="preserve"><value>Versión {0}, añadido el {1}</value></data>
+  <data name="XmxHeld" xml:space="preserve"><value>Versión {0}, añadida el {1}</value></data>
   <data name="XmxNotFound" xml:space="preserve"><value>No se encontró amd_fidelityfx_upscaler_dx12.7z en el Escritorio ni en Descargas.</value></data>
   <data name="XmxAdded" xml:space="preserve"><value>Upscaler XMX añadido. Los juegos lo recibirán al instalar o actualizar.</value></data>
   <data name="XmxSame" xml:space="preserve"><value>Ya estás usando este upscaler XMX.</value></data>
@@ -460,7 +460,7 @@
   <data name="TroubleNotXmx" xml:space="preserve"><value>Ese archivo no contiene el upscaler XMX.</value></data>
   <data name="TroubleNoOptiPatcherPublished" xml:space="preserve"><value>No se encontró ninguna versión verificable de OptiPatcher en GitHub.</value></data>
   <data name="TroubleOptiPatcherInvalid" xml:space="preserve"><value>El archivo de OptiPatcher descargado no es un plugin válido.</value></data>
-  <data name="TroubleOptiPatcherDamaged" xml:space="preserve"><value>OptiPatcher fue modificado en disco y se eliminó. Vuelve a descargarlo en Build y complementos.</value></data>
+  <data name="TroubleOptiPatcherDamaged" xml:space="preserve"><value>OptiPatcher fue modificado en disco y se eliminó. Vuelve a descargarlo en Compilación y complementos.</value></data>
   <data name="TroubleNotInstalled" xml:space="preserve"><value>OptiScaler no está instalado aquí.</value></data>
   <data name="TroubleAntiCheat" xml:space="preserve"><value>No disponible para juegos con anti-cheat.</value></data>
   <data name="TroubleOther" xml:space="preserve"><value>Algo salió mal: {0}</value></data>
@@ -473,8 +473,8 @@
 
   <data name="UninstallTitle" xml:space="preserve"><value>Desinstalando Tsume</value></data>
   <data name="RestoreGames" xml:space="preserve"><value>Restaurar mis juegos</value></data>
-  <data name="RestoreGamesDetail" xml:space="preserve"><value>Quita OptiScaler de {0} juegos y devuelve sus archivos originales.</value></data>
-  <data name="RestoreOneGameDetail" xml:space="preserve"><value>Quita OptiScaler de 1 juego y devuelve sus archivos originales.</value></data>
+  <data name="RestoreGamesDetail" xml:space="preserve"><value>Quita OptiScaler de {0} juegos y restaura sus archivos originales.</value></data>
+  <data name="RestoreOneGameDetail" xml:space="preserve"><value>Quita OptiScaler de 1 juego y restaura sus archivos originales.</value></data>
   <data name="RestoreGamesExplained" xml:space="preserve"><value>Si lo desactivas, OptiScaler seguirá en esos juegos y continuará funcionando. Si vuelves a instalar Tsume podrás quitarlo más adelante.</value></data>
   <data name="RestoreGamesRetry" xml:space="preserve"><value>Soluciona el problema y pulsa Continuar para reintentar, o desactiva el interruptor para dejar esos juegos como están.</value></data>
   <data name="ContinueUninstall" xml:space="preserve"><value>Continuar</value></data>
@@ -520,7 +520,7 @@
 
   <data name="RtssDownloadTitle" xml:space="preserve"><value>Descarga de RTSS</value></data>
   <data name="RtssDownloadPage" xml:space="preserve"><value>Descargar RTSS</value></data>
-  <data name="RtssDownloadPageDetail" xml:space="preserve"><value>Instálalo automáticamente u obténlo en Guru3D</value></data>
+  <data name="RtssDownloadPageDetail" xml:space="preserve"><value>Instálalo automáticamente u obtenlo en Guru3D</value></data>
   <data name="RtssDownloadPageInstalled" xml:space="preserve"><value>Descargar o desinstalar</value></data>
   <data name="RtssDownloadPageInstalledDetail" xml:space="preserve"><value>Página de descarga de Guru3D o desinstalar RTSS de este PC</value></data>
   <data name="RtssDownloadPageUpdateDetail" xml:space="preserve"><value>RTSS {0} está disponible para instalar</value></data>
@@ -563,16 +563,16 @@
   <data name="RtssLevelLine" xml:space="preserve"><value>Línea</value></data>
   <data name="RtssLevelBar" xml:space="preserve"><value>Barra</value></data>
   <data name="RtssLevelDetailed" xml:space="preserve"><value>Detalle</value></data>
-  <data name="RtssLevelFull" xml:space="preserve"><value>Todo</value></data>
+  <data name="RtssLevelFull" xml:space="preserve"><value>Total</value></data>
 
   <data name="RtssLevelOffDetail" xml:space="preserve"><value>El overlay de Tsume está oculto.</value></data>
   <data name="RtssLevelFpsDetail" xml:space="preserve"><value>Una pequeña cápsula con los FPS y el 1% low.</value></data>
-  <data name="RtssLevelLineDetail" xml:space="preserve"><value>Una barra fina de una línea con CPU, GPU, RAM, VRAM, temperatura, FPS y gráfica de frametime.</value></data>
+  <data name="RtssLevelLineDetail" xml:space="preserve"><value>Una franja fina de una línea con CPU, GPU, RAM, VRAM, temperatura, FPS y gráfica de frametime.</value></data>
   <data name="RtssLevelBarDetail" xml:space="preserve"><value>Anillos de uso de CPU y GPU, temperatura, consumo, FPS y 1% low.</value></data>
   <data name="RtssLevelDetailedDetail" xml:space="preserve"><value>Añade frecuencias, RAM, VRAM, 0.1% low, frametime y gráfica de frametime.</value></data>
   <data name="RtssLevelFullDetail" xml:space="preserve"><value>Un panel lateral completo con gráficas de CPU, GPU y frametime.</value></data>
 
-  <data name="RtssPositionHeading" xml:space="preserve"><value>Posición de {0}</value></data>
+  <data name="RtssPositionHeading" xml:space="preserve"><value>Posición ({0})</value></data>
   <data name="RtssAlignTopLeft" xml:space="preserve"><value>Arriba izquierda</value></data>
   <data name="RtssAlignTopCenter" xml:space="preserve"><value>Arriba centro</value></data>
   <data name="RtssAlignTopRight" xml:space="preserve"><value>Arriba derecha</value></data>
@@ -585,19 +585,19 @@
   <data name="RtssAlignCustom" xml:space="preserve"><value>Personalizada</value></data>
   <data name="RtssTouchDrag" xml:space="preserve"><value>Arrastrar overlay al tocar</value></data>
   <data name="RtssTouchDragDetail" xml:space="preserve"><value>Arrastra cualquier overlay FPS activo directamente en pantalla sin abrir Tsume</value></data>
-  <data name="RtssAidaConflictAida64" xml:space="preserve"><value>AIDA64 ya está usando el canal de sensores de RTSS. Desactiva la memoria compartida de AIDA64 o apaga Overlay FPS para mantener tu configuración.</value></data>
+  <data name="RtssAidaConflictAida64" xml:space="preserve"><value>AIDA64 ya está usando el canal de sensores de RTSS. Desactiva la memoria compartida de AIDA64 o desactiva Overlay FPS para mantener tu configuración.</value></data>
   <data name="RtssAidaConflictWinhanced" xml:space="preserve"><value>Winhanced ya está usando el canal de sensores de RTSS. Cierra Winhanced o desactiva WinhancedOverlayBridge.dll en RTSS para usar el overlay de Tsume.</value></data>
-  <data name="RtssAidaConflictOther" xml:space="preserve"><value>Otra aplicación ya está usando el canal de sensores AIDA64 de RTSS. Ciérrala o apaga Overlay FPS para mantener tu configuración.</value></data>
+  <data name="RtssAidaConflictOther" xml:space="preserve"><value>Otra aplicación ya está usando el canal de sensores AIDA64 de RTSS. Ciérrala o desactiva Overlay FPS para mantener tu configuración.</value></data>
 
-  <data name="RtssShowOwnOsd" xml:space="preserve"><value>Mostrar OSD en pantalla</value></data>
+  <data name="RtssShowOwnOsd" xml:space="preserve"><value>Mostrar visualización en pantalla</value></data>
   <data name="RtssShowOwnOsdDetail" xml:space="preserve"><value>Activa o desactiva tu propio overlay de RTSS</value></data>
 
   <data name="RtssFrameCapHeading" xml:space="preserve"><value>LÍMITE DE FPS</value></data>
-  <data name="RtssOptiScalerCapHint" xml:space="preserve"><value>Si estás usando OptiScaler, usa mejor el limitador de FPS de OptiScaler.</value></data>
+  <data name="RtssOptiScalerCapHint" xml:space="preserve"><value>Si estás usando OptiScaler, usa el limitador de FPS de OptiScaler en su lugar.</value></data>
   <data name="RtssCapCustom" xml:space="preserve"><value>Manual</value></data>
   <data name="RtssCapSlider" xml:space="preserve"><value>Límite</value></data>
   <data name="RtssCapNote" xml:space="preserve"><value>Establece el límite global de FPS de RTSS. Funciona con el overlay de Tsume o con el tuyo.</value></data>
-  <data name="RtssCapVrrNote" xml:space="preserve"><value>Limita a {0} FPS para tu pantalla de {1} Hz mediante el límite global de RTSS.</value></data>
+  <data name="RtssCapVrrNote" xml:space="preserve"><value>Limita a {0} FPS para tu pantalla de {1} Hz mediante el límite global de FPS de RTSS.</value></data>
   <data name="RtssFpsShort" xml:space="preserve"><value>{0} FPS</value></data>
   <data name="RtssOsdOn" xml:space="preserve"><value>OSD activo</value></data>
 
@@ -652,8 +652,8 @@
   <data name="MainTilesCountBadge" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="MainTilesEmptyPreview" xml:space="preserve"><value>No hay accesos rápidos en la pantalla principal. Elige mosaicos abajo para añadirlos.</value></data>
   <data name="MainTilesSelectedPosition" xml:space="preserve"><value>Posición {0} de {1}</value></data>
-  <data name="MainTilesMoveLeft" xml:space="preserve"><value>Mover antes</value></data>
-  <data name="MainTilesMoveRight" xml:space="preserve"><value>Mover después</value></data>
+  <data name="MainTilesMoveLeft" xml:space="preserve"><value>Mover a posición anterior</value></data>
+  <data name="MainTilesMoveRight" xml:space="preserve"><value>Mover a posición siguiente</value></data>
   <data name="MainTilesHide" xml:space="preserve"><value>Ocultar</value></data>
   <data name="MainTilesRemoveTile" xml:space="preserve"><value>Ocultar mosaico</value></data>
   <data name="MainTilesColumnsHeading" xml:space="preserve"><value>MOSAICOS POR FILA</value></data>
@@ -713,12 +713,14 @@
   <data name="DedicatedActionsTitle" xml:space="preserve"><value>Acciones dedicadas</value></data>
   <data name="DedicatedActionsNoneActive" xml:space="preserve"><value>Sin atajos asignados</value></data>
   <data name="DedicatedActionsActiveSummary" xml:space="preserve"><value>{0} activas: {1}</value></data>
+  <data name="DedicatedActionsOneActiveSummary" xml:space="preserve"><value>1 activa: {0}</value></data>
   <data name="DedicatedActionsActiveChip" xml:space="preserve"><value>{0} activas</value></data>
+  <data name="DedicatedActionsOneActiveChip" xml:space="preserve"><value>1 activa</value></data>
   <data name="DedicatedActionsTabActive" xml:space="preserve"><value>Activas</value></data>
   <data name="DedicatedActionsTabTsume" xml:space="preserve"><value>Tsume</value></data>
   <data name="DedicatedActionsTabSystem" xml:space="preserve"><value>Sistema</value></data>
   <data name="DedicatedActionsBrowseHint" xml:space="preserve"><value>Cambia a Tsume o Sistema arriba para asignar más acciones.</value></data>
-  <data name="DedicatedActionsSystemButtonHint" xml:space="preserve"><value>Asignar un botón del sistema solo desvincula su acción anterior. Añade otra tecla para conservar ambas.</value></data>
+  <data name="DedicatedActionsSystemButtonHint" xml:space="preserve"><value>Asignar un botón del sistema por sí solo desvincula su acción anterior. Añade otra tecla para conservar ambas.</value></data>
   <data name="DedicatedActionsFooterHint" xml:space="preserve"><value>Mantén hasta {0} teclas o botones a la vez. Los cambios se guardan al instante.</value></data>
   <data name="SystemButtonsHeading" xml:space="preserve"><value>BOTONES DEL SISTEMA</value></data>
   <data name="SystemButtonsTitle" xml:space="preserve"><value>Botones del sistema</value></data>
@@ -749,7 +751,7 @@
   <data name="DedicatedActionToggleMute" xml:space="preserve"><value>Silenciar audio</value></data>
   <data name="DedicatedActionToggleMuteDetail" xml:space="preserve"><value>Silencia o reactiva los altavoces del sistema</value></data>
   <data name="DedicatedActionSteamBigPicture" xml:space="preserve"><value>Steam Big Picture</value></data>
-  <data name="DedicatedActionSteamBigPictureDetail" xml:space="preserve"><value>Inicia o enfoca el modo Steam Big Picture</value></data>
+  <data name="DedicatedActionSteamBigPictureDetail" xml:space="preserve"><value>Inicia o trae al frente el modo Steam Big Picture</value></data>
   <data name="DedicatedActionXboxGameBar" xml:space="preserve"><value>Xbox Game Bar</value></data>
   <data name="DedicatedActionXboxGameBarDetail" xml:space="preserve"><value>Abre o cierra el overlay de Xbox Game Bar</value></data>
   <data name="ControlsSaved" xml:space="preserve"><value>Los ajustes del panel y los botones se guardan al instante; los botones traseros se guardan en el mando al salir.</value></data>
@@ -783,8 +785,8 @@
   <data name="RunWriteCheckDetail" xml:space="preserve"><value>Reescribe cada registro de Tsume con su valor actual y lo vuelve a leer</value></data>
   <data name="RunWriteCheckBusy" xml:space="preserve"><value>Ejecutando prueba de escritura sin cambios…</value></data>
   <data name="RunModeCheck" xml:space="preserve"><value>Prueba de modos</value></data>
-  <data name="RunModeCheckDetail" xml:space="preserve"><value>Prueba Equilibrado y Ahorro (~35 s de carga, los ventiladores subirán) y luego restaura</value></data>
-  <data name="RunModeCheckBusy" xml:space="preserve"><value>Ejecutando prueba de modos (~35 s, los ventiladores subirán)…</value></data>
+  <data name="RunModeCheckDetail" xml:space="preserve"><value>Prueba Equilibrado y Ahorro (~35 s de carga, los ventiladores se acelerarán) y luego restaura</value></data>
+  <data name="RunModeCheckBusy" xml:space="preserve"><value>Ejecutando prueba de modos (~35 s, los ventiladores se acelerarán)…</value></data>
   <data name="FirmwareCheckLogged" xml:space="preserve"><value>Registrado en firmware-checks.log · Comparte los registros para enviarlo</value></data>
   <data name="FirmwareCheckLoggedMsiWarning" xml:space="preserve"><value>Registrado (MSI Center M estaba en ejecución; páusalo para pruebas limpias)</value></data>
   <data name="FirmwareCheckFailed" xml:space="preserve"><value>Error en la prueba: {0}</value></data>

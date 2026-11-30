@@ -243,12 +243,19 @@ public sealed partial class StringsParityTests
             Assert.Equal("Ajustes", LocSource.Instance["Settings"]);
             Assert.Contains("DLSS", Strings.SpoofNvidiaDetail, StringComparison.Ordinal);
             Assert.Contains(" A ", Strings.FanEditPrompt, StringComparison.Ordinal);
+            Assert.Equal("1 activa", Strings.DedicatedActionsActiveChip(1));
+            Assert.Equal("2 activas", Strings.DedicatedActionsActiveChip(2));
+            Assert.Equal("1 activa: Abrir Tsume", Strings.DedicatedActionsActiveSummary(1, "Abrir Tsume"));
+            Assert.Equal("2 activas: Abrir Tsume, Captura", Strings.DedicatedActionsActiveSummary(2, "Abrir Tsume, Captura"));
 
             AppLanguage.Apply("en");
             Assert.Equal("en", AppLanguage.CurrentCode);
             Assert.Equal("Settings", Strings.Settings);
             Assert.Equal("App Language", Strings.AppLanguage);
             Assert.Equal("Settings", LocSource.Instance["Settings"]);
+            Assert.Equal("1 active", Strings.DedicatedActionsActiveChip(1));
+            Assert.Equal("2 active", Strings.DedicatedActionsActiveChip(2));
+            Assert.Equal("1 active: Open Tsume", Strings.DedicatedActionsActiveSummary(1, "Open Tsume"));
 
             Assert.True(locNotified >= 2);
             Assert.True(appChanged >= 2);

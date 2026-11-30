@@ -710,8 +710,10 @@ public static class Strings
     public static string DedicatedActionsHeading => Find();
     public static string DedicatedActionsTitle => Find();
     public static string DedicatedActionsNoneActive => Find();
-    public static string DedicatedActionsActiveSummary(int count, string names) => Fill(Find(), count, names);
-    public static string DedicatedActionsActiveChip(int count) => Fill(Find(), count);
+    public static string DedicatedActionsActiveSummary(int count, string names) =>
+        count == 1 ? Fill(Find("DedicatedActionsOneActiveSummary"), names) : Fill(Find(), count, names);
+    public static string DedicatedActionsActiveChip(int count) =>
+        count == 1 ? Find("DedicatedActionsOneActiveChip") : Fill(Find(), count);
     public static string DedicatedActionsTabActive => Find();
     public static string DedicatedActionsTabTsume => Find();
     public static string DedicatedActionsTabSystem => Find();
