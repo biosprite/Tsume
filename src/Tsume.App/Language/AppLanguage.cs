@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Windows;
+using System.Windows.Markup;
 
 namespace Tsume.App.Language;
 
@@ -21,6 +23,7 @@ public static class AppLanguage
         new("en", "English"),
         new("es", "Español"),
         new("ja", "日本語"),
+        new("zh-Hant", "繁體中文"),
     ];
 
     /// <summary>The saved language code ("en", "es", …), or null when following Windows.</summary>
@@ -38,7 +41,7 @@ public static class AppLanguage
         get
         {
             var effective = EffectiveCode(CurrentCode);
-            if (CurrentCode is null && SystemUICulture.TwoLetterISOLanguageName.Equals(effective, StringComparison.OrdinalIgnoreCase))
+            if (CurrentCode is null && string.Equals(MatchCulture(SystemUICulture), effective, StringComparison.OrdinalIgnoreCase))
                 return SystemUICulture;
 
             return CultureInfo.GetCultureInfo(effective);
@@ -49,7 +52,7 @@ public static class AppLanguage
     public static event Action? Changed;
 
     /// <summary>
-    /// Normalizes a saved or user-supplied language code to a supported code ("en", "es", …),
+    /// Normalizes a saved or user-supplied language code to a supported code ("en", "es", "zh-Hant", …),
     /// or null when empty or unrecognized (system default).
     /// </summary>
     public static string? Normalize(string? code)
@@ -63,34 +66,36 @@ public static class AppLanguage
                 return entry.Code;
         }
 
-        // Accept regional tags like "es-ES" or "es-MX" by matching the primary language subtag.
-        var dash = trimmed.IndexOf('-');
-        if (dash > 0)
+        // Walk the culture fallback chain so regional tags match their supported script/language
+        // (e.g. "es-MX" -> "es", "zh-TW" / "zh-HK" / "zh-MO" -> "zh-Hant", while "zh-CN" stays null).
+        try
         {
-            var primary = trimmed[..dash];
-            foreach (var entry in Supported)
-            {
-                if (entry.Code.Equals(primary, StringComparison.OrdinalIgnoreCase))
-                    return entry.Code;
-            }
+            return MatchCulture(CultureInfo.GetCultureInfo(trimmed));
         }
-
-        return null;
+        catch (CultureNotFoundException)
+        {
+            return null;
+        }
     }
 
     /// <summary>Returns the supported language code that will actually be displayed for <paramref name="code"/>.</summary>
-    public static string EffectiveCode(string? code)
-    {
-        if (Normalize(code) is { } explicitCode) return explicitCode;
+    public static string EffectiveCode(string? code) =>
+        Normalize(code) ?? MatchCulture(SystemUICulture) ?? "en";
 
-        var systemPrimary = SystemUICulture.TwoLetterISOLanguageName;
-        foreach (var entry in Supported)
+    private static string? MatchCulture(CultureInfo culture)
+    {
+        for (var current = culture; !string.IsNullOrEmpty(current.Name); current = current.Parent)
         {
-            if (entry.Code.Equals(systemPrimary, StringComparison.OrdinalIgnoreCase))
-                return entry.Code;
+            foreach (var entry in Supported)
+            {
+                if (entry.Code.Equals(current.Name, StringComparison.OrdinalIgnoreCase))
+                    return entry.Code;
+            }
+
+            if (ReferenceEquals(current, current.Parent)) break;
         }
 
-        return "en";
+        return null;
     }
 
     /// <summary>The native name of the language that Windows' display language resolves to (e.g. "English" or "Español").</summary>
@@ -99,6 +104,12 @@ public static class AppLanguage
         var effective = EffectiveCode(null);
         return Supported.First(e => e.Code == effective).NativeName;
     }
+
+    /// <summary>
+    /// WPF XML language matching the active UI language so CJK font fallback selects the proper
+    /// script typeface (e.g. Microsoft JhengHei for zh-Hant, Meiryo for ja) instead of defaulting to en-US.
+    /// </summary>
+    public static XmlLanguage CurrentXmlLanguage => XmlLanguage.GetLanguage(EffectiveCode(CurrentCode));
 
     /// <summary>Applies <paramref name="code"/> (or null for system default) immediately across the process.</summary>
     public static void Apply(string? code)
@@ -111,6 +122,18 @@ public static class AppLanguage
 
         CultureInfo.DefaultThreadCurrentUICulture = culture;
         Thread.CurrentThread.CurrentUICulture = culture;
+
+        if (Application.Current is { } app)
+        {
+            var xmlLanguage = CurrentXmlLanguage;
+            foreach (Window window in app.Windows)
+            {
+                if (window.Dispatcher.CheckAccess())
+                    window.Language = xmlLanguage;
+                else
+                    window.Dispatcher.BeginInvoke(() => window.Language = xmlLanguage);
+            }
+        }
 
         LocSource.Instance.Refresh();
         Changed?.Invoke();

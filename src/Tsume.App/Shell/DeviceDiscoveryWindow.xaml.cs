@@ -4,6 +4,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using Tsume.App.Language;
 using Tsume.App.Platform.Interop;
 using Tsume.App.Theme;
 using Tsume.App.ViewModels;
@@ -32,6 +33,7 @@ public partial class DeviceDiscoveryWindow
 
     public DeviceDiscoveryWindow(HelperClient helper)
     {
+        Language = AppLanguage.CurrentXmlLanguage;
         InitializeComponent();
         ApplyReadableBrushes();
 

@@ -6,6 +6,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using Tsume.App.Input;
+using Tsume.App.Language;
 using Tsume.App.Platform.Interop;
 using Tsume.App.Theme;
 using Tsume.App.ViewModels;
@@ -67,6 +68,7 @@ public partial class OverlayWindow
     /// <param name="stayOpen">Development aid: keep the panel up when it loses focus.</param>
     public OverlayWindow(PanelViewModel panel, bool stayOpen = false)
     {
+        Language = AppLanguage.CurrentXmlLanguage;
         InitializeComponent();
 
         DataContext = _panel = panel;

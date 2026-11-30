@@ -17,6 +17,7 @@ public partial class UninstallWindow
 
     public UninstallWindow()
     {
+        Language = AppLanguage.CurrentXmlLanguage;
         InitializeComponent();
 
         Restore.Detail = Strings.RestoreGamesDetail(_installer.Removable().Count);
