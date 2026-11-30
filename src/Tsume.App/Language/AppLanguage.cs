@@ -22,6 +22,7 @@ public static class AppLanguage
     [
         new("en", "English"),
         new("es", "Español"),
+        new("fr", "Français"),
         new("ja", "日本語"),
         new("zh-Hant", "繁體中文"),
     ];
