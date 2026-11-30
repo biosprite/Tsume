@@ -223,10 +223,10 @@ public sealed class UpscalingViewModel : LayerViewModel
 
     public bool HasPageOpen => Pages.Any(page => page.IsOpen);
 
-    /// <summary>A build tag's date in DD MMM YY format (e.g. "22 Nov 26"); the tag itself if it has no date.</summary>
+    /// <summary>A build tag's localized short date (e.g. "22 Nov 26" or "2026/11/22"); the tag itself if it has no date.</summary>
     public static string Night(string buildTag) =>
         new NightlyBuild(buildTag, "", "", 0, "").Date is { } date
-            ? date.ToString("dd MMM yy", AppLanguage.DateCulture)
+            ? date.ToString(Strings.ShortDate, AppLanguage.DateCulture)
             : buildTag;
 
     /// <summary>

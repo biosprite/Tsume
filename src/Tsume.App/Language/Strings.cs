@@ -15,6 +15,9 @@ public static class Strings
     /// <summary>A date pattern such as "dddd, MMMM d".</summary>
     public static string HeaderDate => Find();
 
+    /// <summary>A compact date pattern such as "dd MMM yy" or "yyyy/MM/dd".</summary>
+    public static string ShortDate => Find();
+
     public static string PerformanceHeading => Find();
     public static string ModeEndurance => Find();
     public static string ModeBalanced => Find();

@@ -141,9 +141,11 @@ public sealed class FanCurveEditor : Control
         {
             const string token = " A ";
             var index = text.IndexOf(token, StringComparison.Ordinal);
-            return index >= 0
-                ? new HintChip(text[..index], Glyphs.ButtonA, text[(index + token.Length)..])
-                : new HintChip("", Glyphs.ButtonA, text);
+            if (index >= 0)
+                return new HintChip(text[..index], Glyphs.ButtonA, text[(index + token.Length)..]);
+            if (text.StartsWith("A ", StringComparison.Ordinal))
+                return new HintChip("", Glyphs.ButtonA, text[2..]);
+            return new HintChip("", Glyphs.ButtonA, text);
         }
     }
 

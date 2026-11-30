@@ -24,6 +24,10 @@
     <value>dddd, MMMM d</value>
     <comment>A date pattern, not words: dddd = weekday, MMMM = month, d = day. Reorder to suit the language.</comment>
   </data>
+  <data name="ShortDate" xml:space="preserve">
+    <value>dd MMM yy</value>
+    <comment>A compact date pattern for build dates (e.g. "22 Nov 26" or "2026/11/22").</comment>
+  </data>
 
   <!-- Performance -->
 

@@ -20,6 +20,7 @@ public static class AppLanguage
     [
         new("en", "English"),
         new("es", "Español"),
+        new("ja", "日本語"),
     ];
 
     /// <summary>The saved language code ("en", "es", …), or null when following Windows.</summary>

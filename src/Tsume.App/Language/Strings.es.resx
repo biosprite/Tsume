@@ -19,6 +19,10 @@
     <value>dddd, d 'de' MMMM</value>
     <comment>Patrón de fecha: dddd = día de la semana, d = día, MMMM = mes.</comment>
   </data>
+  <data name="ShortDate" xml:space="preserve">
+    <value>dd MMM yy</value>
+    <comment>Patrón de fecha corto para fechas de compilación (p. ej. "22 nov 26").</comment>
+  </data>
 
   <!-- Performance -->
 
