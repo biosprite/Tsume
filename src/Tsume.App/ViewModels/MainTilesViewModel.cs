@@ -59,13 +59,6 @@ public sealed class MainTilesViewModel : LayerViewModel
     {
         _state = state;
 
-        ColumnChoices =
-        [
-            Strings.MainTilesColumnsChoice(2),
-            Strings.MainTilesColumnsChoice(3),
-            Strings.MainTilesColumnsChoice(4),
-        ];
-
         MoveSelectedLeft = new Command(() => MoveSelectedBy(-1));
         MoveSelectedRight = new Command(() => MoveSelectedBy(+1));
         RemoveSelected = new Command(HideSelectedTile);
@@ -84,7 +77,19 @@ public sealed class MainTilesViewModel : LayerViewModel
     public ObservableCollection<MainTileSlotViewModel> ActiveTiles { get; } = [];
     public ObservableCollection<MainTileSlotViewModel> AvailableTiles { get; } = [];
 
-    public IReadOnlyList<string> ColumnChoices { get; }
+    public IReadOnlyList<string> ColumnChoices =>
+    [
+        Strings.MainTilesColumnsChoice(2),
+        Strings.MainTilesColumnsChoice(3),
+        Strings.MainTilesColumnsChoice(4),
+    ];
+
+    public void RefreshLanguage()
+    {
+        Notify(nameof(ColumnChoices));
+        foreach (var slot in _slots.Values) slot.RefreshLanguage();
+        SyncMetadata();
+    }
 
     public int ColumnsIndex
     {
@@ -207,24 +212,24 @@ public sealed class MainTilesViewModel : LayerViewModel
 
     private void BuildCatalog()
     {
-        Register(MainTileId.RefreshRate, Glyphs.RefreshRate, Strings.RefreshRate);
-        Register(MainTileId.Resolution, Glyphs.Resolution, Strings.Resolution);
-        Register(MainTileId.Fans, Glyphs.Fan, Strings.Fans);
-        Register(MainTileId.Lighting, Glyphs.Lighting, Strings.Lighting);
-        Register(MainTileId.Controller, Glyphs.Gamepad, Strings.Controller);
-        Register(MainTileId.Keyboard, Glyphs.Keyboard, Strings.Keyboard);
-        Register(MainTileId.Screenshot, Glyphs.Screenshot, Strings.Screenshot);
-        Register(MainTileId.TaskManager, Glyphs.TaskManager, Strings.TaskManager);
-        Register(MainTileId.Desktop, Glyphs.Desktop, Strings.Desktop);
-        Register(MainTileId.OptiScaler, Glyphs.Upscaling, Strings.OptiScaler);
-        Register(MainTileId.Rtss, Glyphs.Overlay, Strings.Rtss);
-        Register(MainTileId.Mute, Glyphs.Muted, Strings.TileMute);
-        Register(MainTileId.SteamBigPicture, Glyphs.Steam, Strings.TileSteam);
-        Register(MainTileId.XboxGameBar, Glyphs.Xbox, Strings.TileGameBar);
-        Register(MainTileId.CpuBoost, Glyphs.Chip, Strings.TileCpuBoost);
+        Register(MainTileId.RefreshRate, Glyphs.RefreshRate, () => Strings.RefreshRate);
+        Register(MainTileId.Resolution, Glyphs.Resolution, () => Strings.Resolution);
+        Register(MainTileId.Fans, Glyphs.Fan, () => Strings.Fans);
+        Register(MainTileId.Lighting, Glyphs.Lighting, () => Strings.Lighting);
+        Register(MainTileId.Controller, Glyphs.Gamepad, () => Strings.Controller);
+        Register(MainTileId.Keyboard, Glyphs.Keyboard, () => Strings.Keyboard);
+        Register(MainTileId.Screenshot, Glyphs.Screenshot, () => Strings.Screenshot);
+        Register(MainTileId.TaskManager, Glyphs.TaskManager, () => Strings.TaskManager);
+        Register(MainTileId.Desktop, Glyphs.Desktop, () => Strings.Desktop);
+        Register(MainTileId.OptiScaler, Glyphs.Upscaling, () => Strings.OptiScaler);
+        Register(MainTileId.Rtss, Glyphs.Overlay, () => Strings.Rtss);
+        Register(MainTileId.Mute, Glyphs.Muted, () => Strings.TileMute);
+        Register(MainTileId.SteamBigPicture, Glyphs.Steam, () => Strings.TileSteam);
+        Register(MainTileId.XboxGameBar, Glyphs.Xbox, () => Strings.TileGameBar);
+        Register(MainTileId.CpuBoost, Glyphs.Chip, () => Strings.TileCpuBoost);
     }
 
-    private void Register(MainTileId id, string glyph, string label)
+    private void Register(MainTileId id, string glyph, Func<string> label)
     {
         var slot = new MainTileSlotViewModel(id, glyph, label, OnTilePrimaryAction, OnTileQuickRemove);
         _slots[id] = slot;
@@ -419,23 +424,27 @@ public sealed class MainTilesViewModel : LayerViewModel
 /// <summary>One interactive tile card inside the Main Screen Tiles customizer.</summary>
 public sealed class MainTileSlotViewModel : Observable
 {
+    private readonly Func<string> _label;
+
     public MainTileSlotViewModel(
         MainTileId id,
         string glyph,
-        string label,
+        Func<string> label,
         Action<MainTileSlotViewModel> onPrimaryAction,
         Action<MainTileSlotViewModel> onQuickRemove)
     {
         Id = id;
         Glyph = glyph;
-        Label = label;
+        _label = label;
         PrimaryAction = new Command(() => onPrimaryAction(this));
         QuickRemove = new Command(() => onQuickRemove(this));
     }
 
     public MainTileId Id { get; }
     public string Glyph { get; }
-    public string Label { get; }
+    public string Label => _label();
+
+    public void RefreshLanguage() => Notify(nameof(Label));
 
     public ICommand PrimaryAction { get; }
     public ICommand QuickRemove { get; }

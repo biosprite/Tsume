@@ -121,6 +121,8 @@ public sealed class UpscalingBuildViewModel : LayerViewModel
         Notify("");
     }
 
+    public void RefreshLanguage() => Look();
+
     /// <summary>Healthy installs a fresh one would improve on: an older build, no XMX upscaler, or an older OptiPatcher.</summary>
     private IEnumerable<InstallManifest> GamesOnAnotherBuild(StoredBuild build) => _hub.Installer.InstalledGames()
         .Select(_hub.Installer.Find)
@@ -207,7 +209,7 @@ public sealed class UpscalingBuildViewModel : LayerViewModel
 
     public string XmxLine => _xmx is null
         ? Strings.XmxNotAdded
-        : Strings.XmxHeld(_xmx.Version, _xmx.Added.ToString("dd MMM yy", CultureInfo.CurrentCulture));
+        : Strings.XmxHeld(_xmx.Version, _xmx.Added.ToString("dd MMM yy", AppLanguage.DateCulture));
 
     public bool IsCheckingOptiPatcher { get; private set => Set(ref field, value); }
     public bool IsDownloadingOptiPatcher { get; private set => Set(ref field, value); }
@@ -219,7 +221,7 @@ public sealed class UpscalingBuildViewModel : LayerViewModel
 
     public string OptiPatcherLine => _optiPatcher is null
         ? Strings.OptiPatcherNotDownloaded
-        : Strings.OptiPatcherHeld(_optiPatcher.Release.Tag, _optiPatcher.DownloadedAt.ToString("dd MMM yy", CultureInfo.CurrentCulture));
+        : Strings.OptiPatcherHeld(_optiPatcher.Release.Tag, _optiPatcher.DownloadedAt.ToString("dd MMM yy", AppLanguage.DateCulture));
 
     public Visibility OptiPatcherActionShown => !IsOptiPatcherBusy && _availableOptiPatcher is null ? Visibility.Visible : Visibility.Collapsed;
     public Visibility OptiPatcherBusyCardShown => IsOptiPatcherBusy && _availableOptiPatcher is null ? Visibility.Visible : Visibility.Collapsed;

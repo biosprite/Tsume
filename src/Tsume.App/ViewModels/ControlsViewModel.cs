@@ -83,6 +83,14 @@ public sealed class ControlsViewModel : LayerViewModel, IDisposable
 
     public string Status => Strings.ControlsSavedPanelOnly;
 
+    public void RefreshLanguage()
+    {
+        Notify(nameof(Status));
+        MainTilesPage.RefreshLanguage();
+        DedicatedActionsPage.RefreshLanguage();
+        SystemButtonsPage.RefreshLanguage();
+    }
+
     public void Dispose()
     {
         if (_disposed) return;
@@ -216,6 +224,12 @@ public sealed class BackButtonEditor : Observable
         Emit();
     }
 
+    public void RefreshLanguage()
+    {
+        foreach (var slot in Slots) slot.RefreshLanguage();
+        SyncMeta();
+    }
+
     private void SyncMeta()
     {
         for (var i = 0; i < Slots.Count; i++)
@@ -275,6 +289,8 @@ public sealed class KeySlotViewModel : Observable
     }
 
     public string SlotLabel => Strings.BackButtonKeySlot(Number);
+
+    public void RefreshLanguage() => Notify(nameof(SlotLabel));
 
     private BackButtonKey _selectedKey;
 

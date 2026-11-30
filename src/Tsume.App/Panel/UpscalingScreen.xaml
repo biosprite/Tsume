@@ -13,17 +13,17 @@
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
       <controls:Tile DockPanel.Dock="Right" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Update}"
-                     ToolTip="{x:Static lang:Strings.RescanGames}"
-                     AutomationProperties.Name="{x:Static lang:Strings.RescanGames}"
+                     ToolTip="{lang:Loc RescanGames}"
+                     AutomationProperties.Name="{lang:Loc RescanGames}"
                      IsEnabled="{Binding IsIdle}"
                      Command="{Binding Rescan}" />
 
-      <TextBlock Style="{StaticResource Text.Title}" Text="{x:Static lang:Strings.OptiScaler}"
+      <TextBlock Style="{StaticResource Text.Title}" Text="{lang:Loc OptiScaler}"
                  Margin="16,0,12,0" VerticalAlignment="Center" />
     </DockPanel>
 
@@ -32,10 +32,10 @@
 
       <UniformGrid Columns="2" Margin="-4,0,-4,-4">
         <controls:Tile Style="{StaticResource Tile.Row}"
-                       Glyph="{x:Static theme:Glyphs.Add}" Label="{x:Static lang:Strings.AddGame}"
+                       Glyph="{x:Static theme:Glyphs.Add}" Label="{lang:Loc AddGame}"
                        Command="{Binding Browse.OpenGame}" />
         <controls:Tile Style="{StaticResource Tile.Row}"
-                       Glyph="{x:Static theme:Glyphs.Folder}" Label="{x:Static lang:Strings.AddFolder}"
+                       Glyph="{x:Static theme:Glyphs.Folder}" Label="{lang:Loc AddFolder}"
                        Detail="{Binding FoldersLine}"
                        Command="{Binding Browse.OpenFolder}" />
       </UniformGrid>
@@ -48,11 +48,11 @@
         <UniformGrid Columns="2" Margin="-4,0,-4,14">
           <controls:Tile Style="{StaticResource Tile.Mini}"
                          Glyph="{x:Static theme:Glyphs.Share}"
-                         Label="{x:Static lang:Strings.OptiScalerCompatibility}"
+                         Label="{lang:Loc OptiScalerCompatibility}"
                          Command="{Binding OpenOptiScalerCompatibility}" />
           <controls:Tile Style="{StaticResource Tile.Mini}"
                          Glyph="{x:Static theme:Glyphs.Share}"
-                         Label="{x:Static lang:Strings.OptiPatcherCompatibility}"
+                         Label="{lang:Loc OptiPatcherCompatibility}"
                          Command="{Binding OpenOptiPatcherCompatibility}" />
         </UniformGrid>
 
@@ -71,7 +71,7 @@
           </StackPanel>
 
           <TextBlock Style="{StaticResource Text.Heading}" Margin="0"
-                     Text="{x:Static lang:Strings.GamesHeading}" VerticalAlignment="Center" />
+                     Text="{lang:Loc GamesHeading}" VerticalAlignment="Center" />
         </DockPanel>
 
         <!-- Focus lands on the first game, or on Back when none are listed. -->
@@ -181,30 +181,30 @@
         <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
                    Text="{Binding EmptyNote}" Margin="4,0,4,0" />
 
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.ToolsHeading}"
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc ToolsHeading}"
                    Margin="4,16,0,10" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Download}"
-                       Label="{x:Static lang:Strings.OptiScalerBuild}"
+                       Label="{lang:Loc OptiScalerBuild}"
                        Detail="{Binding BuildLine}"
                        Command="{Binding Build.Open}" />
 
         <controls:Tile Style="{StaticResource Tile.Link}" Tag=""
                        Glyph="{x:Static theme:Glyphs.GameMenu}"
-                       Label="{x:Static lang:Strings.OpenGameMenu}"
-                       Detail="{x:Static lang:Strings.OpenGameMenuDetail}"
+                       Label="{lang:Loc OpenGameMenu}"
+                       Detail="{lang:Loc OpenGameMenuDetail}"
                        Command="{Binding OpenGameMenu}" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Sliders}"
-                       Label="{x:Static lang:Strings.Defaults}"
-                       Detail="{x:Static lang:Strings.DefaultsDetail}"
+                       Label="{lang:Loc Defaults}"
+                       Detail="{lang:Loc DefaultsDetail}"
                        Command="{Binding Defaults.Open}" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Remove}"
-                       Label="{x:Static lang:Strings.RestoreAllGames}"
+                       Label="{lang:Loc RestoreAllGames}"
                        Detail="{Binding RestoreAll.Line}"
                        Command="{Binding RestoreAll.Ask}" />
 

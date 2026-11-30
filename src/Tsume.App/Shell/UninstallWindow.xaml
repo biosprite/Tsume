@@ -21,24 +21,24 @@
           BorderBrush="{DynamicResource Panel.Edge}" BorderThickness="1"
           Padding="18,20,18,18">
     <StackPanel>
-      <TextBlock Style="{StaticResource Text.Title}" Text="{x:Static lang:Strings.UninstallTitle}"
+      <TextBlock Style="{StaticResource Text.Title}" Text="{lang:Loc UninstallTitle}"
                  Margin="4,0,0,16" />
 
       <controls:Tile x:Name="Restore" Style="{StaticResource Tile.Switch}"
                      Glyph="{x:Static theme:Glyphs.Upscaling}"
-                     Label="{x:Static lang:Strings.RestoreGames}"
+                     Label="{lang:Loc RestoreGames}"
                      IsOn="True"
                      Click="OnToggle" />
 
       <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
-                 Text="{x:Static lang:Strings.RestoreGamesExplained}" Margin="6,0,6,0" />
+                 Text="{lang:Loc RestoreGamesExplained}" Margin="6,0,6,0" />
 
       <TextBlock x:Name="Status" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
                  Foreground="{DynamicResource Text}" Visibility="Collapsed" Margin="6,12,6,0" />
 
       <controls:Tile x:Name="Go" Style="{StaticResource Tile.Row}" Margin="-4,16,-4,0"
                      Glyph="{x:Static theme:Glyphs.Tick}"
-                     Label="{x:Static lang:Strings.ContinueUninstall}"
+                     Label="{lang:Loc ContinueUninstall}"
                      Click="OnContinue" />
     </StackPanel>
   </Border>

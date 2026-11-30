@@ -14,10 +14,10 @@
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Download.Close}" />
 
-      <TextBlock Style="{StaticResource Text.Title}" Text="{x:Static lang:Strings.RtssDownloadTitle}"
+      <TextBlock Style="{StaticResource Text.Title}" Text="{lang:Loc RtssDownloadTitle}"
                  Margin="16,0,0,0" VerticalAlignment="Center" />
     </DockPanel>
 
@@ -54,38 +54,38 @@
         <!-- Automatic: one-step install through winget. Hidden once RTSS is installed, and on PCs
              without Windows Package Manager. -->
         <StackPanel Visibility="{Binding AutoInstallVisibility}">
-          <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.RtssAutomaticHeading}"
+          <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc RtssAutomaticHeading}"
                      Margin="4,4,0,10" />
 
           <controls:Tile Style="{StaticResource Tile.Link}" Tag=""
                          Glyph="{x:Static theme:Glyphs.Download}"
-                         Label="{x:Static lang:Strings.RtssInstallAuto}"
+                         Label="{lang:Loc RtssInstallAuto}"
                          Detail="{Binding AutoInstallDetail}"
                          Command="{Binding InstallAutomatically}" />
         </StackPanel>
 
         <!-- Manual: Guru3D's official page, plus picking up an installer already downloaded from it. -->
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.RtssManualHeading}"
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc RtssManualHeading}"
                    Margin="4,14,0,10" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Link}"
-                       Label="{x:Static lang:Strings.RtssDownloadOfficial}"
-                       Detail="{x:Static lang:Strings.RtssDownloadOfficialDetail}"
+                       Label="{lang:Loc RtssDownloadOfficial}"
+                       Detail="{lang:Loc RtssDownloadOfficialDetail}"
                        Command="{Binding OpenDownloadPage}" />
 
         <StackPanel Visibility="{Binding NotInstalledVisibility}">
           <controls:Tile Style="{StaticResource Tile.Link}"
                          Visibility="{Binding DownloadedInstallerVisibility}"
                          Glyph="{x:Static theme:Glyphs.Startup}"
-                         Label="{x:Static lang:Strings.RtssRunInstaller}"
+                         Label="{lang:Loc RtssRunInstaller}"
                          Detail="{Binding DownloadedInstallerDetail}"
                          Command="{Binding RunDownloadedInstaller}" />
 
           <controls:Tile Style="{StaticResource Tile.Link}" Tag=""
                          Glyph="{x:Static theme:Glyphs.Update}"
-                         Label="{x:Static lang:Strings.RtssCheckAgain}"
-                         Detail="{x:Static lang:Strings.RtssCheckAgainDetail}"
+                         Label="{lang:Loc RtssCheckAgain}"
+                         Detail="{lang:Loc RtssCheckAgainDetail}"
                          Command="{Binding CheckAgain}" />
         </StackPanel>
 
@@ -106,7 +106,7 @@
             </StackPanel>
 
             <TextBlock Style="{StaticResource Text.Heading}" Margin="0"
-                       Text="{x:Static lang:Strings.RtssUpdateHeading}" VerticalAlignment="Center" />
+                       Text="{lang:Loc RtssUpdateHeading}" VerticalAlignment="Center" />
           </DockPanel>
 
           <controls:Tile Style="{StaticResource Tile.Link}" Tag=""
@@ -119,7 +119,7 @@
 
         <!-- Uninstall: only once RTSS is installed. The first press arms it, the second goes ahead. -->
         <StackPanel Visibility="{Binding InstalledVisibility}">
-          <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.RtssUninstallHeading}"
+          <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc RtssUninstallHeading}"
                      Margin="4,14,0,10" />
 
           <controls:Tile Style="{StaticResource Tile.Link}" Tag=""

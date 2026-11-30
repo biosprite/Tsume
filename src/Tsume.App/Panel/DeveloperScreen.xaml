@@ -11,15 +11,15 @@
     <DockPanel DockPanel.Dock="Top" Height="46" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
       <WrapPanel VerticalAlignment="Center" Margin="14,0,0,0" MaxHeight="46">
         <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{x:Static lang:Strings.Settings}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc Settings}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
-        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{x:Static lang:Strings.DeveloperOptions}" />
+        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{lang:Loc DeveloperOptions}" />
       </WrapPanel>
     </DockPanel>
 
@@ -27,26 +27,26 @@
                   VerticalScrollBarVisibility="Hidden" PanningMode="VerticalOnly">
       <StackPanel>
 
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.DeveloperDiscoveryHeading}" />
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc DeveloperDiscoveryHeading}" />
 
         <controls:Tile Style="{StaticResource Tile.Link}" controls:Screen.TakesFocus="True"
                        Glyph="{x:Static theme:Glyphs.Inspect}"
-                       Label="{x:Static lang:Strings.OpenHardwareDiscovery}"
-                       Detail="{x:Static lang:Strings.OpenHardwareDiscoveryDetail}"
+                       Label="{lang:Loc OpenHardwareDiscovery}"
+                       Detail="{lang:Loc OpenHardwareDiscoveryDetail}"
                        Command="{Binding OpenHardwareDiscovery}" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Share}"
-                       Label="{x:Static lang:Strings.QuickHardwareSnapshot}"
+                       Label="{lang:Loc QuickHardwareSnapshot}"
                        Detail="{Binding QuickSnapshotDetail}"
                        Command="{Binding RunQuickSnapshot}" />
 
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.DeveloperDiagnosticsHeading}"
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc DeveloperDiagnosticsHeading}"
                    Margin="4,12,0,10" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Chip}"
-                       Label="{x:Static lang:Strings.CheckEnvironment}"
+                       Label="{lang:Loc CheckEnvironment}"
                        Detail="{Binding EnvironmentDetail}"
                        Command="{Binding RunEnvironmentCheck}" />
 
@@ -59,29 +59,29 @@
 
         <controls:Tile Style="{StaticResource Tile.Switch}"
                        Glyph="{x:Static theme:Glyphs.Developer}"
-                       Label="{x:Static lang:Strings.IncludeHardwareInLogs}"
-                       Detail="{x:Static lang:Strings.IncludeHardwareInLogsDetail}"
+                       Label="{lang:Loc IncludeHardwareInLogs}"
+                       Detail="{lang:Loc IncludeHardwareInLogsDetail}"
                        IsOn="{Binding IncludeHardwareInLogs}"
                        Command="{Binding ToggleIncludeHardwareInLogs}" />
 
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.DeveloperFirmwareChecksHeading}"
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc DeveloperFirmwareChecksHeading}"
                    Margin="4,12,0,10" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Inspect}"
-                       Label="{x:Static lang:Strings.RunFirmwareProbe}"
+                       Label="{lang:Loc RunFirmwareProbe}"
                        Detail="{Binding FirmwareProbeDetail}"
                        Command="{Binding RunFirmwareProbe}" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Tick}"
-                       Label="{x:Static lang:Strings.RunWriteCheck}"
+                       Label="{lang:Loc RunWriteCheck}"
                        Detail="{Binding WriteCheckDetail}"
                        Command="{Binding RunWriteCheck}" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Sustained}"
-                       Label="{x:Static lang:Strings.RunModeCheck}"
+                       Label="{lang:Loc RunModeCheck}"
                        Detail="{Binding ModeCheckDetail}"
                        Command="{Binding RunModeCheck}" />
 
@@ -97,7 +97,7 @@
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Share}"
-                       Label="{x:Static lang:Strings.ShareLogs}"
+                       Label="{lang:Loc ShareLogs}"
                        Detail="{Binding ShareLogsDetail}"
                        Command="{Binding ShareLogs}" />
 

@@ -11,10 +11,10 @@
     <DockPanel DockPanel.Dock="Top" Height="46" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Settings.Close}" />
 
-      <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{x:Static lang:Strings.Settings}"
+      <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{lang:Loc Settings}"
                  Margin="14,0,0,0" />
     </DockPanel>
 
@@ -22,7 +22,7 @@
       <Border Height="1" Background="{DynamicResource Surface.Divider}" Margin="6,12,6,12" />
 
       <controls:Tile Style="{StaticResource Tile.Row}" Margin="0"
-                     Glyph="{x:Static theme:Glyphs.Quit}" Label="{x:Static lang:Strings.QuitTsume}"
+                     Glyph="{x:Static theme:Glyphs.Quit}" Label="{lang:Loc QuitTsume}"
                      Command="{Binding Quit.Open}" />
     </StackPanel>
 
@@ -30,7 +30,7 @@
                   VerticalScrollBarVisibility="Hidden" PanningMode="VerticalOnly">
       <StackPanel DataContext="{Binding Settings}">
 
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.GeneralHeading}" />
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc GeneralHeading}" />
 
         <controls:Tile Style="{StaticResource Tile.Switch}" controls:Screen.TakesFocus="True"
                        Glyph="{x:Static theme:Glyphs.Pause}"
@@ -41,15 +41,15 @@
 
         <controls:Tile Style="{StaticResource Tile.Switch}"
                        Glyph="{x:Static theme:Glyphs.Startup}"
-                       Label="{x:Static lang:Strings.StartWithWindows}"
-                       Detail="{x:Static lang:Strings.StartWithWindowsDetail}"
+                       Label="{lang:Loc StartWithWindows}"
+                       Detail="{lang:Loc StartWithWindowsDetail}"
                        IsOn="{Binding StartsWithWindows}"
                        Command="{Binding ToggleStartWithWindows}" />
 
         <controls:Tile Style="{StaticResource Tile.Switch}"
                        Glyph="{x:Static theme:Glyphs.StartMenu}"
-                       Label="{x:Static lang:Strings.ShowInStartMenu}"
-                       Detail="{x:Static lang:Strings.ShowInStartMenuDetail}"
+                       Label="{lang:Loc ShowInStartMenu}"
+                       Detail="{lang:Loc ShowInStartMenuDetail}"
                        Visibility="{Binding StartMenuSwitch}"
                        IsOn="{Binding IsInStartMenu}"
                        Command="{Binding ToggleStartMenu}" />
@@ -67,14 +67,14 @@
                            Text="{x:Static theme:Glyphs.Battery}" />
 
                 <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                  <TextBlock Style="{StaticResource Text.Body}" Text="{x:Static lang:Strings.ChargeLimit}" />
+                  <TextBlock Style="{StaticResource Text.Body}" Text="{lang:Loc ChargeLimit}" />
                   <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
                              Text="{Binding Detail}" Margin="0,2,0,0" />
                 </StackPanel>
               </DockPanel>
 
               <controls:SegmentedControl Margin="0,8,0,0" Height="34"
-                                         AutomationProperties.Name="{x:Static lang:Strings.ChargeLimit}"
+                                         AutomationProperties.Name="{lang:Loc ChargeLimit}"
                                          Segments="{Binding Segments}" SelectedIndex="{Binding Index}"
                                          IsEnabled="{Binding IsAvailable}" />
             </StackPanel>
@@ -98,56 +98,89 @@
 
         </StackPanel>
 
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.CustomizationHeading}"
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc CustomizationHeading}"
                    Margin="4,12,0,10" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Gamepad}"
-                       Label="{x:Static lang:Strings.ControlsAndLayout}"
-                       Detail="{x:Static lang:Strings.ControlsAndLayoutDetail}"
+                       Label="{lang:Loc ControlsAndLayout}"
+                       Detail="{lang:Loc ControlsAndLayoutDetail}"
                        Command="{Binding Controls.Open}" />
 
         <!-- Hidden on a machine whose power limits cannot be set. -->
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Visibility="{Binding PerformancePresets.Card}"
                        Glyph="{x:Static theme:Glyphs.Sustained}"
-                       Label="{x:Static lang:Strings.PerformancePresets}"
-                       Detail="{x:Static lang:Strings.PerformancePresetsDetail}"
+                       Label="{lang:Loc PerformancePresets}"
+                       Detail="{lang:Loc PerformancePresetsDetail}"
                        Command="{Binding PerformancePresets.Open}" />
 
         <!-- Hidden on a machine whose fans cannot be controlled. -->
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Visibility="{Binding Fan.Card}"
                        Glyph="{x:Static theme:Glyphs.Fan}"
-                       Label="{x:Static lang:Strings.Fans}"
-                       Detail="{x:Static lang:Strings.FansSettingsDetail}"
+                       Label="{lang:Loc Fans}"
+                       Detail="{lang:Loc FansSettingsDetail}"
                        Command="{Binding Fan.Open}" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Customize}"
-                       Label="{x:Static lang:Strings.Customization}"
-                       Detail="{x:Static lang:Strings.CustomizationDetail}"
+                       Label="{lang:Loc Customization}"
+                       Detail="{lang:Loc CustomizationDetail}"
                        Command="{Binding Customization.Open}" />
 
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.TroubleshootingHeading}"
+        <Border Background="{DynamicResource Surface}" CornerRadius="{StaticResource Radius.Control}"
+                Padding="16,14,16,14" Margin="0,0,0,8">
+          <StackPanel>
+            <DockPanel Margin="0,0,0,10">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource Text.Icon}" FontSize="20" Width="22"
+                         TextAlignment="Center" VerticalAlignment="Center"
+                         Text="{x:Static theme:Glyphs.Language}" />
+
+              <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource Text.Body}" Text="{lang:Loc AppLanguage}" />
+                <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
+                           Text="{lang:Loc AppLanguageDetail}" Margin="0,2,0,0" />
+              </StackPanel>
+            </DockPanel>
+
+            <controls:KeyDropdown ItemsSource="{Binding LanguageOptions}"
+                                  SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                  AutomationProperties.Name="{lang:Loc AppLanguage}">
+              <controls:KeyDropdown.ItemTemplate>
+                <DataTemplate>
+                  <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource Text.Caption}" FontSize="11"
+                               Foreground="{DynamicResource Text.Faint}" VerticalAlignment="Center"
+                               Margin="8,0,0,0" Text="{Binding Hint}" />
+                    <TextBlock Style="{StaticResource Text.Body}" VerticalAlignment="Center"
+                               Text="{Binding Label}" />
+                  </DockPanel>
+                </DataTemplate>
+              </controls:KeyDropdown.ItemTemplate>
+            </controls:KeyDropdown>
+          </StackPanel>
+        </Border>
+
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc TroubleshootingHeading}"
                    Margin="4,12,0,10" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Share}"
-                       Label="{x:Static lang:Strings.ShareLogs}"
+                       Label="{lang:Loc ShareLogs}"
                        Detail="{Binding ShareLogsDetail}"
                        Command="{Binding ShareLogs}" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Folder}"
-                       Label="{x:Static lang:Strings.OpenDataFolder}"
-                       Detail="{x:Static lang:Strings.OpenDataFolderDetail}"
+                       Label="{lang:Loc OpenDataFolder}"
+                       Detail="{lang:Loc OpenDataFolderDetail}"
                        Command="{Binding OpenDataFolder}" />
 
         <controls:Tile Style="{StaticResource Tile.Link}"
                        Glyph="{x:Static theme:Glyphs.Developer}"
-                       Label="{x:Static lang:Strings.DeveloperOptions}"
-                       Detail="{x:Static lang:Strings.DeveloperOptionsDetail}"
+                       Label="{lang:Loc DeveloperOptions}"
+                       Detail="{lang:Loc DeveloperOptionsDetail}"
                        Command="{Binding Developer.Open}" />
 
       </StackPanel>

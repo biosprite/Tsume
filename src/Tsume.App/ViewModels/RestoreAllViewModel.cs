@@ -40,6 +40,12 @@ public sealed class RestoreAllViewModel : LayerViewModel
         if (!_hub.IsBusy) Line = Strings.RestoreAllDetail;
     }
 
+    public void RefreshLanguage()
+    {
+        Reset();
+        if (IsOpen) Explanation = Strings.RestoreGamesDetail(_hub.Installer.Removable().Count);
+    }
+
     protected override void OnOpened() => Explanation = Strings.RestoreGamesDetail(_hub.Installer.Removable().Count);
 
     private async Task RestoreAsync()

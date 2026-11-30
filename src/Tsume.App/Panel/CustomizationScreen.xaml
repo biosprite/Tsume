@@ -13,26 +13,26 @@
     <DockPanel DockPanel.Dock="Top" Height="46" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
       <WrapPanel VerticalAlignment="Center" Margin="14,0,0,0" MaxHeight="46">
         <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{x:Static lang:Strings.Settings}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc Settings}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
-        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{x:Static lang:Strings.Customization}" />
+        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{lang:Loc Customization}" />
       </WrapPanel>
     </DockPanel>
 
     <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Text.Caption}" TextWrapping="Wrap"
-               Text="{x:Static lang:Strings.CustomizationSaved}" Margin="4,12,0,0" />
+               Text="{lang:Loc CustomizationSaved}" Margin="4,12,0,0" />
 
     <ScrollViewer x:Name="List" Focusable="False"
                   VerticalScrollBarVisibility="Hidden" PanningMode="VerticalOnly">
       <StackPanel>
 
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.PresetsHeading}" />
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc PresetsHeading}" />
 
         <ItemsControl ItemsSource="{Binding Presets}" Focusable="False" Margin="-4"
                       controls:Screen.TakesFocus="True">
@@ -56,7 +56,7 @@
         </ItemsControl>
 
         <!-- Per colour: a swatch picker for the tint and a slider for brightness. -->
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.ColoursHeading}"
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc ColoursHeading}"
                    Margin="4,24,0,10" />
 
         <ItemsControl ItemsSource="{Binding Choices}" Focusable="False">
@@ -68,7 +68,7 @@
                                        Colours="{Binding Swatches}" SelectedColour="{Binding Tint}" />
 
                 <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Brightness}"
-                                      Label="{x:Static lang:Strings.LightBrightness}" Unit="%"
+                                      Label="{lang:Loc LightBrightness}" Unit="%"
                                       AutomationProperties.Name="{Binding BrightnessName}"
                                       Minimum="{Binding Dimmest}" Maximum="100" LargeChange="1"
                                       Value="{Binding Brightness}"

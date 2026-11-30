@@ -22,7 +22,12 @@ public static class ScreenShots
 
         try
         {
-            var panel = new PanelViewModel(SavedState.Load(), dismiss: () => Task.CompletedTask, quit: () => { });
+            var args = Environment.GetCommandLineArgs();
+            var state = SavedState.Load();
+            var langAt = Array.IndexOf(args, "--lang");
+            Language.AppLanguage.Apply(langAt >= 0 && langAt + 1 < args.Length ? args[langAt + 1] : state.Language);
+
+            var panel = new PanelViewModel(state, dismiss: () => Task.CompletedTask, quit: () => { });
 
             var window = new OverlayWindow(panel, stayOpen: true)
             {
@@ -72,7 +77,6 @@ public static class ScreenShots
             await Shot("2a-customization");
 
             // --preset <name>: draw everything from here on in that preset, without saving it.
-            var args = Environment.GetCommandLineArgs();
             if (Array.IndexOf(args, "--preset") is var at and >= 0 && at + 1 < args.Length
                 && Theme.ColourPresets.All.FirstOrDefault(preset =>
                     preset.Name.Equals(args[at + 1], StringComparison.OrdinalIgnoreCase)) is { } chosen)

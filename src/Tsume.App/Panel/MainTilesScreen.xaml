@@ -52,25 +52,25 @@
     <DockPanel DockPanel.Dock="Top" Height="46" Margin="0,0,0,16">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
       <WrapPanel VerticalAlignment="Center" Margin="14,0,0,0" MaxHeight="46">
         <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{x:Static lang:Strings.Settings}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc Settings}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
         <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{x:Static lang:Strings.ControlsAndLayout}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc ControlsAndLayout}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
-        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{x:Static lang:Strings.MainTilesTitle}" />
+        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{lang:Loc MainTilesTitle}" />
       </WrapPanel>
     </DockPanel>
 
     <!-- Footer hint -->
     <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Text.Caption}" TextWrapping="Wrap"
-               Text="{x:Static lang:Strings.MainTilesFooterHint}" Margin="4,10,0,0" />
+               Text="{lang:Loc MainTilesFooterHint}" Margin="4,10,0,0" />
 
     <!-- Scrollable editor body -->
     <ScrollViewer x:Name="List" Focusable="False"
@@ -97,7 +97,7 @@
                 <Ellipse Width="6" Height="6" Fill="{x:Static theme:Accent.Brush}"
                          VerticalAlignment="Center" Margin="0,0,7,0" />
                 <TextBlock Style="{StaticResource Text.Heading}" Margin="0" VerticalAlignment="Center"
-                           Text="{x:Static lang:Strings.MainTilesPreviewHeading}" />
+                           Text="{lang:Loc MainTilesPreviewHeading}" />
               </StackPanel>
             </DockPanel>
 
@@ -140,8 +140,8 @@
                                      Command="{Binding PrimaryAction}" />
 
                       <Button x:Name="RemoveBadge" Style="{StaticResource Badge.QuickRemove}"
-                              ToolTip="{x:Static lang:Strings.MainTilesRemoveTile}"
-                              AutomationProperties.Name="{x:Static lang:Strings.MainTilesRemoveTile}"
+                              ToolTip="{lang:Loc MainTilesRemoveTile}"
+                              AutomationProperties.Name="{lang:Loc MainTilesRemoveTile}"
                               Click="OnQuickRemoveClick"
                               Command="{Binding QuickRemove}" />
                     </Grid>
@@ -156,7 +156,7 @@
                 <TextBlock Style="{StaticResource Text.Caption}" TextAlignment="Center"
                            TextWrapping="Wrap" TextTrimming="None"
                            Foreground="{DynamicResource Text.Muted}"
-                           Text="{x:Static lang:Strings.MainTilesEmptyPreview}" />
+                           Text="{lang:Loc MainTilesEmptyPreview}" />
               </Border>
 
               <!-- Floating ghost tile rendered while dragging -->
@@ -195,8 +195,8 @@
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                 <controls:Tile x:Name="MoveLeftButton" Style="{StaticResource Tile.MiniIcon}"
                                Glyph="{x:Static theme:Glyphs.ChevronLeft}"
-                               ToolTip="{x:Static lang:Strings.MainTilesMoveLeft}"
-                               AutomationProperties.Name="{x:Static lang:Strings.MainTilesMoveLeft}"
+                               ToolTip="{lang:Loc MainTilesMoveLeft}"
+                               AutomationProperties.Name="{lang:Loc MainTilesMoveLeft}"
                                IsEnabled="{Binding CanMoveLeft}"
                                Click="OnMoveSelectedClick"
                                Command="{Binding MoveSelectedLeft}" />
@@ -204,8 +204,8 @@
                 <controls:Tile x:Name="MoveRightButton" Style="{StaticResource Tile.MiniIcon}"
                                Margin="4,0,0,0"
                                Glyph="{x:Static theme:Glyphs.ChevronRight}"
-                               ToolTip="{x:Static lang:Strings.MainTilesMoveRight}"
-                               AutomationProperties.Name="{x:Static lang:Strings.MainTilesMoveRight}"
+                               ToolTip="{lang:Loc MainTilesMoveRight}"
+                               AutomationProperties.Name="{lang:Loc MainTilesMoveRight}"
                                IsEnabled="{Binding CanMoveRight}"
                                Click="OnMoveSelectedClick"
                                Command="{Binding MoveSelectedRight}" />
@@ -214,7 +214,7 @@
                                Height="34" Margin="6,0,0,0"
                                Foreground="{StaticResource Signal.Danger}"
                                Glyph="{x:Static theme:Glyphs.Hide}"
-                               Label="{x:Static lang:Strings.MainTilesHide}"
+                               Label="{lang:Loc MainTilesHide}"
                                Click="OnHideSelectedClick"
                                Command="{Binding RemoveSelected}" />
               </StackPanel>
@@ -239,11 +239,11 @@
 
         <!-- 3. Tiles per row (column density) -->
         <TextBlock Style="{StaticResource Text.Heading}"
-                   Text="{x:Static lang:Strings.MainTilesColumnsHeading}"
+                   Text="{lang:Loc MainTilesColumnsHeading}"
                    Margin="4,16,0,8" />
 
         <controls:SegmentedControl x:Name="ColumnsPicker" Height="40"
-                                   AutomationProperties.Name="{x:Static lang:Strings.MainTilesColumnsHeading}"
+                                   AutomationProperties.Name="{lang:Loc MainTilesColumnsHeading}"
                                    Segments="{Binding ColumnChoices}"
                                    SelectedIndex="{Binding ColumnsIndex}" />
 
@@ -252,9 +252,9 @@
           <TextBlock DockPanel.Dock="Right" Style="{StaticResource Text.Caption}" FontSize="11"
                      Foreground="{DynamicResource Text.Faint}" VerticalAlignment="Center"
                      Visibility="{Binding AvailableGridVisibility}"
-                     Text="{x:Static lang:Strings.MainTilesAvailableHint}" />
+                     Text="{lang:Loc MainTilesAvailableHint}" />
           <TextBlock Style="{StaticResource Text.Heading}" Margin="0" VerticalAlignment="Center"
-                     Text="{x:Static lang:Strings.MainTilesAvailableHeading}" />
+                     Text="{lang:Loc MainTilesAvailableHeading}" />
         </DockPanel>
 
         <ItemsControl x:Name="AvailableGrid"
@@ -283,14 +283,14 @@
           <TextBlock Style="{StaticResource Text.Caption}" TextAlignment="Center"
                      TextWrapping="Wrap" TextTrimming="None"
                      Foreground="{DynamicResource Text.Faint}"
-                     Text="{x:Static lang:Strings.MainTilesAllShown}" />
+                     Text="{lang:Loc MainTilesAllShown}" />
         </Border>
 
         <!-- 5. Reset to defaults (revealed only when customized) -->
         <controls:Reveal IsOpen="{Binding IsCustomized}">
           <controls:Tile Style="{StaticResource Tile.Row}" Margin="0,14,0,0"
                          Glyph="{x:Static theme:Glyphs.Update}"
-                         Label="{x:Static lang:Strings.MainTilesReset}"
+                         Label="{lang:Loc MainTilesReset}"
                          Click="OnResetClick"
                          Command="{Binding ResetToDefaults}" />
         </controls:Reveal>

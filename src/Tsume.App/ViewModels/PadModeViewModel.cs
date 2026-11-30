@@ -54,6 +54,8 @@ public sealed class PadModeViewModel : Observable
         : IsCursor ? Strings.PadCursor
         : Strings.PadGamepad;
 
+    public void RefreshLanguage() => Notify(nameof(Detail));
+
     public string Glyph => IsCursor ? Glyphs.Cursor : Glyphs.Gamepad;
 
     /// <summary>Reads the mode from the pad. Called as the panel opens.</summary>

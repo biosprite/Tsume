@@ -9,25 +9,25 @@
   <StackPanel DataContext="{Binding Power}">
 
     <controls:Tile Style="{StaticResource Tile.Row}"
-                   Glyph="{x:Static theme:Glyphs.Sleep}" Label="{x:Static lang:Strings.Hibernate}"
+                   Glyph="{x:Static theme:Glyphs.Sleep}" Label="{lang:Loc Hibernate}"
                    Command="{Binding Hibernate}" />
 
     <controls:Tile Style="{StaticResource Tile.Row}"
-                   Glyph="{x:Static theme:Glyphs.Lock}" Label="{x:Static lang:Strings.Lock}"
+                   Glyph="{x:Static theme:Glyphs.Lock}" Label="{lang:Loc Lock}"
                    Command="{Binding Lock}" />
 
     <controls:Tile Style="{StaticResource Tile.Row}"
-                   Glyph="{x:Static theme:Glyphs.Restart}" Label="{x:Static lang:Strings.Restart}"
+                   Glyph="{x:Static theme:Glyphs.Restart}" Label="{lang:Loc Restart}"
                    Command="{Binding Restart}" />
 
     <controls:Tile Style="{StaticResource Tile.Row}"
-                   Glyph="{x:Static theme:Glyphs.Power}" Label="{x:Static lang:Strings.ShutDown}"
+                   Glyph="{x:Static theme:Glyphs.Power}" Label="{lang:Loc ShutDown}"
                    Command="{Binding ShutDown}" />
 
     <Border Height="1" Background="{DynamicResource Surface.Divider}" Margin="10,8" />
 
     <controls:Tile Style="{StaticResource Tile.Row}" Height="46"
-                   Glyph="{x:Static theme:Glyphs.Back}" Label="{x:Static lang:Strings.Back}"
+                   Glyph="{x:Static theme:Glyphs.Back}" Label="{lang:Loc Back}"
                    Command="{Binding Close}" />
   </StackPanel>
 

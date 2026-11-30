@@ -58,10 +58,10 @@
 
             <UniformGrid x:Name="Footer" DockPanel.Dock="Bottom" Columns="2" Margin="-4,8,-4,-4">
               <controls:Tile Style="{StaticResource Tile.Row}"
-                             Glyph="{x:Static theme:Glyphs.Settings}" Label="{x:Static lang:Strings.Settings}"
+                             Glyph="{x:Static theme:Glyphs.Settings}" Label="{lang:Loc Settings}"
                              Command="{Binding Settings.Open}" />
               <controls:Tile Style="{StaticResource Tile.Row}"
-                             Glyph="{x:Static theme:Glyphs.Power}" Label="{x:Static lang:Strings.Power}"
+                             Glyph="{x:Static theme:Glyphs.Power}" Label="{lang:Loc Power}"
                              Command="{Binding Power.Open}" />
             </UniformGrid>
 
@@ -76,7 +76,7 @@
 
           </DockPanel>
 
-          <controls:Sheet Title="{x:Static lang:Strings.PowerHeading}" IsOpen="{Binding Power.IsOpen}">
+          <controls:Sheet Title="{lang:Loc PowerHeading}" IsOpen="{Binding Power.IsOpen}">
             <panel:PowerMenu />
           </controls:Sheet>
 
@@ -142,7 +142,7 @@
             <panel:UpscalingBrowseScreen />
           </controls:Screen>
 
-          <controls:Sheet Title="{x:Static lang:Strings.RestoreAllHeading}" IsOpen="{Binding Upscaling.RestoreAll.IsOpen}">
+          <controls:Sheet Title="{lang:Loc RestoreAllHeading}" IsOpen="{Binding Upscaling.RestoreAll.IsOpen}">
             <panel:RestoreAllMenu />
           </controls:Sheet>
 
@@ -155,7 +155,7 @@
             <panel:RtssDownloadScreen />
           </controls:Screen>
 
-          <controls:Sheet Title="{x:Static lang:Strings.QuitHeading}" IsOpen="{Binding Quit.IsOpen}">
+          <controls:Sheet Title="{lang:Loc QuitHeading}" IsOpen="{Binding Quit.IsOpen}">
             <panel:QuitMenu />
           </controls:Sheet>
 

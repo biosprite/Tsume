@@ -130,6 +130,17 @@ public sealed class PerformanceViewModel : Observable
     };
 
     /// <summary>The mode's index among those the machine offers; bound to the segmented control.</summary>
+    public void RefreshLanguage()
+    {
+        Notify(nameof(Modes));
+        Notify(nameof(FanDetail));
+        Notify(nameof(HelperNote));
+        Notify(nameof(BatteryCapNote));
+        Notify(nameof(SustainedInForce));
+        Notify(nameof(BoostInForce));
+        Show(CpuCelsius, FanRpm, FanSpeed);
+    }
+
     public int ModeIndex
     {
         get

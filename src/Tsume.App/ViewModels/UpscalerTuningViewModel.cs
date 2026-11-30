@@ -11,7 +11,14 @@ using Tsume.Upscaling.Install;
 namespace Tsume.App.ViewModels;
 
 /// <summary>One choice in the "Install as" proxy DLL dropdown.</summary>
-public sealed record ProxyOption(string Value, string Label, string Hint);
+public sealed class ProxyOption(string value, string label, Func<string> hint) : Observable
+{
+    public string Value { get; } = value;
+    public string Label { get; } = label;
+    public string Hint => hint();
+
+    public void RefreshLanguage() => Notify(nameof(Hint));
+}
 
 /// <summary>
 /// Controls for the OptiScaler settings Tsume manages (upscaler, frame generation, switches, proxy DLL).
@@ -28,7 +35,7 @@ public sealed class UpscalerTuningViewModel : Observable
     private static readonly IReadOnlySet<int> DisabledVrrCap = new HashSet<int> { VrrCapIndex };
     private static readonly IReadOnlySet<int> DisabledXmx = new HashSet<int> { (int)UpscalerChoice.Fsr4Xmx };
     private static readonly IReadOnlySet<int> DisabledMultiFrame = new HashSet<int> { 1, 2 };
-    private static readonly ProxyOption AsiProxyOption = new(ProxyNames.AsiName, ProxyNames.AsiName, Strings.ProxyAsiHint);
+    private readonly ProxyOption _asiProxyOption = new(ProxyNames.AsiName, ProxyNames.AsiName, () => Strings.ProxyAsiHint);
 
     private readonly List<ProxyOption> _standardProxyOptions;
     private readonly IReadOnlyList<ProxyOption> _asiProxyOptions;
@@ -54,11 +61,13 @@ public sealed class UpscalerTuningViewModel : Observable
         });
 
         _standardProxyOptions = BuildProxyOptions();
-        _asiProxyOptions = [.. _standardProxyOptions, AsiProxyOption];
+        _asiProxyOptions = [.. _standardProxyOptions, _asiProxyOption];
+    }
 
-        Upscalers = SupportsXmx
-            ? [Strings.ChoiceAuto, "XeSS", "FSR 4", "FSR 3", "XMX"]
-            : [Strings.ChoiceAuto, "XeSS", "FSR 4", "FSR 3"];
+    public void RefreshLanguage()
+    {
+        foreach (var opt in _asiProxyOptions) opt.RefreshLanguage();
+        Notify("");
     }
 
     /// <summary>Raised when a control here changes a setting — not when settings are loaded.</summary>
@@ -156,7 +165,9 @@ public sealed class UpscalerTuningViewModel : Observable
         Changed?.Invoke();
     }
 
-    public IReadOnlyList<string> Upscalers { get; }
+    public IReadOnlyList<string> Upscalers => SupportsXmx
+        ? [Strings.ChoiceAuto, "XeSS", "FSR 4", "FSR 3", "XMX"]
+        : [Strings.ChoiceAuto, "XeSS", "FSR 4", "FSR 3"];
 
     /// <summary>Greys out XMX on Intel XMX GPUs when Tsume has no XMX archive or the installed game does not carry XMX yet.</summary>
     public IReadOnlySet<int>? DisabledUpscalers => !SupportsXmx || HasXmx ? null : DisabledXmx;
@@ -199,7 +210,7 @@ public sealed class UpscalerTuningViewModel : Observable
     /// <summary>The XMX upscaler runs both 4.1.2 networks (or defers to the overlay on Auto).</summary>
     public bool ShowsXmxModel => SupportsXmx && Settings.Upscaler == UpscalerChoice.Fsr4Xmx;
 
-    public IReadOnlyList<string> XmxModels { get; } = [Strings.ChoiceAuto, "4.1.2", "4.1.2 Lite"];
+    public IReadOnlyList<string> XmxModels => [Strings.ChoiceAuto, "4.1.2", "4.1.2 Lite"];
 
     public int ModelIndex
     {
@@ -214,7 +225,7 @@ public sealed class UpscalerTuningViewModel : Observable
         _              => Strings.XmxModelAutoDetail,
     };
 
-    public IReadOnlyList<string> FrameGens { get; } = [Strings.ChoiceOff, "XeFG", "FSR FG"];
+    public IReadOnlyList<string> FrameGens => [Strings.ChoiceOff, "XeFG", "FSR FG"];
 
     public int FrameGenIndex
     {
@@ -240,7 +251,7 @@ public sealed class UpscalerTuningViewModel : Observable
 
     public bool ShowsSource => Settings.FrameGen != FrameGenChoice.Off;
 
-    public IReadOnlyList<string> Sources { get; } = [Strings.SourceAny, "DLSS-FG", "FSR-FG", "XeSS-FG"];
+    public IReadOnlyList<string> Sources => [Strings.SourceAny, "DLSS-FG", "FSR-FG", "XeSS-FG"];
 
     public int SourceIndex
     {
@@ -281,7 +292,7 @@ public sealed class UpscalerTuningViewModel : Observable
 
     public Visibility MultiplierHintShown => MultiplierHint.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
-    public IReadOnlyList<string> FrameCapModes { get; } =
+    public IReadOnlyList<string> FrameCapModes =>
     [
         Strings.ChoiceOff,
         "30",
@@ -385,7 +396,7 @@ public sealed class UpscalerTuningViewModel : Observable
         {
             var active = _lockedProxy ?? Settings.Proxy;
             if (string.Equals(active, ProxyNames.AsiName, StringComparison.OrdinalIgnoreCase))
-                return AsiProxyOption;
+                return _asiProxyOption;
 
             return _standardProxyOptions.FirstOrDefault(option => option.Value.Equals(active, StringComparison.OrdinalIgnoreCase))
                 ?? _standardProxyOptions[0];
@@ -403,16 +414,16 @@ public sealed class UpscalerTuningViewModel : Observable
 
         foreach (var name in ProxyNames.All)
         {
-            var hint = name.ToLowerInvariant() switch
+            Func<string> hint = name.ToLowerInvariant() switch
             {
-                "dxgi.dll"    => Strings.ProxyDxgiHint,
-                "winmm.dll"   => Strings.ProxyWinmmHint,
-                "version.dll" => Strings.ProxyVersionHint,
-                "dbghelp.dll" => Strings.ProxyDbghelpHint,
-                "d3d12.dll"   => Strings.ProxyD3d12Hint,
-                "wininet.dll" => Strings.ProxyWininetHint,
-                "winhttp.dll" => Strings.ProxyWinhttpHint,
-                _             => "",
+                "dxgi.dll"    => () => Strings.ProxyDxgiHint,
+                "winmm.dll"   => () => Strings.ProxyWinmmHint,
+                "version.dll" => () => Strings.ProxyVersionHint,
+                "dbghelp.dll" => () => Strings.ProxyDbghelpHint,
+                "d3d12.dll"   => () => Strings.ProxyD3d12Hint,
+                "wininet.dll" => () => Strings.ProxyWininetHint,
+                "winhttp.dll" => () => Strings.ProxyWinhttpHint,
+                _             => () => "",
             };
             list.Add(new ProxyOption(name, name, hint));
         }

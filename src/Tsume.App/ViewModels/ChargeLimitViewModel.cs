@@ -119,6 +119,12 @@ public sealed class ChargeLimitViewModel : Observable
         NotifyStatus();
     }
 
+    public void RefreshLanguage()
+    {
+        Notify(nameof(Segments));
+        NotifyStatus();
+    }
+
     private void NotifyStatus()
     {
         Notify(nameof(Detail));

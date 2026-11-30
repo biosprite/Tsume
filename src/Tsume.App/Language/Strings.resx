@@ -304,6 +304,9 @@
   <data name="Customization" xml:space="preserve"><value>App Colors</value></data>
   <data name="CustomizationDetail" xml:space="preserve"><value>Colors for the whole of Tsume</value></data>
   <data name="CustomizationSaved" xml:space="preserve"><value>Changes show at once and are kept.</value></data>
+  <data name="AppLanguage" xml:space="preserve"><value>App Language</value></data>
+  <data name="AppLanguageDetail" xml:space="preserve"><value>Language for Tsume's interface</value></data>
+  <data name="LanguageSystemDefault" xml:space="preserve"><value>System default</value></data>
   <data name="PresetsHeading" xml:space="preserve"><value>PRESETS</value></data>
   <data name="ColoursHeading" xml:space="preserve"><value>YOUR OWN</value></data>
   <data name="ColourAccent" xml:space="preserve"><value>Accent</value></data>

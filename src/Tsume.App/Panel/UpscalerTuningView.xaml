@@ -12,10 +12,10 @@
 
   <StackPanel>
 
-    <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.UpscalerHeading}" />
+    <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc UpscalerHeading}" />
 
     <controls:SegmentedControl controls:Screen.TakesFocus="True"
-                               AutomationProperties.Name="{x:Static lang:Strings.UpscalerHeading}"
+                               AutomationProperties.Name="{lang:Loc UpscalerHeading}"
                                Segments="{Binding Upscalers}"
                                DisabledIndices="{Binding DisabledUpscalers}"
                                SelectedIndex="{Binding UpscalerIndex}" />
@@ -37,10 +37,10 @@
       </StackPanel>
     </controls:Reveal>
 
-    <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.FrameGenOutputHeading}"
+    <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc FrameGenOutputHeading}"
                Margin="4,24,0,10" />
 
-    <controls:SegmentedControl AutomationProperties.Name="{x:Static lang:Strings.FrameGenOutputHeading}"
+    <controls:SegmentedControl AutomationProperties.Name="{lang:Loc FrameGenOutputHeading}"
                                Segments="{Binding FrameGens}" SelectedIndex="{Binding FrameGenIndex}" />
 
     <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
@@ -48,10 +48,10 @@
 
     <controls:Reveal IsOpen="{Binding ShowsSource}">
       <StackPanel>
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.FrameGenInputHeading}"
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc FrameGenInputHeading}"
                    Margin="4,14,0,8" />
 
-        <controls:SegmentedControl AutomationProperties.Name="{x:Static lang:Strings.FrameGenInputHeading}"
+        <controls:SegmentedControl AutomationProperties.Name="{lang:Loc FrameGenInputHeading}"
                                    Segments="{Binding Sources}" SelectedIndex="{Binding SourceIndex}" />
 
         <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
@@ -61,10 +61,10 @@
 
     <controls:Reveal IsOpen="{Binding ShowsMultiplier}">
       <StackPanel>
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.FrameGenMultiplierHeading}"
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc FrameGenMultiplierHeading}"
                    Margin="4,14,0,8" />
 
-        <controls:SegmentedControl AutomationProperties.Name="{x:Static lang:Strings.FrameGenMultiplierHeading}"
+        <controls:SegmentedControl AutomationProperties.Name="{lang:Loc FrameGenMultiplierHeading}"
                                    Segments="{Binding Multipliers}"
                                    DisabledIndices="{Binding DisabledMultipliers}"
                                    SelectedIndex="{Binding MultiplierIndex}" />
@@ -75,18 +75,18 @@
       </StackPanel>
     </controls:Reveal>
 
-    <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.RtssFrameCapHeading}"
+    <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc RtssFrameCapHeading}"
                Margin="4,24,0,10" />
 
-    <controls:SegmentedControl AutomationProperties.Name="{x:Static lang:Strings.RtssFrameCapHeading}"
+    <controls:SegmentedControl AutomationProperties.Name="{lang:Loc RtssFrameCapHeading}"
                                Segments="{Binding FrameCapModes}"
                                DisabledIndices="{Binding DisabledFrameCapModes}"
                                SelectedIndex="{Binding FrameCapIndex}" />
 
     <controls:Reveal IsOpen="{Binding ShowsCustomCapSlider}">
       <controls:LevelSlider Glyph="{x:Static theme:Glyphs.RefreshRate}"
-                            Label="{x:Static lang:Strings.RtssCapSlider}" Unit=" FPS"
-                            AutomationProperties.Name="{x:Static lang:Strings.RtssCapSlider}"
+                            Label="{lang:Loc RtssCapSlider}" Unit=" FPS"
+                            AutomationProperties.Name="{lang:Loc RtssCapSlider}"
                             Minimum="{x:Static vm:UpscalerTuningViewModel.MinCustomFps}"
                             Maximum="{x:Static vm:UpscalerTuningViewModel.MaxCustomFps}"
                             LargeChange="1"
@@ -97,19 +97,19 @@
     <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
                Text="{Binding FrameCapNote}" Margin="6,6,6,0" />
 
-    <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.InGameHeading}"
+    <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc InGameHeading}"
                Margin="4,24,0,10" />
 
     <controls:Tile Style="{StaticResource Tile.Switch}" Margin="0"
                    Glyph="{x:Static theme:Glyphs.Chip}"
-                   Label="{x:Static lang:Strings.SpoofNvidia}"
-                   Detail="{x:Static lang:Strings.SpoofNvidiaDetail}"
+                   Label="{lang:Loc SpoofNvidia}"
+                   Detail="{lang:Loc SpoofNvidiaDetail}"
                    IsOn="{Binding SpoofNvidia}"
                    Command="{Binding ToggleSpoof}" />
 
     <controls:Tile Style="{StaticResource Tile.Switch}" Margin="0,8,0,0"
                    Glyph="{x:Static theme:Glyphs.Plugin}"
-                   Label="{x:Static lang:Strings.OptiPatcher}"
+                   Label="{lang:Loc OptiPatcher}"
                    Detail="{Binding OptiPatcherDetail}"
                    IsOn="{Binding OptiPatcher}"
                    IsEnabled="{Binding HasOptiPatcher}"
@@ -117,7 +117,7 @@
                    Command="{Binding ToggleOptiPatcher}" />
 
     <TextBlock Style="{StaticResource Text.Caption}" FontStyle="Italic" TextWrapping="Wrap" TextTrimming="None"
-               Text="{x:Static lang:Strings.OptiPatcherNote}"
+               Text="{lang:Loc OptiPatcherNote}"
                Visibility="{Binding OptiPatcherShown}"
                Margin="6,6,6,0" />
 

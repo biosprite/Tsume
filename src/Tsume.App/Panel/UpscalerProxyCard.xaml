@@ -26,7 +26,7 @@
                    Text="{x:Static theme:Glyphs.Proxy}" />
 
         <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-          <TextBlock Style="{StaticResource Text.Body}" Text="{x:Static lang:Strings.InstallAs}" />
+          <TextBlock Style="{StaticResource Text.Body}" Text="{lang:Loc InstallAs}" />
           <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
                      Text="{Binding ProxyDetail}" Margin="0,2,0,0" />
         </StackPanel>
@@ -35,7 +35,7 @@
       <controls:KeyDropdown ItemsSource="{Binding ProxyOptions}"
                             SelectedItem="{Binding SelectedProxyOption, Mode=TwoWay}"
                             IsEnabled="{Binding IsProxyEditable}"
-                            AutomationProperties.Name="{x:Static lang:Strings.InstallAs}">
+                            AutomationProperties.Name="{lang:Loc InstallAs}">
         <controls:KeyDropdown.ItemTemplate>
           <DataTemplate>
             <DockPanel>

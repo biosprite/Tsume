@@ -13,10 +13,10 @@
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
-      <TextBlock Style="{StaticResource Text.Title}" Text="{x:Static lang:Strings.OptiScalerBuild}"
+      <TextBlock Style="{StaticResource Text.Title}" Text="{lang:Loc OptiScalerBuild}"
                  Margin="16,0,0,0" VerticalAlignment="Center" />
     </DockPanel>
 
@@ -44,7 +44,7 @@
             </WrapPanel>
             <TextBlock Style="{StaticResource Text.Caption}" Foreground="{DynamicResource Text.Faint}"
                        TextWrapping="Wrap" TextTrimming="None"
-                       Text="{x:Static lang:Strings.NightlyExplained}" Margin="0,8,0,0" />
+                       Text="{lang:Loc NightlyExplained}" Margin="0,8,0,0" />
           </StackPanel>
         </Border>
 
@@ -65,7 +65,7 @@
                                    TrackBrush="{DynamicResource Switch.Groove}"
                                    IsActive="{Binding IsChecking}" />
             <TextBlock Grid.Column="1" Style="{StaticResource Text.Body}"
-                       Text="{x:Static lang:Strings.CheckingNewerBuild}"
+                       Text="{lang:Loc CheckingNewerBuild}"
                        TextWrapping="Wrap" TextTrimming="None" VerticalAlignment="Center" />
           </Grid>
         </Border>
@@ -114,30 +114,30 @@
 
         <StackPanel Margin="-4,0,-4,0">
           <controls:Tile Style="{StaticResource Tile.Row}" Height="44" controls:Screen.TakesFocus="True"
-                         Glyph="{x:Static theme:Glyphs.Inspect}" Label="{x:Static lang:Strings.CheckForNewerBuild}"
+                         Glyph="{x:Static theme:Glyphs.Inspect}" Label="{lang:Loc CheckForNewerBuild}"
                          IsEnabled="{Binding CanAct}"
                          Visibility="{Binding CheckShown}"
                          Command="{Binding CheckForNewer}" />
 
           <controls:Tile Style="{StaticResource Tile.Row}" Height="44" controls:Screen.TakesFocus="True"
-                         Glyph="{x:Static theme:Glyphs.Quit}" Label="{x:Static lang:Strings.Cancel}"
+                         Glyph="{x:Static theme:Glyphs.Quit}" Label="{lang:Loc Cancel}"
                          Visibility="{Binding CheckingShown}"
                          Command="{Binding CancelUpdate}" />
 
           <UniformGrid Columns="2" Visibility="{Binding ConfirmDownloadShown}">
             <controls:Tile Style="{StaticResource Tile.Row}" Height="44" controls:Screen.TakesFocus="True"
                            IsOn="True"
-                           Glyph="{x:Static theme:Glyphs.Download}" Label="{x:Static lang:Strings.DownloadBuild}"
+                           Glyph="{x:Static theme:Glyphs.Download}" Label="{lang:Loc DownloadBuild}"
                            IsEnabled="{Binding CanAct}"
                            Command="{Binding DownloadNewer}" />
             <controls:Tile Style="{StaticResource Tile.Row}" Height="44"
-                           Glyph="{x:Static theme:Glyphs.Quit}" Label="{x:Static lang:Strings.Cancel}"
+                           Glyph="{x:Static theme:Glyphs.Quit}" Label="{lang:Loc Cancel}"
                            IsEnabled="{Binding CanAct}"
                            Command="{Binding CancelUpdate}" />
           </UniformGrid>
 
           <controls:Tile Style="{StaticResource Tile.Row}" Height="44" controls:Screen.TakesFocus="True"
-                         Glyph="{x:Static theme:Glyphs.Quit}" Label="{x:Static lang:Strings.CancelDownload}"
+                         Glyph="{x:Static theme:Glyphs.Quit}" Label="{lang:Loc CancelDownload}"
                          Visibility="{Binding DownloadingShown}"
                          Command="{Binding CancelUpdate}" />
 
@@ -153,7 +153,7 @@
           </UniformGrid>
         </StackPanel>
 
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.OptiPatcherHeading}"
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc OptiPatcherHeading}"
                    Margin="4,24,0,10" />
 
         <!-- Tiny reminder that OptiPatcher only applies to supported games. -->
@@ -172,7 +172,7 @@
                        VerticalAlignment="Center" Margin="0,0,8,0" />
             <TextBlock Grid.Column="1" Style="{StaticResource Text.Caption}"
                        Foreground="{DynamicResource Text}"
-                       Text="{x:Static lang:Strings.OptiPatcherNote}"
+                       Text="{lang:Loc OptiPatcherNote}"
                        TextWrapping="Wrap" TextTrimming="None" VerticalAlignment="Center" />
           </Grid>
         </Border>
@@ -247,33 +247,33 @@
 
         <StackPanel Margin="-4,0,-4,0">
           <controls:Tile Style="{StaticResource Tile.Row}" controls:Screen.TakesFocus="True"
-                         Glyph="{x:Static theme:Glyphs.Quit}" Label="{x:Static lang:Strings.Cancel}"
+                         Glyph="{x:Static theme:Glyphs.Quit}" Label="{lang:Loc Cancel}"
                          Visibility="{Binding OptiPatcherBusyCardShown}"
                          Command="{Binding CancelOptiPatcher}" />
 
           <UniformGrid Columns="2" Visibility="{Binding OptiPatcherConfirmShown}">
             <controls:Tile x:Name="OptiPatcherDownloadTile" Style="{StaticResource Tile.Row}"
                            IsOn="True"
-                           Glyph="{x:Static theme:Glyphs.Download}" Label="{x:Static lang:Strings.DownloadBuild}"
+                           Glyph="{x:Static theme:Glyphs.Download}" Label="{lang:Loc DownloadBuild}"
                            IsEnabled="{Binding CanAct}"
                            Command="{Binding DownloadOptiPatcher}" />
             <controls:Tile Style="{StaticResource Tile.Row}"
-                           Glyph="{x:Static theme:Glyphs.Quit}" Label="{x:Static lang:Strings.Cancel}"
+                           Glyph="{x:Static theme:Glyphs.Quit}" Label="{lang:Loc Cancel}"
                            IsEnabled="{Binding CanAct}"
                            Command="{Binding CancelOptiPatcher}" />
           </UniformGrid>
 
           <controls:Tile Style="{StaticResource Tile.Row}" controls:Screen.TakesFocus="True"
-                         Glyph="{x:Static theme:Glyphs.Quit}" Label="{x:Static lang:Strings.CancelDownload}"
+                         Glyph="{x:Static theme:Glyphs.Quit}" Label="{lang:Loc CancelDownload}"
                          Visibility="{Binding OptiPatcherDownloadingShown}"
                          Command="{Binding CancelOptiPatcher}" />
         </StackPanel>
 
         <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
-                   Text="{x:Static lang:Strings.OptiPatcherExplained}" Margin="6,8,6,0" />
+                   Text="{lang:Loc OptiPatcherExplained}" Margin="6,8,6,0" />
 
         <StackPanel Visibility="{Binding XmxShown}">
-          <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.XmxHeading}"
+          <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc XmxHeading}"
                      Margin="4,24,0,10" />
 
           <controls:Tile Style="{StaticResource Tile.Link}" Margin="0"
@@ -285,32 +285,32 @@
                          Command="{Binding AddXmx}" />
 
           <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
-                     Text="{x:Static lang:Strings.XmxExplained}" Margin="6,8,6,0" />
+                     Text="{lang:Loc XmxExplained}" Margin="6,8,6,0" />
         </StackPanel>
 
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.ExtrasHeading}"
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc ExtrasHeading}"
                    Margin="4,24,0,10" />
 
         <controls:Tile Style="{StaticResource Tile.Link}" Margin="0"
                        Glyph="{x:Static theme:Glyphs.Folder}"
-                       Label="{x:Static lang:Strings.OpenExtras}"
+                       Label="{lang:Loc OpenExtras}"
                        Detail="{Binding ExtrasLine}"
                        Command="{Binding OpenExtras}" />
 
         <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
-                   Text="{x:Static lang:Strings.ExtrasExplained}" Margin="6,8,6,0" />
+                   Text="{lang:Loc ExtrasExplained}" Margin="6,8,6,0" />
 
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.CompatibilityHeading}"
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc CompatibilityHeading}"
                    Margin="4,24,0,8" />
 
         <UniformGrid Columns="2" Margin="-4,0,-4,0">
           <controls:Tile Style="{StaticResource Tile.Mini}"
                          Glyph="{x:Static theme:Glyphs.Share}"
-                         Label="{x:Static lang:Strings.OptiScalerCompatibility}"
+                         Label="{lang:Loc OptiScalerCompatibility}"
                          Command="{Binding OpenOptiScalerCompatibility}" />
           <controls:Tile Style="{StaticResource Tile.Mini}"
                          Glyph="{x:Static theme:Glyphs.Share}"
-                         Label="{x:Static lang:Strings.OptiPatcherCompatibility}"
+                         Label="{lang:Loc OptiPatcherCompatibility}"
                          Command="{Binding OpenOptiPatcherCompatibility}" />
         </UniformGrid>
 

@@ -133,6 +133,8 @@ public sealed class PerformancePresetsViewModel : LayerViewModel
     protected override void OnClosed() => Keep();
 
     public override void FlushPending() => Keep();
+
+    public void RefreshLanguage() => LayOut();
 }
 
 /// <summary>One mode on the performance presets page: its two limits, and the machine's own (stock) ones.</summary>
@@ -151,7 +153,7 @@ public sealed class PresetLimits : Observable
         _changed = _ => { };
 
         var name = PerformanceViewModel.Label(mode);
-        Heading = name.ToUpper(CultureInfo.CurrentCulture);
+        Heading = name.ToUpper(AppLanguage.CurrentCulture);
         var spoken = onBattery ? Strings.PresetOnBattery(name) : name;
         SustainedName = Strings.PresetLimit(spoken, Strings.Sustained);
         BoostName = Strings.PresetLimit(spoken, Strings.Boost);

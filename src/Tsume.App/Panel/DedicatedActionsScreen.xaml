@@ -28,19 +28,19 @@
     <DockPanel DockPanel.Dock="Top" Height="46" Margin="0,0,0,14">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
       <WrapPanel VerticalAlignment="Center" Margin="14,0,0,0" MaxHeight="46">
         <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{x:Static lang:Strings.Settings}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc Settings}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
         <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{x:Static lang:Strings.ControlsAndLayout}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc ControlsAndLayout}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
-        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{x:Static lang:Strings.DedicatedActionsTitle}" />
+        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{lang:Loc DedicatedActionsTitle}" />
       </WrapPanel>
     </DockPanel>
 
@@ -54,14 +54,14 @@
                    Text="{x:Static theme:Glyphs.Info}" />
         <TextBlock Style="{StaticResource Text.Caption}" Foreground="{DynamicResource Text}"
                    TextWrapping="Wrap" TextTrimming="None" VerticalAlignment="Center"
-                   Text="{x:Static lang:Strings.DedicatedActionsSystemButtonHint}" />
+                   Text="{lang:Loc DedicatedActionsSystemButtonHint}" />
       </DockPanel>
     </Border>
 
     <controls:SegmentedControl x:Name="CategoryTabs" DockPanel.Dock="Top"
                                Height="40" Margin="0,0,0,12"
                                controls:Screen.TakesFocus="True"
-                               AutomationProperties.Name="{x:Static lang:Strings.DedicatedActionsTitle}"
+                               AutomationProperties.Name="{lang:Loc DedicatedActionsTitle}"
                                Segments="{Binding Tabs}"
                                SelectedIndex="{Binding SelectedTabIndex}" />
 
@@ -106,7 +106,7 @@
                               <controls:Tile DockPanel.Dock="Right" Style="{StaticResource Tile.Icon}"
                                              Width="42" Height="42" Margin="8,0,0,0"
                                              Glyph="{x:Static theme:Glyphs.Quit}"
-                                             AutomationProperties.Name="{x:Static lang:Strings.BackButtonRemoveKey}"
+                                             AutomationProperties.Name="{lang:Loc BackButtonRemoveKey}"
                                              Click="OnRemoveKeyClick"
                                              Command="{Binding Remove}" />
 
@@ -125,7 +125,7 @@
 
                       <controls:Tile Style="{StaticResource Tile.Row}" Height="40" Margin="0,2,0,0"
                                      Glyph="{x:Static theme:Glyphs.Add}"
-                                     Label="{x:Static lang:Strings.BackButtonAddKey}"
+                                     Label="{lang:Loc BackButtonAddKey}"
                                      Visibility="{Binding AddKeyVisibility}"
                                      Click="OnAddKeyClick"
                                      Command="{Binding AddKey}" />
@@ -140,7 +140,7 @@
 
         <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
                    Foreground="{DynamicResource Text.Faint}"
-                   Text="{x:Static lang:Strings.DedicatedActionsBrowseHint}"
+                   Text="{lang:Loc DedicatedActionsBrowseHint}"
                    Visibility="{Binding BrowseHintVisibility}"
                    Margin="4,4,4,0" />
 

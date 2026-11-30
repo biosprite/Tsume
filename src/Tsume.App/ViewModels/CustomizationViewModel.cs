@@ -26,9 +26,9 @@ public sealed class CustomizationViewModel : LayerViewModel
     {
         _state = state;
 
-        Accent = new ColourChoice(Strings.ColourAccent, Strings.AccentBrightness, dimmest: 30, Mixed);
-        Background = new ColourChoice(Strings.ColourBackground, Strings.BackgroundBrightness, dimmest: 0, Mixed);
-        Text = new ColourChoice(Strings.ColourText, Strings.TextBrightness, dimmest: 0, Mixed);
+        Accent = new ColourChoice(() => Strings.ColourAccent, () => Strings.AccentBrightness, dimmest: 30, Mixed);
+        Background = new ColourChoice(() => Strings.ColourBackground, () => Strings.BackgroundBrightness, dimmest: 0, Mixed);
+        Text = new ColourChoice(() => Strings.ColourText, () => Strings.TextBrightness, dimmest: 0, Mixed);
         Choices = [Accent, Background, Text];
 
         Presets = [.. ColourPresets.All.Select(preset => new PresetChoice(preset, () => Wear(preset.Scheme)))];
@@ -112,14 +112,22 @@ public sealed class CustomizationViewModel : LayerViewModel
     }
 
     public override void FlushPending() => OnClosed();
+
+    public void RefreshLanguage()
+    {
+        foreach (var preset in Presets) preset.RefreshLanguage();
+        foreach (var choice in Choices) choice.RefreshLanguage();
+    }
 }
 
 /// <summary>One ready-made scheme on the customization page, drawn in its own colours.</summary>
 public sealed class PresetChoice : Observable
 {
+    private readonly Func<string> _name;
+
     public PresetChoice(ColourPreset preset, Action wear)
     {
-        Name = preset.Name;
+        _name = preset.NameProvider;
         Scheme = preset.Scheme;
         Background = Frozen(Scheme.BackgroundColour);
         Accent = Frozen(Scheme.AccentColour);
@@ -127,7 +135,7 @@ public sealed class PresetChoice : Observable
         Choose = new Command(wear);
     }
 
-    public string Name { get; }
+    public string Name => _name();
     public ColourScheme Scheme { get; }
 
     public Brush Background { get; }
@@ -138,6 +146,8 @@ public sealed class PresetChoice : Observable
 
     /// <summary>True while exactly this scheme is in use.</summary>
     public bool IsCurrent { get; set => Set(ref field, value); }
+
+    public void RefreshLanguage() => Notify(nameof(Name));
 
     private static SolidColorBrush Frozen(Color colour)
     {
@@ -153,21 +163,29 @@ public sealed class PresetChoice : Observable
 /// </summary>
 public sealed class ColourChoice : Observable
 {
+    private readonly Func<string> _name;
+    private readonly Func<string> _brightnessName;
     private readonly Action<ColourChoice> _changed;
 
-    public ColourChoice(string name, string brightnessName, double dimmest, Action<ColourChoice> changed)
+    public ColourChoice(Func<string> name, Func<string> brightnessName, double dimmest, Action<ColourChoice> changed)
     {
-        Name = name;
-        BrightnessName = brightnessName;
+        _name = name;
+        _brightnessName = brightnessName;
         Dimmest = dimmest;
         _changed = changed;
     }
 
     /// <summary>What this colour is for, e.g. "Background".</summary>
-    public string Name { get; }
+    public string Name => _name();
 
     /// <summary>The slider's name for a screen reader, e.g. "Background brightness".</summary>
-    public string BrightnessName { get; }
+    public string BrightnessName => _brightnessName();
+
+    public void RefreshLanguage()
+    {
+        Notify(nameof(Name));
+        Notify(nameof(BrightnessName));
+    }
 
     /// <summary>The slider's minimum brightness. Non-zero for the accent, which must stay visible.</summary>
     public double Dimmest { get; }

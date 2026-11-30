@@ -14,7 +14,7 @@
     <DockPanel DockPanel.Dock="Top" Height="46" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
       <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{Binding Name}"
@@ -72,7 +72,7 @@
               </ItemsControl.ItemTemplate>
             </ItemsControl>
             <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
-                       Text="{x:Static lang:Strings.FoundNoUpscalers}" Margin="0,6,0,0"
+                       Text="{lang:Loc FoundNoUpscalers}" Margin="0,6,0,0"
                        Visibility="{Binding FoundNoUpscalersShown}" />
             <Grid Margin="0,10,0,0">
               <Grid.ColumnDefinitions>
@@ -83,7 +83,7 @@
                              Width="36" Height="36"
                              HorizontalAlignment="Left" VerticalAlignment="Center"
                              Glyph="{x:Static theme:Glyphs.Folder}"
-                             AutomationProperties.Name="{x:Static lang:Strings.OpenGameFolder}"
+                             AutomationProperties.Name="{lang:Loc OpenGameFolder}"
                              IsEnabled="{Binding CanOpenFolder}"
                              Command="{Binding OpenFolder}" />
               <TextBlock Grid.Column="1" Style="{StaticResource Text.Caption}"
@@ -108,7 +108,7 @@
             </DockPanel>
           </Border>
           <controls:Tile Style="{StaticResource Tile.Row}" Margin="0" controls:Screen.TakesFocus="True"
-                         Glyph="{x:Static theme:Glyphs.Tick}" Label="{x:Static lang:Strings.AcceptAntiCheat}"
+                         Glyph="{x:Static theme:Glyphs.Tick}" Label="{lang:Loc AcceptAntiCheat}"
                          AutomationProperties.HelpText="{Binding AntiCheatWarning}"
                          IsEnabled="{Binding CanAct}"
                          Command="{Binding AcceptAntiCheat}" />
@@ -135,7 +135,7 @@
                        VerticalAlignment="Center" Margin="0,0,8,0" />
             <TextBlock Grid.Column="1" Style="{StaticResource Text.Caption}"
                        Foreground="{DynamicResource Text}"
-                       Text="{x:Static lang:Strings.OnlineGameCaution}"
+                       Text="{lang:Loc OnlineGameCaution}"
                        TextWrapping="Wrap" TextTrimming="None" VerticalAlignment="Center" />
           </Grid>
         </Border>
@@ -153,13 +153,13 @@
                          Command="{Binding Primary}" />
 
           <controls:Tile Style="{StaticResource Tile.Row}"
-                         Glyph="{x:Static theme:Glyphs.Remove}" Label="{x:Static lang:Strings.RemoveOptiScaler}"
+                         Glyph="{x:Static theme:Glyphs.Remove}" Label="{lang:Loc RemoveOptiScaler}"
                          Visibility="{Binding RemoveShown}"
                          IsEnabled="{Binding CanAct}"
                          Command="{Binding Remove}" />
 
           <controls:Tile Style="{StaticResource Tile.Row}"
-                         Glyph="{x:Static theme:Glyphs.Quit}" Label="{x:Static lang:Strings.TakeOffList}"
+                         Glyph="{x:Static theme:Glyphs.Quit}" Label="{lang:Loc TakeOffList}"
                          Visibility="{Binding TakeOffListShown}"
                          IsEnabled="{Binding CanAct}"
                          Command="{Binding TakeOffList}" />

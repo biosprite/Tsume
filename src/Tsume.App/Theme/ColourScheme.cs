@@ -31,21 +31,24 @@ public sealed record ColourScheme(string Accent, string Background, string Text)
     }
 }
 
-/// <summary>A ready-made <see cref="ColourScheme"/> with a name.</summary>
-public sealed record ColourPreset(string Name, ColourScheme Scheme);
+/// <summary>A ready-made <see cref="ColourScheme"/> with a localized name.</summary>
+public sealed record ColourPreset(Func<string> NameProvider, ColourScheme Scheme)
+{
+    public string Name => NameProvider();
+}
 
 /// <summary>The schemes offered on the customization page. The first is the default.</summary>
 public static class ColourPresets
 {
     public static IReadOnlyList<ColourPreset> All { get; } =
     [
-        new(Strings.PresetDefault,  ColourScheme.Default),
-        new(Strings.PresetEmber,    new("#FF6B4A", "#1A1412", "#FAF4F1")),
-        new(Strings.PresetLeaf,     new("#3DDC97", "#111A16", "#F1FAF5")),
-        new(Strings.PresetViolet,   new("#B394FF", "#16131F", "#F5F2FC")),
-        new(Strings.PresetGold,     new("#FFC53D", "#17140D", "#FAF6EA")),
-        new(Strings.PresetRose,     new("#FF5C9A", "#1B1217", "#FCF1F6")),
-        new(Strings.PresetMono,     new("#FFFFFF", "#000000", "#F2F2F2")),
-        new(Strings.PresetDaylight, new("#0A6CFF", "#F2F4F8", "#14171C")),
+        new(() => Strings.PresetDefault,  ColourScheme.Default),
+        new(() => Strings.PresetEmber,    new("#FF6B4A", "#1A1412", "#FAF4F1")),
+        new(() => Strings.PresetLeaf,     new("#3DDC97", "#111A16", "#F1FAF5")),
+        new(() => Strings.PresetViolet,   new("#B394FF", "#16131F", "#F5F2FC")),
+        new(() => Strings.PresetGold,     new("#FFC53D", "#17140D", "#FAF6EA")),
+        new(() => Strings.PresetRose,     new("#FF5C9A", "#1B1217", "#FCF1F6")),
+        new(() => Strings.PresetMono,     new("#FFFFFF", "#000000", "#F2F2F2")),
+        new(() => Strings.PresetDaylight, new("#0A6CFF", "#F2F4F8", "#14171C")),
     ];
 }

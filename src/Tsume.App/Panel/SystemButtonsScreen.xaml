@@ -55,7 +55,7 @@
                   <controls:Tile DockPanel.Dock="Right" Style="{StaticResource Tile.Icon}"
                                  Width="42" Height="42" Margin="8,0,0,0"
                                  Glyph="{x:Static theme:Glyphs.Quit}"
-                                 AutomationProperties.Name="{x:Static lang:Strings.BackButtonRemoveKey}"
+                                 AutomationProperties.Name="{lang:Loc BackButtonRemoveKey}"
                                  Click="OnRemoveKeyClick"
                                  Command="{Binding Remove}" />
 
@@ -74,7 +74,7 @@
 
           <controls:Tile Style="{StaticResource Tile.Row}" Height="42" Margin="0,2,0,0"
                          Glyph="{x:Static theme:Glyphs.Add}"
-                         Label="{x:Static lang:Strings.BackButtonAddKey}"
+                         Label="{lang:Loc BackButtonAddKey}"
                          Visibility="{Binding AddKeyVisibility}"
                          Click="OnAddKeyClick"
                          Command="{Binding AddKey}" />
@@ -89,19 +89,19 @@
     <DockPanel DockPanel.Dock="Top" Height="46" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
       <WrapPanel VerticalAlignment="Center" Margin="14,0,0,0" MaxHeight="46">
         <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{x:Static lang:Strings.Settings}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc Settings}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
         <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{x:Static lang:Strings.ControlsAndLayout}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc ControlsAndLayout}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
-        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{x:Static lang:Strings.SystemButtonsTitle}" />
+        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{lang:Loc SystemButtonsTitle}" />
       </WrapPanel>
     </DockPanel>
 
@@ -114,7 +114,7 @@
 
         <!-- Dedicated hardware buttons (shown when declared by the active DeviceProfile) -->
         <StackPanel Visibility="{Binding HardwareButtonsVisibility}">
-          <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.HardwareButtonsHeading}"
+          <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc HardwareButtonsHeading}"
                      Margin="4,0,0,10" />
 
           <Border Background="{DynamicResource Surface}" CornerRadius="{StaticResource Radius.Control}"
@@ -189,7 +189,7 @@
 
         <!-- Back buttons (shown only when verified in the active DeviceProfile) -->
         <StackPanel Visibility="{Binding BackButtonsVisibility}" IsEnabled="{Binding IsControllerAvailable}">
-          <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.BackButtonsHeading}"
+          <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc BackButtonsHeading}"
                      Margin="4,16,0,4" />
 
           <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"

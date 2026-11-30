@@ -15,10 +15,10 @@
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
-      <TextBlock Style="{StaticResource Text.Title}" Text="{x:Static lang:Strings.Rtss}"
+      <TextBlock Style="{StaticResource Text.Title}" Text="{lang:Loc Rtss}"
                  Margin="16,0,0,0" VerticalAlignment="Center" />
     </DockPanel>
 
@@ -37,7 +37,7 @@
                        Text="{x:Static theme:Glyphs.Warning}" />
             <TextBlock Style="{StaticResource Text.Caption}" Foreground="{DynamicResource Text}"
                        TextWrapping="Wrap" TextTrimming="None"
-                       Text="{x:Static lang:Strings.RtssOnlineWarning}" />
+                       Text="{lang:Loc RtssOnlineWarning}" />
           </DockPanel>
         </Border>
 
@@ -47,10 +47,10 @@
           <Border Style="{StaticResource Card.Note}">
             <StackPanel>
               <TextBlock Style="{StaticResource Text.Body}" TextWrapping="Wrap" TextTrimming="None"
-                         Text="{x:Static lang:Strings.RtssNotInstalledTitle}" />
+                         Text="{lang:Loc RtssNotInstalledTitle}" />
               <TextBlock Style="{StaticResource Text.Caption}" Foreground="{DynamicResource Text.Faint}"
                          TextWrapping="Wrap" TextTrimming="None"
-                         Text="{x:Static lang:Strings.RtssNotInstalledExplained}" Margin="0,6,0,0" />
+                         Text="{lang:Loc RtssNotInstalledExplained}" Margin="0,6,0,0" />
             </StackPanel>
           </Border>
 
@@ -92,7 +92,7 @@
           <controls:Reveal IsOpen="{Binding IsNotRunning}">
             <controls:Tile Style="{StaticResource Tile.Link}" Tag=""
                            Glyph="{x:Static theme:Glyphs.Startup}"
-                           Label="{x:Static lang:Strings.RtssStart}"
+                           Label="{lang:Loc RtssStart}"
                            Detail="{Binding RtssAppDetail}"
                            Command="{Binding StartRtss}" />
           </controls:Reveal>
@@ -104,23 +104,23 @@
               <UniformGrid Columns="2" Margin="-4,0,-4,14">
                 <controls:Tile Style="{StaticResource Tile.Mini}"
                                Glyph="{x:Static theme:Glyphs.GameMenu}"
-                               Label="{x:Static lang:Strings.RtssOpenMenu}"
+                               Label="{lang:Loc RtssOpenMenu}"
                                Command="{Binding OpenRtssMenu}" />
 
                 <controls:Tile Style="{StaticResource Tile.Mini}"
                                Foreground="{StaticResource Signal.Danger}"
                                Glyph="{x:Static theme:Glyphs.Quit}"
-                               Label="{x:Static lang:Strings.RtssClose}"
+                               Label="{lang:Loc RtssClose}"
                                Command="{Binding CloseRtss}" />
               </UniformGrid>
 
-              <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.RtssOverlayHeading}"
+              <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc RtssOverlayHeading}"
                          Margin="4,10,0,10" />
 
               <!-- Lets the user opt out of Tsume's overlay and keep their own RTSS layout untouched. -->
               <controls:Tile Style="{StaticResource Tile.Switch}"
                              Glyph="{x:Static theme:Glyphs.Overlay}"
-                             Label="{x:Static lang:Strings.RtssUseTsumeOverlay}"
+                             Label="{lang:Loc RtssUseTsumeOverlay}"
                              Detail="{Binding UseTsumeOverlayDetail}"
                              IsOn="{Binding UseTsumeOverlay}"
                              Command="{Binding ToggleUseTsumeOverlay}" />
@@ -129,7 +129,7 @@
               <controls:Reveal IsOpen="{Binding UseTsumeOverlay}">
                 <StackPanel>
 
-                  <controls:SegmentedControl AutomationProperties.Name="{x:Static lang:Strings.RtssOverlayHeading}"
+                  <controls:SegmentedControl AutomationProperties.Name="{lang:Loc RtssOverlayHeading}"
                                              Segments="{Binding Levels}" SelectedIndex="{Binding LevelIndex}" />
 
                   <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
@@ -220,8 +220,8 @@
 
                       <controls:Tile Style="{StaticResource Tile.Switch}" Margin="0,8,0,0"
                                      Glyph="{x:Static theme:Glyphs.Touch}"
-                                     Label="{x:Static lang:Strings.RtssTouchDrag}"
-                                     Detail="{x:Static lang:Strings.RtssTouchDragDetail}"
+                                     Label="{lang:Loc RtssTouchDrag}"
+                                     Detail="{lang:Loc RtssTouchDragDetail}"
                                      IsOn="{Binding TouchDragEnabled}"
                                      Command="{Binding ToggleTouchDrag}" />
                     </StackPanel>
@@ -234,13 +234,13 @@
               <controls:Reveal IsOpen="{Binding UsesCustomOverlay}">
                 <controls:Tile Style="{StaticResource Tile.Switch}" Margin="0"
                                Glyph="{x:Static theme:Glyphs.Counter}"
-                               Label="{x:Static lang:Strings.RtssShowOwnOsd}"
-                               Detail="{x:Static lang:Strings.RtssShowOwnOsdDetail}"
+                               Label="{lang:Loc RtssShowOwnOsd}"
+                               Detail="{lang:Loc RtssShowOwnOsdDetail}"
                                IsOn="{Binding IsOsdVisible}"
                                Command="{Binding ToggleOsdVisible}" />
               </controls:Reveal>
 
-              <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.RtssFrameCapHeading}"
+              <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc RtssFrameCapHeading}"
                          Margin="4,22,0,10" />
 
               <Border Style="{StaticResource Card.Info}"
@@ -252,19 +252,19 @@
                              Text="{x:Static theme:Glyphs.Info}" />
                   <TextBlock Style="{StaticResource Text.Caption}" Foreground="{DynamicResource Text}"
                              TextWrapping="Wrap" TextTrimming="None" VerticalAlignment="Center"
-                             Text="{x:Static lang:Strings.RtssOptiScalerCapHint}" />
+                             Text="{lang:Loc RtssOptiScalerCapHint}" />
                 </DockPanel>
               </Border>
 
-              <controls:SegmentedControl AutomationProperties.Name="{x:Static lang:Strings.RtssFrameCapHeading}"
+              <controls:SegmentedControl AutomationProperties.Name="{lang:Loc RtssFrameCapHeading}"
                                          Segments="{Binding FrameCapModes}"
                                          DisabledIndices="{Binding DisabledFrameCapModes}"
                                          SelectedIndex="{Binding FrameCapIndex}" />
 
               <controls:Reveal IsOpen="{Binding ShowsCustomCapSlider}">
                 <controls:LevelSlider Glyph="{x:Static theme:Glyphs.RefreshRate}"
-                                      Label="{x:Static lang:Strings.RtssCapSlider}" Unit=" FPS"
-                                      AutomationProperties.Name="{x:Static lang:Strings.RtssCapSlider}"
+                                      Label="{lang:Loc RtssCapSlider}" Unit=" FPS"
+                                      AutomationProperties.Name="{lang:Loc RtssCapSlider}"
                                       Minimum="{x:Static vm:RtssViewModel.MinCustomFps}"
                                       Maximum="{x:Static vm:RtssViewModel.MaxCustomFps}"
                                       LargeChange="1"
@@ -278,19 +278,19 @@
             </StackPanel>
           </controls:Reveal>
 
-          <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.RtssAppHeading}"
+          <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc RtssAppHeading}"
                      Margin="4,18,0,10" />
 
           <controls:Tile Style="{StaticResource Tile.Switch}"
                          Glyph="{x:Static theme:Glyphs.Startup}"
-                         Label="{x:Static lang:Strings.StartWithWindows}"
-                         Detail="{x:Static lang:Strings.RtssStartWithWindowsDetail}"
+                         Label="{lang:Loc StartWithWindows}"
+                         Detail="{lang:Loc RtssStartWithWindowsDetail}"
                          IsOn="{Binding StartsWithWindows}"
                          Command="{Binding ToggleStartWithWindows}" />
 
           <controls:Tile Style="{StaticResource Tile.Switch}"
                          Glyph="{x:Static theme:Glyphs.Shield}"
-                         Label="{x:Static lang:Strings.RtssSkipAntiCheat}"
+                         Label="{lang:Loc RtssSkipAntiCheat}"
                          Detail="{Binding SkipAntiCheatDetail}"
                          IsOn="{Binding SkipAntiCheatGames}"
                          Command="{Binding ToggleSkipAntiCheat}" />

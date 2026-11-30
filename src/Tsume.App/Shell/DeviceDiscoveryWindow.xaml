@@ -489,9 +489,9 @@
           <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
             <TextBlock Style="{StaticResource Text.Icon}" Text="{x:Static theme:Glyphs.Developer}"
                        Foreground="{x:Static theme:Accent.Brush}" FontSize="20" Margin="0,0,10,0" />
-            <TextBlock Style="{StaticResource Text.Title}" Text="{x:Static lang:Strings.HardwareDiscoveryTitle}" />
+            <TextBlock Style="{StaticResource Text.Title}" Text="{lang:Loc HardwareDiscoveryTitle}" />
           </StackPanel>
-          <TextBlock Style="{StaticResource Text.Caption}" Text="{x:Static lang:Strings.HardwareDiscoverySubtitle}"
+          <TextBlock Style="{StaticResource Text.Caption}" Text="{lang:Loc HardwareDiscoverySubtitle}"
                      Margin="0,4,0,0" />
         </StackPanel>
       </DockPanel>

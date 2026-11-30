@@ -14,11 +14,11 @@
                Text="{Binding Explanation}" Margin="10,0,10,12" />
 
     <controls:Tile Style="{StaticResource Tile.Row}"
-                   Glyph="{x:Static theme:Glyphs.Back}" Label="{x:Static lang:Strings.KeepOptiScaler}"
+                   Glyph="{x:Static theme:Glyphs.Back}" Label="{lang:Loc KeepOptiScaler}"
                    Command="{Binding Close}" />
 
     <controls:Tile Style="{StaticResource Tile.Row}"
-                   Glyph="{x:Static theme:Glyphs.Remove}" Label="{x:Static lang:Strings.RestoreAllGames}"
+                   Glyph="{x:Static theme:Glyphs.Remove}" Label="{lang:Loc RestoreAllGames}"
                    Command="{Binding Confirm}" />
   </StackPanel>
 

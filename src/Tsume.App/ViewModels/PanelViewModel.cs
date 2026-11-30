@@ -1,5 +1,6 @@
 using System.Windows.Threading;
 using Tsume.App.Input;
+using Tsume.App.Language;
 using Tsume.App.Mvvm;
 using Tsume.App.Platform.Rtss;
 using Tsume.Core.Ipc;
@@ -60,6 +61,8 @@ public sealed class PanelViewModel : IDisposable
 
         Layers = [Power, Settings, Settings.PerformancePresets, Settings.Fan, Settings.Customization, Settings.Controls, Settings.Controls.MainTilesPage, Settings.Controls.DedicatedActionsPage, Settings.Controls.SystemButtonsPage, Settings.Developer, Lighting, Upscaling, .. Upscaling.Pages, Upscaling.RestoreAll, Rtss, Rtss.Download, Quit];
         Sheets = [Power, Upscaling.RestoreAll, Quit];
+
+        AppLanguage.Changed += RefreshLanguage;
 
         _tick.Tick += async (_, _) =>
         {
@@ -202,8 +205,23 @@ public sealed class PanelViewModel : IDisposable
         CpuBoost.FlushPending();
     }
 
+    private void RefreshLanguage()
+    {
+        Status.Refresh();
+        Performance.RefreshLanguage();
+        CpuBoost.RefreshLanguage();
+        PadMode.RefreshLanguage();
+        Lighting.RefreshLanguage();
+        Upscaling.RefreshLanguage();
+        Rtss.RefreshLanguage();
+        Quit.RefreshLanguage();
+        Settings.RefreshLanguage();
+        Actions.RefreshLanguage();
+    }
+
     public void Dispose()
     {
+        AppLanguage.Changed -= RefreshLanguage;
         _tick.Stop();
         Status.Dispose();
         Lighting.Dispose();

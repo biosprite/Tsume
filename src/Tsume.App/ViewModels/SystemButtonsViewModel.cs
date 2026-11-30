@@ -49,26 +49,26 @@ public sealed class SystemButtonsViewModel : LayerViewModel, IDisposable
 
         _baseGameBarOptions =
         [
-            new(HardwareButtonAction.XboxGameBar, Strings.GameBarDefault),
-            new(HardwareButtonAction.OpenTsume, Strings.DedicatedActionOpenTsume),
-            new(HardwareButtonAction.SteamBigPicture, Strings.GameBarSteam),
-            new(HardwareButtonAction.TaskManager, Strings.GameBarTaskManager),
-            new(HardwareButtonAction.TouchKeyboard, Strings.GameBarTouchKeyboard),
-            new(HardwareButtonAction.Screenshot, Strings.GameBarScreenshot),
-            new(HardwareButtonAction.ShowDesktop, Strings.GameBarShowDesktop),
-            new(HardwareButtonAction.Disabled, Strings.GameBarDisabled),
+            new(HardwareButtonAction.XboxGameBar, () => Strings.GameBarDefault),
+            new(HardwareButtonAction.OpenTsume, () => Strings.DedicatedActionOpenTsume),
+            new(HardwareButtonAction.SteamBigPicture, () => Strings.GameBarSteam),
+            new(HardwareButtonAction.TaskManager, () => Strings.GameBarTaskManager),
+            new(HardwareButtonAction.TouchKeyboard, () => Strings.GameBarTouchKeyboard),
+            new(HardwareButtonAction.Screenshot, () => Strings.GameBarScreenshot),
+            new(HardwareButtonAction.ShowDesktop, () => Strings.GameBarShowDesktop),
+            new(HardwareButtonAction.Disabled, () => Strings.GameBarDisabled),
         ];
 
         _baseOemButtonOptions =
         [
-            new(HardwareButtonAction.OpenTsume, Strings.DedicatedActionOpenTsume),
-            new(HardwareButtonAction.XboxGameBar, Strings.MButtonXboxGameBar),
-            new(HardwareButtonAction.SteamBigPicture, Strings.GameBarSteam),
-            new(HardwareButtonAction.TaskManager, Strings.GameBarTaskManager),
-            new(HardwareButtonAction.TouchKeyboard, Strings.GameBarTouchKeyboard),
-            new(HardwareButtonAction.Screenshot, Strings.GameBarScreenshot),
-            new(HardwareButtonAction.ShowDesktop, Strings.GameBarShowDesktop),
-            new(HardwareButtonAction.Disabled, Strings.GameBarDisabled),
+            new(HardwareButtonAction.OpenTsume, () => Strings.DedicatedActionOpenTsume),
+            new(HardwareButtonAction.XboxGameBar, () => Strings.MButtonXboxGameBar),
+            new(HardwareButtonAction.SteamBigPicture, () => Strings.GameBarSteam),
+            new(HardwareButtonAction.TaskManager, () => Strings.GameBarTaskManager),
+            new(HardwareButtonAction.TouchKeyboard, () => Strings.GameBarTouchKeyboard),
+            new(HardwareButtonAction.Screenshot, () => Strings.GameBarScreenshot),
+            new(HardwareButtonAction.ShowDesktop, () => Strings.GameBarShowDesktop),
+            new(HardwareButtonAction.Disabled, () => Strings.GameBarDisabled),
         ];
 
         GameBarOptions = new ObservableCollection<HardwareButtonOption>(_baseGameBarOptions);
@@ -142,6 +142,7 @@ public sealed class SystemButtonsViewModel : LayerViewModel, IDisposable
         controls?.EffectiveOemSoftware == OemSoftwareKind.AcerPredatorSense
             ? Theme.InputPrompts.AcerPredatorOem
             : string.Equals(OemButtonLabelFor(controls), Strings.MButton, StringComparison.Ordinal)
+              || string.Equals(OemButtonLabelFor(controls), "M button", StringComparison.OrdinalIgnoreCase)
                 ? Theme.InputPrompts.MsiClawM
                 : null;
 
@@ -296,7 +297,7 @@ public sealed class SystemButtonsViewModel : LayerViewModel, IDisposable
             }
             else
             {
-                var custom = new HardwareButtonOption(HardwareButtonAction.XboxGameBar, xboxEditor.Title, xboxEditor.Action);
+                var custom = new HardwareButtonOption(HardwareButtonAction.XboxGameBar, () => xboxEditor.Title, xboxEditor.Action);
                 ResetOptions(GameBarOptions, _baseGameBarOptions, custom);
                 SelectedGameBarOption = custom;
             }
@@ -322,7 +323,7 @@ public sealed class SystemButtonsViewModel : LayerViewModel, IDisposable
             }
             else
             {
-                var custom = new HardwareButtonOption(HardwareButtonAction.OpenTsume, oemEditor.Title, oemEditor.Action);
+                var custom = new HardwareButtonOption(HardwareButtonAction.OpenTsume, () => oemEditor.Title, oemEditor.Action);
                 ResetOptions(OemButtonOptions, _baseOemButtonOptions, custom);
                 SelectedOemButtonOption = custom;
             }
@@ -345,7 +346,8 @@ public sealed class SystemButtonsViewModel : LayerViewModel, IDisposable
         HardwareButtonOption? extra = null)
     {
         var desiredCount = baseline.Count + (extra is not null ? 1 : 0);
-        if (target.Count == desiredCount && (extra is null || target[^1] == extra))
+        if (target.Count == desiredCount
+            && (extra is null || (target[^1].Action == extra.Action && target[^1].CustomAction == extra.CustomAction)))
             return;
 
         target.Clear();
@@ -623,6 +625,24 @@ public sealed class SystemButtonsViewModel : LayerViewModel, IDisposable
 
     public override void FlushPending() => OnClosed();
 
+    public void RefreshLanguage()
+    {
+        foreach (var opt in GameBarOptions) opt.RefreshLanguage();
+        foreach (var opt in OemButtonOptions) opt.RefreshLanguage();
+        foreach (var back in BackButtons) back.RefreshLanguage();
+
+        Status = _controls?.BackButtons is { Buttons.Count: > 0 }
+            ? Strings.ControlsSaved
+            : Strings.ControlsSavedPanelOnly;
+
+        Notify(nameof(SummaryDetail));
+        Notify(nameof(GameBarButtonLabel));
+        Notify(nameof(OemButtonLabel));
+        Notify(nameof(GameBarDetail));
+        Notify(nameof(OemButtonDetail));
+        Notify(nameof(BackButtonMultiHint));
+    }
+
     public void Dispose()
     {
         if (_disposed) return;
@@ -634,10 +654,24 @@ public sealed class SystemButtonsViewModel : LayerViewModel, IDisposable
     }
 }
 
-public sealed record HardwareButtonOption(
-    HardwareButtonAction Action,
-    string Label,
-    DedicatedAction? CustomAction = null)
+public sealed class HardwareButtonOption(
+    HardwareButtonAction action,
+    Func<string> label,
+    DedicatedAction? customAction = null) : Observable
 {
+    public HardwareButtonOption(
+        HardwareButtonAction action,
+        string label,
+        DedicatedAction? customAction = null)
+        : this(action, () => label, customAction)
+    {
+    }
+
+    public HardwareButtonAction Action { get; } = action;
+    public string Label => label();
+    public DedicatedAction? CustomAction { get; } = customAction;
+
+    public void RefreshLanguage() => Notify(nameof(Label));
+
     public override string ToString() => Label;
 }

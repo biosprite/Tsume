@@ -188,6 +188,12 @@ public sealed class UpscalingGameViewModel : LayerViewModel
         Notify("");
     }
 
+    public void RefreshLanguage()
+    {
+        Tuning.RefreshLanguage();
+        Notify("");
+    }
+
     private string? ExistingFolder()
     {
         foreach (var candidate in new[] { _manifest?.Target, Facts?.Target, _listed?.Game.Folder })

@@ -37,15 +37,15 @@
     <DockPanel DockPanel.Dock="Top" Height="46" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
       <WrapPanel VerticalAlignment="Center" Margin="14,0,0,0" MaxHeight="46">
         <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{x:Static lang:Strings.Settings}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc Settings}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
-        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{x:Static lang:Strings.ControlsAndLayout}" />
+        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{lang:Loc ControlsAndLayout}" />
       </WrapPanel>
     </DockPanel>
 
@@ -57,30 +57,30 @@
       <StackPanel>
 
         <!-- Panel side & reopen behavior -->
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.PanelPositionHeading}" />
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc PanelPositionHeading}" />
 
         <controls:Tile Style="{StaticResource Tile.Switch}" controls:Screen.TakesFocus="True"
                        Glyph="{x:Static theme:Glyphs.DockRight}"
-                       Label="{x:Static lang:Strings.OpenOnRight}"
-                       Detail="{x:Static lang:Strings.OpenOnRightDetail}"
+                       Label="{lang:Loc OpenOnRight}"
+                       Detail="{lang:Loc OpenOnRightDetail}"
                        IsOn="{Binding OpenOnRight}"
                        Command="{Binding ToggleOpenOnRight}" />
 
         <controls:Tile Style="{StaticResource Tile.Switch}"
                        Glyph="{x:Static theme:Glyphs.History}"
-                       Label="{x:Static lang:Strings.RememberLastPage}"
-                       Detail="{x:Static lang:Strings.RememberLastPageDetail}"
+                       Label="{lang:Loc RememberLastPage}"
+                       Detail="{lang:Loc RememberLastPageDetail}"
                        IsOn="{Binding RememberLastPage}"
                        Command="{Binding ToggleRememberLastPage}" />
 
         <!-- Main screen quick tiles (live preview grid, reordering, and column density) -->
         <StackPanel>
-          <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.MainTilesHeading}"
+          <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc MainTilesHeading}"
                      Margin="4,16,0,10" />
 
           <controls:Tile Style="{StaticResource Tile.GameLink}"
                          Glyph="{x:Static theme:Glyphs.Tiles}"
-                         Label="{x:Static lang:Strings.MainTilesTitle}"
+                         Label="{lang:Loc MainTilesTitle}"
                          AutomationProperties.HelpText="{Binding MainTilesPage.SummaryDetail}"
                          IsOn="{Binding MainTilesPage.IsCustomized}"
                          Command="{Binding MainTilesPage.Open}">
@@ -98,12 +98,12 @@
 
         <!-- Dedicated actions (opens a categorized, compact shortcuts screen) -->
         <StackPanel>
-          <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.DedicatedActionsHeading}"
+          <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc DedicatedActionsHeading}"
                      Margin="4,16,0,10" />
 
           <controls:Tile Style="{StaticResource Tile.GameLink}"
                          Glyph="{x:Static theme:Glyphs.Keyboard}"
-                         Label="{x:Static lang:Strings.DedicatedActionsTitle}"
+                         Label="{lang:Loc DedicatedActionsTitle}"
                          AutomationProperties.HelpText="{Binding DedicatedActionsPage.SummaryDetail}"
                          IsOn="{Binding DedicatedActionsPage.HasActiveBindings}"
                          Command="{Binding DedicatedActionsPage.Open}">
@@ -121,12 +121,12 @@
 
         <!-- System buttons (hardware buttons + rear back paddles in one screen) -->
         <StackPanel Visibility="{Binding SystemButtonsPage.SectionVisibility}">
-          <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.SystemButtonsHeading}"
+          <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc SystemButtonsHeading}"
                      Margin="4,16,0,10" />
 
           <controls:Tile Style="{StaticResource Tile.Link}"
                          Glyph="{x:Static theme:Glyphs.Buttons}"
-                         Label="{x:Static lang:Strings.SystemButtonsTitle}"
+                         Label="{lang:Loc SystemButtonsTitle}"
                          Detail="{Binding SystemButtonsPage.SummaryDetail}"
                          Command="{Binding SystemButtonsPage.Open}" />
         </StackPanel>

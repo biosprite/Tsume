@@ -204,6 +204,9 @@ public static class Strings
     public static string Customization => Find();
     public static string CustomizationDetail => Find();
     public static string CustomizationSaved => Find();
+    public static string AppLanguage => Find();
+    public static string AppLanguageDetail => Find();
+    public static string LanguageSystemDefault => Find();
     public static string PresetsHeading => Find();
     public static string ColoursHeading => Find();
     public static string ColourAccent => Find();
@@ -785,9 +788,12 @@ public static class Strings
     public static string HardwareDiscoveryTitle => Find();
     public static string HardwareDiscoverySubtitle => Find();
 
+    /// <summary>Looks up a string by resource key (used by <see cref="LocSource"/>).</summary>
+    internal static string Lookup(string name) => Find(name);
+
     /// <summary>The string named after the calling member; a name with no entry is shown as the name itself.</summary>
     private static string Find([CallerMemberName] string name = "") =>
-        Words.GetString(name, CultureInfo.CurrentUICulture) ?? name;
+        Words.GetString(name, Language.AppLanguage.CurrentCode is null ? CultureInfo.CurrentUICulture : Language.AppLanguage.CurrentCulture) ?? name;
 
     private static string Fill(string pattern, params object[] values) =>
         string.Format(CultureInfo.CurrentCulture, pattern, values);

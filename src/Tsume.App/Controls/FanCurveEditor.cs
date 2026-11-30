@@ -70,12 +70,25 @@ public sealed class FanCurveEditor : Control
         IsManipulationEnabled = true;
 
         // The plot draws with the scheme's brushes, which are replaced (not recoloured) when the scheme changes.
-        Loaded += (_, _) => { Colours.Changed += OnColoursChanged; Redraw(); };
+        Loaded += (_, _) =>
+        {
+            Colours.Changed += OnColoursChanged;
+            AppLanguage.Changed += OnLanguageChanged;
+            Redraw();
+        };
         Unloaded += (_, _) =>
         {
             Colours.Changed -= OnColoursChanged;
+            AppLanguage.Changed -= OnLanguageChanged;
             ReleasePalette();
         };
+    }
+
+    private void OnLanguageChanged()
+    {
+        _promptHints = null;
+        _editHints = null;
+        Redraw();
     }
 
     private void OnColoursChanged()
@@ -135,8 +148,11 @@ public sealed class FanCurveEditor : Control
     }
 
     private static readonly IReadOnlyList<HintChip> EmptyHints = [];
-    private static readonly IReadOnlyList<HintChip> PromptHints = [HintChip.WithButtonA(Strings.FanEditPrompt)];
-    private static readonly IReadOnlyList<HintChip> EditHints =
+    private IReadOnlyList<HintChip>? _promptHints;
+    private IReadOnlyList<HintChip>? _editHints;
+
+    private IReadOnlyList<HintChip> PromptHints => _promptHints ??= [HintChip.WithButtonA(Strings.FanEditPrompt)];
+    private IReadOnlyList<HintChip> EditHints => _editHints ??=
     [
         HintChip.Text(Strings.FanEditSpeed),
         HintChip.Text(Strings.FanEditPoint),

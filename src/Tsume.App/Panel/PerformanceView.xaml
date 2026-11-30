@@ -33,7 +33,7 @@
 
   <StackPanel DataContext="{Binding Performance}">
 
-    <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.PerformanceHeading}" />
+    <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc PerformanceHeading}" />
 
     <controls:SegmentedControl Segments="{Binding Modes}" SelectedIndex="{Binding ModeIndex}" />
 
@@ -41,20 +41,20 @@
     <controls:Reveal IsOpen="{Binding ShowsLimitSliders}">
       <StackPanel Margin="0,8,0,0">
 
-        <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Sustained}" Label="{x:Static lang:Strings.Sustained}" Unit=" W"
+        <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Sustained}" Label="{lang:Loc Sustained}" Unit=" W"
                               Minimum="{Binding MinWatts}"
                               Maximum="{Binding MaxSustainedWatts}"
                               LargeChange="1"
                               Value="{Binding Sustained}" />
 
-        <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Boost}" Label="{x:Static lang:Strings.Boost}" Unit=" W"
+        <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Boost}" Label="{lang:Loc Boost}" Unit=" W"
                               Minimum="{Binding MinBoostWatts}"
                               Maximum="{Binding MaxBoostWatts}"
                               LargeChange="1"
                               Value="{Binding Boost}"
                               Margin="0,8,0,0" />
 
-        <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Boost}" Label="{x:Static lang:Strings.FastBoost}" Unit=" W"
+        <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Boost}" Label="{lang:Loc FastBoost}" Unit=" W"
                               Minimum="{Binding MinFastBoostWatts}"
                               Maximum="{Binding MaxFastBoostWatts}"
                               LargeChange="1"
@@ -78,24 +78,24 @@
 
         <TextBlock Grid.Column="0" Style="{StaticResource Reading}">
           <Run Text="{Binding SustainedInForce, Mode=OneWay}" />
-          <Run Style="{StaticResource Reading.Name}" Text="{x:Static lang:Strings.Sustained}" />
+          <Run Style="{StaticResource Reading.Name}" Text="{lang:Loc Sustained}" />
         </TextBlock>
 
         <TextBlock Grid.Column="1" Style="{StaticResource Reading}">
           <Run Text="{Binding BoostInForce, Mode=OneWay}" />
-          <Run Style="{StaticResource Reading.Name}" Text="{x:Static lang:Strings.Boost}" />
+          <Run Style="{StaticResource Reading.Name}" Text="{lang:Loc Boost}" />
         </TextBlock>
 
         <TextBlock Grid.Column="2" Style="{StaticResource Reading}"
                    Visibility="{Binding IsHelperOnline, Converter={StaticResource VisibleWhenTrue}}">
           <Run Text="{Binding CpuReading, Mode=OneWay}" />
-          <Run Style="{StaticResource Reading.Name}" Text="{x:Static lang:Strings.Cpu}" />
+          <Run Style="{StaticResource Reading.Name}" Text="{lang:Loc Cpu}" />
         </TextBlock>
 
         <TextBlock Grid.Column="3" Style="{StaticResource Reading}"
                    Visibility="{Binding IsHelperOnline, Converter={StaticResource VisibleWhenTrue}}">
           <Run Text="{Binding FanReading, Mode=OneWay}" />
-          <Run Style="{StaticResource Reading.Name}" Text="{x:Static lang:Strings.Fan}" />
+          <Run Style="{StaticResource Reading.Name}" Text="{lang:Loc Fan}" />
         </TextBlock>
 
         <!-- Without the helper there are no live readings; this note takes their place. -->

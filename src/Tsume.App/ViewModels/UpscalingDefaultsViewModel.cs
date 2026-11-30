@@ -71,6 +71,8 @@ public sealed class UpscalingDefaultsViewModel : LayerViewModel
 
     public override void FlushPending() => Tuning.FlushPendingCap();
 
+    public void RefreshLanguage() => Tuning.RefreshLanguage();
+
     private async Task ToggleAutoInstallAsync()
     {
         if (_hub.IsBusy) return;

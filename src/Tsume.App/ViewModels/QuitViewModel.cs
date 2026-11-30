@@ -29,6 +29,8 @@ public sealed class QuitViewModel : LayerViewModel
 
     protected override void OnOpened() => Notify(nameof(Explanation));
 
+    public void RefreshLanguage() => Notify(nameof(Explanation));
+
     private void OnPerformancePropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(PerformanceViewModel.Device))

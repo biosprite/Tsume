@@ -13,27 +13,27 @@
     <DockPanel DockPanel.Dock="Top" Height="46" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
       <WrapPanel VerticalAlignment="Center" Margin="14,0,0,0" MaxHeight="46">
         <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{x:Static lang:Strings.Settings}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc Settings}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
-        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{x:Static lang:Strings.Fans}" />
+        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{lang:Loc Fans}" />
       </WrapPanel>
     </DockPanel>
 
     <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Text.Caption}" TextWrapping="Wrap"
-               Text="{x:Static lang:Strings.FanSaved}" Margin="4,12,0,0" />
+               Text="{lang:Loc FanSaved}" Margin="4,12,0,0" />
 
     <ScrollViewer x:Name="List" Focusable="False"
                   VerticalScrollBarVisibility="Hidden" PanningMode="VerticalOnly">
       <StackPanel>
 
         <controls:SegmentedControl x:Name="ModeSelector" controls:Screen.TakesFocus="True"
-                                   AutomationProperties.Name="{x:Static lang:Strings.Fans}"
+                                   AutomationProperties.Name="{lang:Loc Fans}"
                                    Visibility="{Binding ShowsModes, Converter={StaticResource VisibleWhenTrue}}"
                                    Segments="{Binding Modes}" SelectedIndex="{Binding ModeIndex}"
                                    DisabledIndices="{Binding Unavailable}"
@@ -48,12 +48,12 @@
               <controls:Tile x:Name="RenameButton" DockPanel.Dock="Right"
                              Style="{StaticResource Tile.MiniIcon}" Width="40" Height="40" Margin="8,0,0,0"
                              Glyph="{x:Static theme:Glyphs.Edit}"
-                             ToolTip="{x:Static lang:Strings.FanProfileRename}"
-                             AutomationProperties.Name="{x:Static lang:Strings.FanProfileRename}"
+                             ToolTip="{lang:Loc FanProfileRename}"
+                             AutomationProperties.Name="{lang:Loc FanProfileRename}"
                              Command="{Binding StartRename}" />
 
               <controls:SegmentedControl x:Name="ProfileSelector" Height="40"
-                                         AutomationProperties.Name="{x:Static lang:Strings.FanProfiles}"
+                                         AutomationProperties.Name="{lang:Loc FanProfiles}"
                                          Segments="{Binding Profiles}" SelectedIndex="{Binding ProfileIndex}"
                                          Reselect="{Binding ReselectProfile}" />
             </DockPanel>
@@ -62,27 +62,27 @@
               <controls:Tile x:Name="CancelRenameButton" DockPanel.Dock="Right"
                              Style="{StaticResource Tile.MiniIcon}" Width="40" Height="40" Margin="6,0,0,0"
                              Glyph="{x:Static theme:Glyphs.Quit}"
-                             ToolTip="{x:Static lang:Strings.Cancel}"
-                             AutomationProperties.Name="{x:Static lang:Strings.Cancel}"
+                             ToolTip="{lang:Loc Cancel}"
+                             AutomationProperties.Name="{lang:Loc Cancel}"
                              Command="{Binding CancelRename}" />
 
               <controls:Tile x:Name="ConfirmRenameButton" DockPanel.Dock="Right"
                              Style="{StaticResource Tile.MiniIcon}" Width="40" Height="40" Margin="6,0,0,0"
                              Glyph="{x:Static theme:Glyphs.Tick}"
-                             ToolTip="{x:Static lang:Strings.FanProfileRenameSave}"
-                             AutomationProperties.Name="{x:Static lang:Strings.FanProfileRenameSave}"
+                             ToolTip="{lang:Loc FanProfileRenameSave}"
+                             AutomationProperties.Name="{lang:Loc FanProfileRenameSave}"
                              Command="{Binding CommitRename}" />
 
               <controls:Tile x:Name="TouchKeyboardButton" DockPanel.Dock="Right"
                              Style="{StaticResource Tile.MiniIcon}" Width="40" Height="40" Margin="6,0,0,0"
                              Glyph="{x:Static theme:Glyphs.Keyboard}"
-                             ToolTip="{x:Static lang:Strings.Keyboard}"
-                             AutomationProperties.Name="{x:Static lang:Strings.Keyboard}"
+                             ToolTip="{lang:Loc Keyboard}"
+                             AutomationProperties.Name="{lang:Loc Keyboard}"
                              Click="OnTouchKeyboardClick" />
 
               <TextBox x:Name="ProfileNameBox" Style="{StaticResource Input.Text}"
                        Height="40" MaxLength="20"
-                       AutomationProperties.Name="{x:Static lang:Strings.FanProfileRename}"
+                       AutomationProperties.Name="{lang:Loc FanProfileRename}"
                        Text="{Binding DraftProfileName, UpdateSourceTrigger=PropertyChanged}"
                        PreviewKeyDown="OnProfileNameKeyDown" />
             </DockPanel>
@@ -92,7 +92,7 @@
 
         <!-- Editable on Custom; on Auto it shows the machine's own curve, on Max full speed. -->
         <controls:FanCurveEditor x:Name="CurveEditor" Margin="0,10,0,0"
-                                 AutomationProperties.Name="{x:Static lang:Strings.FanCurve}"
+                                 AutomationProperties.Name="{lang:Loc FanCurve}"
                                  Visibility="{Binding CurveShown, Converter={StaticResource VisibleWhenTrue}}"
                                  Limits="{Binding Limits}"
                                  Temperatures="{Binding Temperatures}"
@@ -118,7 +118,7 @@
 
         <controls:Tile x:Name="ResetTile" Style="{StaticResource Tile.Row}" Margin="0,14,0,8"
                        Glyph="{x:Static theme:Glyphs.Update}"
-                       Label="{x:Static lang:Strings.FanReset}"
+                       Label="{lang:Loc FanReset}"
                        Command="{Binding Reset}"
                        IsEnabled="{Binding CanReset}"
                        Visibility="{Binding CurveShown, Converter={StaticResource VisibleWhenTrue}}" />
@@ -134,7 +134,7 @@
                        Text="{x:Static theme:Glyphs.Info}" />
             <TextBlock Style="{StaticResource Text.Caption}" Foreground="{DynamicResource Text}"
                        TextWrapping="Wrap" TextTrimming="None" VerticalAlignment="Center"
-                       Text="{x:Static lang:Strings.FanFloorHint}" />
+                       Text="{lang:Loc FanFloorHint}" />
           </DockPanel>
         </Border>
 

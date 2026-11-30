@@ -14,11 +14,11 @@
                Text="{Binding Explanation}" Margin="10,0,10,12" />
 
     <controls:Tile Style="{StaticResource Tile.Row}"
-                   Glyph="{x:Static theme:Glyphs.Back}" Label="{x:Static lang:Strings.KeepRunning}"
+                   Glyph="{x:Static theme:Glyphs.Back}" Label="{lang:Loc KeepRunning}"
                    Command="{Binding Close}" />
 
     <controls:Tile Style="{StaticResource Tile.Row}"
-                   Glyph="{x:Static theme:Glyphs.Quit}" Label="{x:Static lang:Strings.QuitTsume}"
+                   Glyph="{x:Static theme:Glyphs.Quit}" Label="{lang:Loc QuitTsume}"
                    Command="{Binding Confirm}" />
   </StackPanel>
 

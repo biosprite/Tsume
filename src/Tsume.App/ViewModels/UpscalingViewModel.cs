@@ -226,7 +226,7 @@ public sealed class UpscalingViewModel : LayerViewModel
     /// <summary>A build tag's date in DD MMM YY format (e.g. "22 Nov 26"); the tag itself if it has no date.</summary>
     public static string Night(string buildTag) =>
         new NightlyBuild(buildTag, "", "", 0, "").Date is { } date
-            ? date.ToString("dd MMM yy", CultureInfo.CurrentCulture)
+            ? date.ToString("dd MMM yy", AppLanguage.DateCulture)
             : buildTag;
 
     /// <summary>
@@ -432,6 +432,20 @@ public sealed class UpscalingViewModel : LayerViewModel
 
     public string TileDetail => InstalledCount > 0 ? Strings.GamesWithOptiScaler(InstalledCount) : "";
     public bool IsInUse => InstalledCount > 0;
+
+    public void RefreshLanguage()
+    {
+        Notify(nameof(TileDetail));
+        if (!IsBusy)
+        {
+            ShowGames();
+            RestoreAll.RefreshLanguage();
+        }
+        Game.RefreshLanguage();
+        Build.RefreshLanguage();
+        Defaults.RefreshLanguage();
+        Browse.RefreshLanguage();
+    }
 
     public ObservableCollection<UpscalingGameRow> Games { get; } = [];
 

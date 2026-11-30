@@ -91,8 +91,21 @@ public sealed class LightingViewModel : LayerViewModel, IDisposable
         if (e.PropertyName == nameof(PerformanceViewModel.Device)) AdoptDevice(_performance.Device);
     }
 
-    public IReadOnlyList<string> Effects { get; } =
+    public IReadOnlyList<string> Effects =>
         [Strings.EffectOff, Strings.EffectSteady, Strings.EffectBreathe, Strings.EffectRainbow, Strings.EffectSpin];
+
+    public void RefreshLanguage()
+    {
+        Notify(nameof(Effects));
+        Notify(nameof(TileDetail));
+        Notify(nameof(LeftLabel));
+        Notify(nameof(SecondaryZoneHeading));
+        Notify(nameof(SecondaryZoneToggleLabel));
+        Notify(nameof(SecondaryZoneToggleDetail));
+        Notify(nameof(SecondaryZoneSteadyDetail));
+        Notify(nameof(SecondaryZoneColourLabel));
+        if (IsAvailable) Status = _usesAcerHid ? Strings.LightingAcerSaved : Strings.LightingSaved;
+    }
 
     /// <summary>The preset colour swatches.</summary>
     public IReadOnlyList<Color> Colours { get; } = [.. LightingPalette.Swatches.Select(Shown)];

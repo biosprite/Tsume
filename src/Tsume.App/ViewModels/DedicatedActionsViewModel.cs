@@ -25,59 +25,66 @@ public sealed class DedicatedActionsViewModel : LayerViewModel
     {
         _state = state;
 
-        Tabs =
-        [
-            Strings.DedicatedActionsTabActive,
-            Strings.DedicatedActionsTabTsume,
-            Strings.DedicatedActionsTabSystem,
-        ];
-
         // Essentials first (always visible on the Active tab), then categorized actions.
         AddAction(DedicatedAction.OpenTsume, DedicatedActionCategory.Tsume, Glyphs.Sliders,
-            Strings.DedicatedActionOpenTsume, Strings.DedicatedActionOpenTsumeDetail,
+            () => Strings.DedicatedActionOpenTsume, () => Strings.DedicatedActionOpenTsumeDetail,
             isEssential: true, defaultKeys: [DedicatedActionKeys.OemButtonCode]);
 
         AddAction(DedicatedAction.OpenFpsOverlay, DedicatedActionCategory.Tsume, Glyphs.Overlay,
-            Strings.DedicatedActionFpsOverlay, Strings.DedicatedActionFpsOverlayDetail,
+            () => Strings.DedicatedActionFpsOverlay, () => Strings.DedicatedActionFpsOverlayDetail,
             isEssential: true);
 
         AddAction(DedicatedAction.CyclePerformanceMode, DedicatedActionCategory.Tsume, Glyphs.Sustained,
-            Strings.DedicatedActionCyclePerformance, Strings.DedicatedActionCyclePerformanceDetail);
+            () => Strings.DedicatedActionCyclePerformance, () => Strings.DedicatedActionCyclePerformanceDetail);
 
         AddAction(DedicatedAction.CycleRefreshRate, DedicatedActionCategory.Tsume, Glyphs.RefreshRate,
-            Strings.DedicatedActionCycleRefreshRate, Strings.DedicatedActionCycleRefreshRateDetail);
+            () => Strings.DedicatedActionCycleRefreshRate, () => Strings.DedicatedActionCycleRefreshRateDetail);
 
         AddAction(DedicatedAction.ToggleFanBoost, DedicatedActionCategory.Tsume, Glyphs.Fan,
-            Strings.DedicatedActionToggleFanBoost, Strings.DedicatedActionToggleFanBoostDetail);
+            () => Strings.DedicatedActionToggleFanBoost, () => Strings.DedicatedActionToggleFanBoostDetail);
 
         AddAction(DedicatedAction.ToggleControllerMode, DedicatedActionCategory.Tsume, Glyphs.Gamepad,
-            Strings.DedicatedActionToggleControllerMode, Strings.DedicatedActionToggleControllerModeDetail);
+            () => Strings.DedicatedActionToggleControllerMode, () => Strings.DedicatedActionToggleControllerModeDetail);
 
         AddAction(DedicatedAction.Screenshot, DedicatedActionCategory.System, Glyphs.Screenshot,
-            Strings.DedicatedActionScreenshot, Strings.DedicatedActionScreenshotDetail);
+            () => Strings.DedicatedActionScreenshot, () => Strings.DedicatedActionScreenshotDetail);
 
         AddAction(DedicatedAction.TouchKeyboard, DedicatedActionCategory.System, Glyphs.Keyboard,
-            Strings.DedicatedActionTouchKeyboard, Strings.DedicatedActionTouchKeyboardDetail);
+            () => Strings.DedicatedActionTouchKeyboard, () => Strings.DedicatedActionTouchKeyboardDetail);
 
         AddAction(DedicatedAction.ShowDesktop, DedicatedActionCategory.System, Glyphs.Desktop,
-            Strings.DedicatedActionShowDesktop, Strings.DedicatedActionShowDesktopDetail);
+            () => Strings.DedicatedActionShowDesktop, () => Strings.DedicatedActionShowDesktopDetail);
 
         AddAction(DedicatedAction.TaskManager, DedicatedActionCategory.System, Glyphs.TaskManager,
-            Strings.DedicatedActionTaskManager, Strings.DedicatedActionTaskManagerDetail);
+            () => Strings.DedicatedActionTaskManager, () => Strings.DedicatedActionTaskManagerDetail);
 
         AddAction(DedicatedAction.ToggleMute, DedicatedActionCategory.System, Glyphs.Muted,
-            Strings.DedicatedActionToggleMute, Strings.DedicatedActionToggleMuteDetail);
+            () => Strings.DedicatedActionToggleMute, () => Strings.DedicatedActionToggleMuteDetail);
 
         AddAction(DedicatedAction.SteamBigPicture, DedicatedActionCategory.System, Glyphs.Steam,
-            Strings.DedicatedActionSteamBigPicture, Strings.DedicatedActionSteamBigPictureDetail);
+            () => Strings.DedicatedActionSteamBigPicture, () => Strings.DedicatedActionSteamBigPictureDetail);
 
         AddAction(DedicatedAction.XboxGameBar, DedicatedActionCategory.System, Glyphs.Xbox,
-            Strings.DedicatedActionXboxGameBar, Strings.DedicatedActionXboxGameBarDetail);
+            () => Strings.DedicatedActionXboxGameBar, () => Strings.DedicatedActionXboxGameBarDetail);
 
         RebuildVisible();
     }
 
-    public IReadOnlyList<string> Tabs { get; }
+    public IReadOnlyList<string> Tabs =>
+    [
+        Strings.DedicatedActionsTabActive,
+        Strings.DedicatedActionsTabTsume,
+        Strings.DedicatedActionsTabSystem,
+    ];
+
+    public void RefreshLanguage()
+    {
+        Notify(nameof(Tabs));
+        Notify(nameof(FooterHint));
+        foreach (var item in _all) item.RefreshLanguage();
+        Notify(nameof(SummaryDetail));
+        Notify(nameof(SummaryChips));
+    }
 
     public int SelectedTabIndex
     {
@@ -228,8 +235,8 @@ public sealed class DedicatedActionsViewModel : LayerViewModel
         DedicatedAction action,
         DedicatedActionCategory category,
         string glyph,
-        string title,
-        string subtitle,
+        Func<string> title,
+        Func<string> subtitle,
         bool isEssential = false,
         IReadOnlyList<byte>? defaultKeys = null)
     {
@@ -368,12 +375,15 @@ public sealed class DedicatedActionEditor : Observable
     private readonly Action<DedicatedAction, IReadOnlyList<byte>> _onChanged;
     private bool _absorbing;
 
+    private readonly Func<string> _title;
+    private readonly Func<string> _subtitle;
+
     public DedicatedActionEditor(
         DedicatedAction action,
         DedicatedActionCategory category,
         string glyph,
-        string title,
-        string subtitle,
+        Func<string> title,
+        Func<string> subtitle,
         bool isEssential,
         IReadOnlyList<BackButtonKey> availableKeys,
         IReadOnlyList<byte>? initialKeys,
@@ -383,8 +393,8 @@ public sealed class DedicatedActionEditor : Observable
         Action = action;
         Category = category;
         Glyph = glyph;
-        Title = title;
-        Subtitle = subtitle;
+        _title = title;
+        _subtitle = subtitle;
         IsEssential = isEssential;
         AvailableKeys = availableKeys;
         MaxKeys = DedicatedActionKeys.MaxKeys;
@@ -416,8 +426,16 @@ public sealed class DedicatedActionEditor : Observable
     public DedicatedAction Action { get; }
     public DedicatedActionCategory Category { get; }
     public string Glyph { get; }
-    public string Title { get; }
-    public string Subtitle { get; }
+    public string Title => _title();
+    public string Subtitle => _subtitle();
+
+    public void RefreshLanguage()
+    {
+        Notify(nameof(Title));
+        Notify(nameof(Subtitle));
+        foreach (var slot in Slots) slot.RefreshLanguage();
+        SyncMeta();
+    }
     public bool IsEssential { get; }
     public IReadOnlyList<BackButtonKey> AvailableKeys { get; }
     public int MaxKeys { get; }

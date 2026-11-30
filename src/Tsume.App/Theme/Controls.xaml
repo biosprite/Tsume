@@ -74,10 +74,10 @@
 
             <!-- Custom colour: hue, then saturation. Each slider is its own focus stop. -->
             <controls:SpectrumSlider Part="Hue" Margin="0,6,0,0"
-                                     AutomationProperties.Name="{x:Static lang:Strings.Hue}"
+                                     AutomationProperties.Name="{lang:Loc Hue}"
                                      Colour="{Binding SelectedColour, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
             <controls:SpectrumSlider Part="Saturation" Margin="0,6,0,0"
-                                     AutomationProperties.Name="{x:Static lang:Strings.Saturation}"
+                                     AutomationProperties.Name="{lang:Loc Saturation}"
                                      Colour="{Binding SelectedColour, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
           </StackPanel>
 

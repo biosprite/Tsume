@@ -73,6 +73,8 @@ public sealed class CpuBoostViewModel : Observable, IDisposable
         : IsEnabled ? Strings.TileCpuBoostOn
         : Strings.TileCpuBoostOff;
 
+    public void RefreshLanguage() => Notify(nameof(Detail));
+
     /// <summary>Reads the real Windows boost state. Called when the panel opens (if the tile is active) and on helper reconnect.</summary>
     public Task RefreshAsync()
     {

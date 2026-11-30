@@ -151,50 +151,50 @@ public sealed class ActionsViewModel : Observable
     {
         if (_catalog.Count > 0) return;
 
-        Add(MainTileId.RefreshRate, Glyphs.RefreshRate, Strings.RefreshRate, CycleRefreshRate)
+        Add(MainTileId.RefreshRate, Glyphs.RefreshRate, () => Strings.RefreshRate, CycleRefreshRate)
             .Watch(this, detail: () => RefreshRateDetail, isOn: () => IsHighRefreshRate,
                 propertyNames: [nameof(RefreshRateDetail), nameof(IsHighRefreshRate)]);
 
-        Add(MainTileId.Resolution, Glyphs.Resolution, Strings.Resolution, CycleResolution)
+        Add(MainTileId.Resolution, Glyphs.Resolution, () => Strings.Resolution, CycleResolution)
             .Watch(this, detail: () => ResolutionDetail, isOn: () => IsNativeResolution,
                 propertyNames: [nameof(ResolutionDetail), nameof(IsNativeResolution)]);
 
-        Add(MainTileId.Fans, Glyphs.Fan, Strings.Fans, performance.CycleFanMode)
+        Add(MainTileId.Fans, Glyphs.Fan, () => Strings.Fans, performance.CycleFanMode)
             .Watch(performance, detail: () => performance.FanDetail, isOn: () => performance.IsFanActive,
                 propertyNames: [nameof(PerformanceViewModel.FanDetail), nameof(PerformanceViewModel.IsFanActive)]);
 
-        Add(MainTileId.Lighting, Glyphs.Lighting, Strings.Lighting, lighting.Open)
+        Add(MainTileId.Lighting, Glyphs.Lighting, () => Strings.Lighting, lighting.Open)
             .Watch(lighting, detail: () => lighting.TileDetail, isOn: () => lighting.IsLit,
                 propertyNames: [nameof(LightingViewModel.TileDetail), nameof(LightingViewModel.IsLit)]);
 
-        Add(MainTileId.Controller, padMode.Glyph, Strings.Controller, padMode.Toggle)
+        Add(MainTileId.Controller, padMode.Glyph, () => Strings.Controller, padMode.Toggle)
             .Watch(padMode, glyph: () => padMode.Glyph, detail: () => padMode.Detail, isOn: () => padMode.IsCursor,
                 propertyNames: [nameof(PadModeViewModel.Glyph), nameof(PadModeViewModel.Detail), nameof(PadModeViewModel.IsCursor)]);
 
-        Add(MainTileId.Keyboard, Glyphs.Keyboard, Strings.Keyboard, Keyboard);
-        Add(MainTileId.Screenshot, Glyphs.Screenshot, Strings.Screenshot, Screenshot);
-        Add(MainTileId.TaskManager, Glyphs.TaskManager, Strings.TaskManager, TaskManager);
-        Add(MainTileId.Desktop, Glyphs.Desktop, Strings.Desktop, Desktop);
+        Add(MainTileId.Keyboard, Glyphs.Keyboard, () => Strings.Keyboard, Keyboard);
+        Add(MainTileId.Screenshot, Glyphs.Screenshot, () => Strings.Screenshot, Screenshot);
+        Add(MainTileId.TaskManager, Glyphs.TaskManager, () => Strings.TaskManager, TaskManager);
+        Add(MainTileId.Desktop, Glyphs.Desktop, () => Strings.Desktop, Desktop);
 
-        Add(MainTileId.OptiScaler, Glyphs.Upscaling, Strings.OptiScaler, upscaling.Open)
+        Add(MainTileId.OptiScaler, Glyphs.Upscaling, () => Strings.OptiScaler, upscaling.Open)
             .Watch(upscaling, detail: () => upscaling.TileDetail, isOn: () => upscaling.IsInUse,
                 propertyNames: [nameof(UpscalingViewModel.TileDetail), nameof(UpscalingViewModel.IsInUse)]);
 
-        Add(MainTileId.Rtss, Glyphs.Overlay, Strings.Rtss, rtss.Open)
+        Add(MainTileId.Rtss, Glyphs.Overlay, () => Strings.Rtss, rtss.Open)
             .Watch(rtss, detail: () => rtss.TileDetail, isOn: () => rtss.IsActive,
                 propertyNames: [nameof(RtssViewModel.TileDetail), nameof(RtssViewModel.IsActive)]);
 
-        Add(MainTileId.Mute, levels.VolumeGlyph, Strings.TileMute, levels.ToggleMute)
+        Add(MainTileId.Mute, levels.VolumeGlyph, () => Strings.TileMute, levels.ToggleMute)
             .Watch(levels,
                 glyph: () => levels.VolumeGlyph,
                 detail: () => levels.IsMuted ? Strings.TileMuted : Strings.TileSoundOn,
                 isOn: () => levels.IsMuted,
                 propertyNames: [nameof(LevelsViewModel.VolumeGlyph), nameof(LevelsViewModel.IsMuted)]);
 
-        Add(MainTileId.SteamBigPicture, Glyphs.Steam, Strings.TileSteam, SteamBigPicture);
-        Add(MainTileId.XboxGameBar, Glyphs.Xbox, Strings.TileGameBar, XboxGameBar);
+        Add(MainTileId.SteamBigPicture, Glyphs.Steam, () => Strings.TileSteam, SteamBigPicture);
+        Add(MainTileId.XboxGameBar, Glyphs.Xbox, () => Strings.TileGameBar, XboxGameBar);
 
-        Add(MainTileId.CpuBoost, Glyphs.Chip, Strings.TileCpuBoost, cpuBoost.Toggle)
+        Add(MainTileId.CpuBoost, Glyphs.Chip, () => Strings.TileCpuBoost, cpuBoost.Toggle)
             .Watch(cpuBoost,
                 detail: () => cpuBoost.Detail,
                 isOn: () => cpuBoost.IsOn,
@@ -232,7 +232,14 @@ public sealed class ActionsViewModel : Observable
         }
     }
 
-    private MainTileViewModel Add(MainTileId id, string glyph, string label, ICommand command)
+    public void RefreshLanguage()
+    {
+        Notify(nameof(RefreshRateDetail));
+        Notify(nameof(ResolutionDetail));
+        foreach (var tile in _catalog.Values) tile.RefreshLanguage();
+    }
+
+    private MainTileViewModel Add(MainTileId id, string glyph, Func<string> label, ICommand command)
     {
         var tile = new MainTileViewModel(id, glyph, label, command);
         _catalog[id] = tile;
@@ -362,21 +369,30 @@ public sealed class ActionsViewModel : Observable
 /// <summary>One live quick-action tile rendered on the main screen.</summary>
 public sealed class MainTileViewModel : Observable
 {
-    public MainTileViewModel(MainTileId id, string glyph, string label, ICommand command)
+    private readonly Func<string> _label;
+    private Action? _sync;
+
+    public MainTileViewModel(MainTileId id, string glyph, Func<string> label, ICommand command)
     {
         Id = id;
         Glyph = glyph;
-        Label = label;
+        _label = label;
         Command = command;
     }
 
     public MainTileId Id { get; }
-    public string Label { get; }
+    public string Label => _label();
     public ICommand Command { get; }
 
     public string Glyph { get; private set => Set(ref field, value); } = "";
     public string Detail { get; private set => Set(ref field, value); } = "";
     public bool IsOn { get; private set => Set(ref field, value); }
+
+    public void RefreshLanguage()
+    {
+        Notify(nameof(Label));
+        _sync?.Invoke();
+    }
 
     /// <summary>Keeps this tile's live Glyph, Detail, and IsOn synchronized with its owning ViewModel.</summary>
     public MainTileViewModel Watch(
@@ -393,6 +409,7 @@ public sealed class MainTileViewModel : Observable
             if (isOn is not null) IsOn = isOn();
         }
 
+        _sync = Sync;
         Sync();
 
         var watched = propertyNames is { Length: > 0 } ? new HashSet<string>(propertyNames, StringComparer.Ordinal) : null;

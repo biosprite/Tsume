@@ -414,6 +414,12 @@ public sealed class FanViewModel : LayerViewModel
         Notify(nameof(CanReset));
     }
 
+    public void RefreshLanguage()
+    {
+        LayOut();
+        RefreshProfileLabels();
+    }
+
     private void BeginRename()
     {
         if (!ShowsProfiles) return;

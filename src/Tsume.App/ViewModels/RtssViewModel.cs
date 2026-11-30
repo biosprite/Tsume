@@ -153,15 +153,15 @@ public sealed class RtssViewModel : LayerViewModel
 
         AlignmentOptions =
         [
-            new(RtssOverlayAlignment.TopLeft,      Strings.RtssAlignTopLeft,      HorizontalAlignment.Left,   VerticalAlignment.Top,    SelectAlignment),
-            new(RtssOverlayAlignment.TopCenter,    Strings.RtssAlignTopCenter,    HorizontalAlignment.Center, VerticalAlignment.Top,    SelectAlignment),
-            new(RtssOverlayAlignment.TopRight,     Strings.RtssAlignTopRight,     HorizontalAlignment.Right,  VerticalAlignment.Top,    SelectAlignment),
-            new(RtssOverlayAlignment.MiddleLeft,   Strings.RtssAlignMiddleLeft,   HorizontalAlignment.Left,   VerticalAlignment.Center, SelectAlignment),
-            new(RtssOverlayAlignment.Center,       Strings.RtssAlignCenter,       HorizontalAlignment.Center, VerticalAlignment.Center, SelectAlignment),
-            new(RtssOverlayAlignment.MiddleRight,  Strings.RtssAlignMiddleRight,  HorizontalAlignment.Right,  VerticalAlignment.Center, SelectAlignment),
-            new(RtssOverlayAlignment.BottomLeft,   Strings.RtssAlignBottomLeft,   HorizontalAlignment.Left,   VerticalAlignment.Bottom, SelectAlignment),
-            new(RtssOverlayAlignment.BottomCenter, Strings.RtssAlignBottomCenter, HorizontalAlignment.Center, VerticalAlignment.Bottom, SelectAlignment),
-            new(RtssOverlayAlignment.BottomRight,  Strings.RtssAlignBottomRight,  HorizontalAlignment.Right,  VerticalAlignment.Bottom, SelectAlignment),
+            new(RtssOverlayAlignment.TopLeft,      () => Strings.RtssAlignTopLeft,      HorizontalAlignment.Left,   VerticalAlignment.Top,    SelectAlignment),
+            new(RtssOverlayAlignment.TopCenter,    () => Strings.RtssAlignTopCenter,    HorizontalAlignment.Center, VerticalAlignment.Top,    SelectAlignment),
+            new(RtssOverlayAlignment.TopRight,     () => Strings.RtssAlignTopRight,     HorizontalAlignment.Right,  VerticalAlignment.Top,    SelectAlignment),
+            new(RtssOverlayAlignment.MiddleLeft,   () => Strings.RtssAlignMiddleLeft,   HorizontalAlignment.Left,   VerticalAlignment.Center, SelectAlignment),
+            new(RtssOverlayAlignment.Center,       () => Strings.RtssAlignCenter,       HorizontalAlignment.Center, VerticalAlignment.Center, SelectAlignment),
+            new(RtssOverlayAlignment.MiddleRight,  () => Strings.RtssAlignMiddleRight,  HorizontalAlignment.Right,  VerticalAlignment.Center, SelectAlignment),
+            new(RtssOverlayAlignment.BottomLeft,   () => Strings.RtssAlignBottomLeft,   HorizontalAlignment.Left,   VerticalAlignment.Bottom, SelectAlignment),
+            new(RtssOverlayAlignment.BottomCenter, () => Strings.RtssAlignBottomCenter, HorizontalAlignment.Center, VerticalAlignment.Bottom, SelectAlignment),
+            new(RtssOverlayAlignment.BottomRight,  () => Strings.RtssAlignBottomRight,  HorizontalAlignment.Right,  VerticalAlignment.Bottom, SelectAlignment),
         ];
 
         SyncFromService();
@@ -190,7 +190,7 @@ public sealed class RtssViewModel : LayerViewModel
 
     public IReadOnlyList<OverlayAlignmentOption> AlignmentOptions { get; }
 
-    public IReadOnlyList<string> Levels { get; } =
+    public IReadOnlyList<string> Levels =>
     [
         Strings.RtssLevelOff,
         Strings.RtssLevelFps,
@@ -200,7 +200,7 @@ public sealed class RtssViewModel : LayerViewModel
         Strings.RtssLevelFull,
     ];
 
-    public IReadOnlyList<string> FrameCapModes { get; } =
+    public IReadOnlyList<string> FrameCapModes =>
     [
         Strings.ChoiceOff,
         "30",
@@ -209,6 +209,13 @@ public sealed class RtssViewModel : LayerViewModel
         Strings.FrameCapVrr,
         Strings.RtssCapCustom,
     ];
+
+    public void RefreshLanguage()
+    {
+        foreach (var option in AlignmentOptions) option.RefreshLanguage();
+        if (!IsBusy) Status = DefaultStatus();
+        Notify("");
+    }
 
     public IReadOnlySet<int>? DisabledFrameCapModes => _vrrCap > 0 ? null : DisabledVrrCap;
 
@@ -1365,25 +1372,29 @@ public sealed class RtssViewModel : LayerViewModel
 /// <summary>One anchor cell inside the 3×3 screen alignment grid on the RTSS settings page.</summary>
 public sealed class OverlayAlignmentOption : Observable
 {
+    private readonly Func<string> _label;
+
     public OverlayAlignmentOption(
         RtssOverlayAlignment alignment,
-        string label,
+        Func<string> label,
         HorizontalAlignment horizontal,
         VerticalAlignment vertical,
         Action<RtssOverlayAlignment> select)
     {
         Alignment = alignment;
-        Label = label;
+        _label = label;
         Horizontal = horizontal;
         Vertical = vertical;
         Select = new Command(() => select(alignment));
     }
 
     public RtssOverlayAlignment Alignment { get; }
-    public string Label { get; }
+    public string Label => _label();
     public HorizontalAlignment Horizontal { get; }
     public VerticalAlignment Vertical { get; }
     public ICommand Select { get; }
 
     public bool IsSelected { get; set => Set(ref field, value); }
+
+    public void RefreshLanguage() => Notify(nameof(Label));
 }

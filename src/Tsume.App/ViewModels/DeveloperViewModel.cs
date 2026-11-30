@@ -161,4 +161,18 @@ public sealed class DeveloperViewModel : LayerViewModel
         if (!_shareLogs.IsRunning) ShareLogsDetail = Strings.DeveloperShareLogsDetail;
         Notify(nameof(IncludeHardwareInLogs));
     }
+
+    public void RefreshLanguage()
+    {
+        if (!_runQuickSnapshot.IsRunning) QuickSnapshotDetail = Strings.QuickHardwareSnapshotDetail;
+        if (!_runEnvironmentCheck.IsRunning && string.IsNullOrWhiteSpace(EnvironmentSummary))
+            EnvironmentDetail = Strings.CheckEnvironmentDetail;
+        if (!_runningFirmwareCheck && string.IsNullOrWhiteSpace(FirmwareCheckOutput))
+        {
+            FirmwareProbeDetail = Strings.RunFirmwareProbeDetail;
+            WriteCheckDetail = Strings.RunWriteCheckDetail;
+            ModeCheckDetail = Strings.RunModeCheckDetail;
+        }
+        if (!_shareLogs.IsRunning) ShareLogsDetail = Strings.DeveloperShareLogsDetail;
+    }
 }

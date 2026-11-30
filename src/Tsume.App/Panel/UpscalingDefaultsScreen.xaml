@@ -14,15 +14,15 @@
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
-      <TextBlock Style="{StaticResource Text.Title}" Text="{x:Static lang:Strings.Defaults}"
+      <TextBlock Style="{StaticResource Text.Title}" Text="{lang:Loc Defaults}"
                  Margin="16,0,0,0" VerticalAlignment="Center" />
     </DockPanel>
 
     <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
-               Text="{x:Static lang:Strings.DefaultsExplained}" Margin="4,12,0,0" />
+               Text="{lang:Loc DefaultsExplained}" Margin="4,12,0,0" />
 
     <ScrollViewer x:Name="List" Focusable="False"
                   VerticalScrollBarVisibility="Hidden" PanningMode="VerticalOnly">
@@ -30,8 +30,8 @@
         <StackPanel Margin="0,0,0,20">
           <controls:Tile Style="{StaticResource Tile.Switch}" Margin="0" controls:Screen.TakesFocus="True"
                          Glyph="{x:Static theme:Glyphs.Download}"
-                         Label="{x:Static lang:Strings.AutoInstallOptiScaler}"
-                         Detail="{x:Static lang:Strings.AutoInstallOptiScalerDetail}"
+                         Label="{lang:Loc AutoInstallOptiScaler}"
+                         Detail="{lang:Loc AutoInstallOptiScalerDetail}"
                          IsOn="{Binding AutoInstall}"
                          IsEnabled="{Binding CanAct}"
                          Command="{Binding ToggleAutoInstall}" />

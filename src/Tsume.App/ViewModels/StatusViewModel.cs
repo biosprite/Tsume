@@ -61,7 +61,11 @@ public sealed partial class StatusViewModel : Observable, IDisposable
 
         Time = now.ToString(digits, culture);
         Meridiem = twelveHour ? now.ToString("tt", culture) : "";
-        Date = now.ToString(Strings.HeaderDate, culture);
+        var dateCulture = AppLanguage.DateCulture;
+        var formattedDate = now.ToString(Strings.HeaderDate, dateCulture);
+        Date = formattedDate.Length > 0
+            ? char.ToUpper(formattedDate[0], dateCulture) + formattedDate[1..]
+            : formattedDate;
 
         if (Battery.Read() is not { } battery) return;
 

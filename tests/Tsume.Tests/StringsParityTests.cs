@@ -14,6 +14,12 @@ public sealed partial class StringsParityTests
     [GeneratedRegex(@"Find\(\""([A-Za-z0-9_]+)\""\)")]
     private static partial Regex ExplicitFindKeyRegex();
 
+    [GeneratedRegex(@"\{lang:Loc\s+([A-Za-z0-9_]+)\}")]
+    private static partial Regex XamlLocKeyRegex();
+
+    [GeneratedRegex(@"\{x:Static\s+lang:Strings\.")]
+    private static partial Regex StaticXamlStringsRegex();
+
     private static string FindRepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
@@ -135,6 +141,124 @@ public sealed partial class StringsParityTests
         Assert.True(missingInResx.Count == 0, "Missing in Strings.resx:\n" + string.Join('\n', missingInResx));
         Assert.True(placeholderMismatches.Count == 0, "Placeholder mismatches:\n" + string.Join('\n', placeholderMismatches));
         Assert.True(orphanedInResx.Count == 0, "Orphaned keys in Strings.resx:\n" + string.Join('\n', orphanedInResx));
+    }
+
+    [Fact]
+    public void SatelliteResxFiles_HaveFullKeyAndPlaceholderParityWithEnglish()
+    {
+        var root = FindRepoRoot();
+        var langDir = Path.Combine(root, "src", "Tsume.App", "Language");
+        var baseResx = LoadResxEntries(Path.Combine(langDir, "Strings.resx"), out var baseDuplicates);
+        Assert.Empty(baseDuplicates);
+
+        var satellites = Directory.GetFiles(langDir, "Strings.*.resx");
+        Assert.Contains(satellites, path => Path.GetFileName(path).Equals("Strings.es.resx", StringComparison.OrdinalIgnoreCase));
+
+        foreach (var satellitePath in satellites)
+        {
+            var fileName = Path.GetFileName(satellitePath);
+            var entries = LoadResxEntries(satellitePath, out var duplicates);
+            Assert.True(duplicates.Count == 0, $"{fileName} has duplicate keys:\n" + string.Join('\n', duplicates));
+
+            var missing = baseResx.Keys.Except(entries.Keys, StringComparer.Ordinal).OrderBy(k => k, StringComparer.Ordinal).ToList();
+            var extra = entries.Keys.Except(baseResx.Keys, StringComparer.Ordinal).OrderBy(k => k, StringComparer.Ordinal).ToList();
+            var blank = entries.Where(kv => string.IsNullOrWhiteSpace(kv.Value)).Select(kv => kv.Key).ToList();
+            var placeholderDiffs = new List<string>();
+
+            foreach (var (key, baseValue) in baseResx)
+            {
+                if (!entries.TryGetValue(key, out var translatedValue)) continue;
+                var expected = DistinctPlaceholderIndices(baseValue);
+                var actual = DistinctPlaceholderIndices(translatedValue);
+                if (!expected.SetEquals(actual))
+                {
+                    placeholderDiffs.Add($"{key}: base '{baseValue}' vs {fileName} '{translatedValue}'");
+                }
+            }
+
+            Assert.True(missing.Count == 0, $"{fileName} is missing keys:\n" + string.Join('\n', missing));
+            Assert.True(extra.Count == 0, $"{fileName} has extra keys:\n" + string.Join('\n', extra));
+            Assert.True(blank.Count == 0, $"{fileName} has empty values:\n" + string.Join('\n', blank));
+            Assert.True(placeholderDiffs.Count == 0, $"{fileName} placeholder mismatches:\n" + string.Join('\n', placeholderDiffs));
+        }
+    }
+
+    [Fact]
+    public void XamlFiles_UseValidLiveLocKeysAndNoStaticStrings()
+    {
+        var root = FindRepoRoot();
+        var appDir = Path.Combine(root, "src", "Tsume.App");
+        var resx = LoadResxEntries(Path.Combine(appDir, "Language", "Strings.resx"), out _);
+
+        var unknownKeys = new List<string>();
+        var staticUsages = new List<string>();
+
+        foreach (var xamlPath in Directory.EnumerateFiles(appDir, "*.xaml", SearchOption.AllDirectories))
+        {
+            var text = File.ReadAllText(xamlPath);
+            var relative = Path.GetRelativePath(appDir, xamlPath);
+
+            foreach (Match match in XamlLocKeyRegex().Matches(text))
+            {
+                var key = match.Groups[1].Value;
+                if (!resx.TryGetValue(key, out var value))
+                    unknownKeys.Add($"{relative}: unknown key '{key}'");
+                else if (DistinctPlaceholderIndices(value).Count > 0)
+                    unknownKeys.Add($"{relative}: key '{key}' has placeholders and cannot be bound directly");
+            }
+
+            if (StaticXamlStringsRegex().IsMatch(text))
+                staticUsages.Add(relative);
+        }
+
+        Assert.True(unknownKeys.Count == 0, "Invalid {lang:Loc} keys:\n" + string.Join('\n', unknownKeys));
+        Assert.True(staticUsages.Count == 0, "XAML files still using static {x:Static lang:Strings.*}:\n" + string.Join('\n', staticUsages));
+    }
+
+    [Fact]
+    public void AppLanguage_SwitchesLiveBetweenEnglishAndSpanish()
+    {
+        Assert.Null(AppLanguage.Normalize(null));
+        Assert.Null(AppLanguage.Normalize(""));
+        Assert.Null(AppLanguage.Normalize("zz"));
+        Assert.Equal("en", AppLanguage.Normalize("en"));
+        Assert.Equal("en", AppLanguage.Normalize("en-US"));
+        Assert.Equal("es", AppLanguage.Normalize("es"));
+        Assert.Equal("es", AppLanguage.Normalize("es-MX"));
+
+        var locNotified = 0;
+        var appChanged = 0;
+        void OnLocChanged(object? s, System.ComponentModel.PropertyChangedEventArgs e) => locNotified++;
+        void OnAppChanged() => appChanged++;
+
+        LocSource.Instance.PropertyChanged += OnLocChanged;
+        AppLanguage.Changed += OnAppChanged;
+        try
+        {
+            AppLanguage.Apply("es");
+            Assert.Equal("es", AppLanguage.CurrentCode);
+            Assert.Equal("Ajustes", Strings.Settings);
+            Assert.Equal("Idioma de la app", Strings.AppLanguage);
+            Assert.Equal("OptiScaler", Strings.OptiScaler);
+            Assert.Equal("Ajustes", LocSource.Instance["Settings"]);
+            Assert.Contains("DLSS", Strings.SpoofNvidiaDetail, StringComparison.Ordinal);
+            Assert.Contains(" A ", Strings.FanEditPrompt, StringComparison.Ordinal);
+
+            AppLanguage.Apply("en");
+            Assert.Equal("en", AppLanguage.CurrentCode);
+            Assert.Equal("Settings", Strings.Settings);
+            Assert.Equal("App Language", Strings.AppLanguage);
+            Assert.Equal("Settings", LocSource.Instance["Settings"]);
+
+            Assert.True(locNotified >= 2);
+            Assert.True(appChanged >= 2);
+        }
+        finally
+        {
+            LocSource.Instance.PropertyChanged -= OnLocChanged;
+            AppLanguage.Changed -= OnAppChanged;
+            AppLanguage.Apply(null);
+        }
     }
 
     private static HashSet<int> DistinctPlaceholderIndices(string text)

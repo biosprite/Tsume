@@ -132,6 +132,9 @@ public sealed class SavedState
     /// <summary>Tsume's own colours, chosen on the customization page. Null: the default scheme.</summary>
     public Theme.ColourScheme? Colours { get; set; }
 
+    /// <summary>Preferred app display language ("en", "es", …). Null follows Windows' display language.</summary>
+    public string? Language { get; set; }
+
     /// <summary>True to slide the panel in from the right edge of the screen instead of the left.</summary>
     public bool OpenOnRight { get; set; }
 

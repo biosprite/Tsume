@@ -84,6 +84,20 @@ public sealed class UpscalingBrowseViewModel : LayerViewModel
         IsFolderMode = false;
     }
 
+    public void RefreshLanguage()
+    {
+        Notify(nameof(Title));
+        Notify(nameof(Location));
+        Notify(nameof(FolderActionLabel));
+        if (IsOpen)
+        {
+            RefreshSavedFolders();
+            Status = !IsFolderMode ? Strings.BrowseHint
+                : _folder.Length > 0 && _hub.List.HasFolder(_folder) ? Strings.BrowseFolderSavedHint
+                : Strings.BrowseFolderHint;
+        }
+    }
+
     /// <summary>Controller B / Escape steps up one folder until This PC, then closes the browser.</summary>
     public override bool GoBack()
     {

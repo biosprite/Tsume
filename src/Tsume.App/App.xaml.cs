@@ -120,8 +120,10 @@ public partial class App
             catch (Exception error) when (error is System.Security.SecurityException or UnauthorizedAccessException or IOException) { }
 
             // Offers to take OptiScaler out of the games; the uninstaller waits until this copy exits.
-            // Colours first: a window made before them would fix the accent in place.
-            Theme.Colours.Apply(SavedState.Load().Colours ?? Theme.ColourScheme.Default);
+            // Language and colours first: a window made before them would fix them in place.
+            var uninstallState = SavedState.Load();
+            Language.AppLanguage.Apply(uninstallState.Language);
+            Theme.Colours.Apply(uninstallState.Colours ?? Theme.ColourScheme.Default);
 
             var asking = new UninstallWindow();
             if (!asking.IsNeeded)
@@ -171,8 +173,11 @@ public partial class App
         SystemEvents.PowerModeChanged += OnPowerModeChanged;
         SystemEvents.SessionSwitch += OnSessionSwitch;
 
+        var state = SavedState.Load();
+        Language.AppLanguage.Apply(state.Language);
+
         var panel = _panel = new PanelViewModel(
-            SavedState.Load(),
+            state,
             dismiss: () => _window!.CloseAsync(),
             quit: Shutdown,
             padIsolation: _padIsolation);

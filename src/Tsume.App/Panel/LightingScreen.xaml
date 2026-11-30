@@ -14,10 +14,10 @@
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
-      <TextBlock Style="{StaticResource Text.Title}" Text="{x:Static lang:Strings.Lighting}"
+      <TextBlock Style="{StaticResource Text.Title}" Text="{lang:Loc Lighting}"
                  Margin="16,0,0,0" VerticalAlignment="Center" />
     </DockPanel>
 
@@ -29,16 +29,16 @@
       <StackPanel>
 
         <!-- Effect and speed are shared by both groups of lights. -->
-        <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.EffectHeading}" />
+        <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc EffectHeading}" />
 
         <controls:SegmentedControl controls:Screen.TakesFocus="True"
-                                   AutomationProperties.Name="{x:Static lang:Strings.EffectHeading}"
+                                   AutomationProperties.Name="{lang:Loc EffectHeading}"
                                    Segments="{Binding Effects}" SelectedIndex="{Binding EffectIndex}" />
 
         <controls:Reveal IsOpen="{Binding IsAnimated}">
           <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Speed}"
-                                Label="{x:Static lang:Strings.LightSpeed}"
-                                AutomationProperties.Name="{x:Static lang:Strings.LightSpeed}"
+                                Label="{lang:Loc LightSpeed}"
+                                AutomationProperties.Name="{lang:Loc LightSpeed}"
                                 Minimum="{x:Static vm:LightingViewModel.MinSpeed}"
                                 Maximum="{x:Static vm:LightingViewModel.MaxSpeed}"
                                 LargeChange="1"
@@ -50,21 +50,21 @@
         <controls:Reveal IsOpen="{Binding IsLit}">
           <StackPanel>
 
-            <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.SticksHeading}"
+            <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc SticksHeading}"
                        Margin="4,24,0,10" />
 
             <controls:Tile Style="{StaticResource Tile.Switch}" Margin="0"
                            Glyph="{x:Static theme:Glyphs.Sticks}"
-                           Label="{x:Static lang:Strings.StickLights}"
-                           Detail="{x:Static lang:Strings.StickLightsDetail}"
+                           Label="{lang:Loc StickLights}"
+                           Detail="{lang:Loc StickLightsDetail}"
                            IsOn="{Binding SticksLit}"
                            Command="{Binding ToggleSticksLit}" />
 
             <controls:Reveal IsOpen="{Binding SticksLit}">
               <StackPanel>
                 <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Brightness}"
-                                      Label="{x:Static lang:Strings.LightBrightness}" Unit="%"
-                                      AutomationProperties.Name="{x:Static lang:Strings.StickBrightness}"
+                                      Label="{lang:Loc LightBrightness}" Unit="%"
+                                      AutomationProperties.Name="{lang:Loc StickBrightness}"
                                       Minimum="{x:Static vm:LightingViewModel.MinBrightness}"
                                       Maximum="100" LargeChange="1"
                                       Value="{Binding StickBrightness}"
@@ -75,8 +75,8 @@
                     <controls:Reveal IsOpen="{Binding SupportsPerStickColour}">
                       <controls:Tile Style="{StaticResource Tile.Switch}" Margin="0,8,0,0"
                                      Glyph="{x:Static theme:Glyphs.Link}"
-                                     Label="{x:Static lang:Strings.SameOnBothSticks}"
-                                     Detail="{x:Static lang:Strings.SameOnBothSticksDetail}"
+                                     Label="{lang:Loc SameOnBothSticks}"
+                                     Detail="{lang:Loc SameOnBothSticksDetail}"
                                      IsOn="{Binding SameOnBoth}"
                                      Command="{Binding ToggleSameOnBoth}" />
                     </controls:Reveal>
@@ -86,8 +86,8 @@
                                            Colours="{Binding Colours}" SelectedColour="{Binding LeftColour}" />
 
                     <controls:Reveal IsOpen="{Binding ShowsRightPicker}">
-                      <controls:SwatchPicker Label="{x:Static lang:Strings.RightStick}" Margin="0,8,0,0"
-                                             AutomationProperties.Name="{x:Static lang:Strings.RightStick}"
+                      <controls:SwatchPicker Label="{lang:Loc RightStick}" Margin="0,8,0,0"
+                                             AutomationProperties.Name="{lang:Loc RightStick}"
                                              Colours="{Binding Colours}" SelectedColour="{Binding RightColour}" />
                     </controls:Reveal>
                   </StackPanel>
@@ -110,8 +110,8 @@
                 <controls:Reveal IsOpen="{Binding ButtonsLit}">
                   <StackPanel>
                     <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Brightness}"
-                                          Label="{x:Static lang:Strings.LightBrightness}" Unit="%"
-                                          AutomationProperties.Name="{x:Static lang:Strings.ButtonBrightness}"
+                                          Label="{lang:Loc LightBrightness}" Unit="%"
+                                          AutomationProperties.Name="{lang:Loc ButtonBrightness}"
                                           Minimum="{x:Static vm:LightingViewModel.MinBrightness}"
                                           Maximum="100" LargeChange="1"
                                           Value="{Binding ButtonBrightness}"
@@ -121,7 +121,7 @@
                     <controls:Reveal IsOpen="{Binding ShowsButtonsSteady}">
                       <controls:Tile Style="{StaticResource Tile.Switch}" Margin="0,8,0,0"
                                      Glyph="{x:Static theme:Glyphs.Steady}"
-                                     Label="{x:Static lang:Strings.ButtonsSteady}"
+                                     Label="{lang:Loc ButtonsSteady}"
                                      Detail="{Binding SecondaryZoneSteadyDetail}"
                                      IsOn="{Binding ButtonsSteady}"
                                      Command="{Binding ToggleButtonsSteady}" />

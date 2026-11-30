@@ -13,12 +13,12 @@
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
       <controls:Tile DockPanel.Dock="Right" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Up}"
-                     AutomationProperties.Name="{x:Static lang:Strings.BrowseUp}"
+                     AutomationProperties.Name="{lang:Loc BrowseUp}"
                      Visibility="{Binding UpShown}"
                      Command="{Binding Up}" />
 
@@ -45,7 +45,7 @@
       <StackPanel controls:Screen.TakesFocus="True">
 
         <StackPanel Visibility="{Binding SavedFoldersShown}" Margin="0,0,0,14">
-          <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.SavedFoldersHeading}" />
+          <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc SavedFoldersHeading}" />
 
           <ItemsControl ItemsSource="{Binding SavedFolders}" Focusable="False">
             <ItemsControl.ItemTemplate>
@@ -65,15 +65,15 @@
                   <controls:Tile Grid.Column="1" Style="{StaticResource Tile.Icon}"
                                  Width="46" Height="46" Margin="8,0,0,0"
                                  Glyph="{x:Static theme:Glyphs.Remove}"
-                                 ToolTip="{x:Static lang:Strings.RemoveFolder}"
-                                 AutomationProperties.Name="{x:Static lang:Strings.RemoveFolder}"
+                                 ToolTip="{lang:Loc RemoveFolder}"
+                                 AutomationProperties.Name="{lang:Loc RemoveFolder}"
                                  Command="{Binding Remove}" />
                 </Grid>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
 
-          <TextBlock Style="{StaticResource Text.Heading}" Text="{x:Static lang:Strings.DrivesHeading}"
+          <TextBlock Style="{StaticResource Text.Heading}" Text="{lang:Loc DrivesHeading}"
                      Margin="4,8,0,10" />
         </StackPanel>
 
@@ -88,7 +88,7 @@
         </ItemsControl>
 
         <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"
-                   Text="{x:Static lang:Strings.NoSubfolders}" Visibility="{Binding EmptyFolderNoteShown}"
+                   Text="{lang:Loc NoSubfolders}" Visibility="{Binding EmptyFolderNoteShown}"
                    Margin="4,4,4,0" />
 
       </StackPanel>

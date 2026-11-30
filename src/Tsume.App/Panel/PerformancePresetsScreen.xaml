@@ -21,14 +21,14 @@
         </DockPanel>
 
         <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Sustained}"
-                              Label="{x:Static lang:Strings.Sustained}" Unit=" W"
+                              Label="{lang:Loc Sustained}" Unit=" W"
                               AutomationProperties.Name="{Binding SustainedName}"
                               Minimum="{Binding MinWatts}" Maximum="{Binding MaxSustainedWatts}"
                               LargeChange="1"
                               Value="{Binding Sustained}" />
 
         <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Boost}"
-                              Label="{x:Static lang:Strings.Boost}" Unit=" W"
+                              Label="{lang:Loc Boost}" Unit=" W"
                               AutomationProperties.Name="{Binding BoostName}"
                               Minimum="{Binding MinBoostWatts}" Maximum="{Binding MaxBoostWatts}"
                               LargeChange="1"
@@ -36,7 +36,7 @@
                               Margin="0,8,0,0" />
 
         <controls:LevelSlider Glyph="{x:Static theme:Glyphs.Boost}"
-                              Label="{x:Static lang:Strings.FastBoost}" Unit=" W"
+                              Label="{lang:Loc FastBoost}" Unit=" W"
                               AutomationProperties.Name="{Binding FastBoostName}"
                               Minimum="{Binding MinFastBoostWatts}" Maximum="{Binding MaxFastBoostWatts}"
                               LargeChange="1"
@@ -52,34 +52,34 @@
     <DockPanel DockPanel.Dock="Top" Height="46" Margin="0,0,0,20">
       <controls:Tile DockPanel.Dock="Left" Style="{StaticResource Tile.Icon}"
                      Glyph="{x:Static theme:Glyphs.Back}"
-                     AutomationProperties.Name="{x:Static lang:Strings.Back}"
+                     AutomationProperties.Name="{lang:Loc Back}"
                      Command="{Binding Close}" />
 
       <WrapPanel VerticalAlignment="Center" Margin="14,0,0,0" MaxHeight="46">
         <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{x:Static lang:Strings.Settings}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc Settings}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
-        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{x:Static lang:Strings.PerformancePresets}" />
+        <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{lang:Loc PerformancePresets}" />
       </WrapPanel>
     </DockPanel>
 
     <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Text.Caption}" TextWrapping="Wrap"
-               Text="{x:Static lang:Strings.PerformancePresetsSaved}" Margin="4,12,0,0" />
+               Text="{lang:Loc PerformancePresetsSaved}" Margin="4,12,0,0" />
 
     <ScrollViewer x:Name="List" Focusable="False"
                   VerticalScrollBarVisibility="Hidden" PanningMode="VerticalOnly">
       <StackPanel>
 
         <!-- Plugged in / On battery headings appear only on a machine whose limits differ on battery. -->
-        <TextBlock Style="{StaticResource Text.Body}" Text="{x:Static lang:Strings.PresetsPluggedIn}"
+        <TextBlock Style="{StaticResource Text.Body}" Text="{lang:Loc PresetsPluggedIn}"
                    Visibility="{Binding BatterySection}" Margin="4,0,0,14" />
 
         <ItemsControl ItemsSource="{Binding Presets}" Focusable="False"
                       controls:Screen.TakesFocus="True"
                       ItemTemplate="{StaticResource PresetTemplate}" />
 
-        <TextBlock Style="{StaticResource Text.Body}" Text="{x:Static lang:Strings.PresetsOnBattery}"
+        <TextBlock Style="{StaticResource Text.Body}" Text="{lang:Loc PresetsOnBattery}"
                    Visibility="{Binding BatterySection}" Margin="4,8,0,14" />
 
         <ItemsControl ItemsSource="{Binding BatteryPresets}" Focusable="False"
@@ -87,7 +87,7 @@
 
         <controls:Tile Style="{StaticResource Tile.Row}" Margin="0"
                        Glyph="{x:Static theme:Glyphs.Update}"
-                       Label="{x:Static lang:Strings.PresetsReset}"
+                       Label="{lang:Loc PresetsReset}"
                        Command="{Binding Reset}" />
 
       </StackPanel>
