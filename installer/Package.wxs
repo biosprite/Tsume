@@ -5,7 +5,8 @@
   Deliberately little else (no scheduled tasks or drivers, one custom action): plain table entries keep security software calm.
 -->
 
-<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
 
   <!-- UpgradeCode is Tsume's permanent identity to Windows Installer. Never change it. -->
   <Package Name="Tsume"
@@ -30,6 +31,14 @@
                   Schedule="afterInstallInitialize"
                   DowngradeErrorMessage="A newer version of Tsume is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- Close any running Tsume.exe before replacing or removing files; exit code 0 keeps the old helper's crash watcher from relaunching it. -->
+    <util:CloseApplication Id="CloseTsumePanel"
+                           Target="Tsume.exe"
+                           ElevatedEndSessionMessage="yes"
+                           TerminateProcess="0"
+                           Timeout="2"
+                           RebootPrompt="no" />
 
     <!--
       On a real uninstall (not an upgrade, not a silent one) Tsume asks whether to take OptiScaler out of the games.
@@ -70,6 +79,7 @@
               Condition='REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE' />
       <Custom Action="ResumeAcerSense" After="ResumeMsiCenter"
               Condition='REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE' />
+      <Custom Action="override Wix4CloseApplications_X64" Before="RemoveFiles" Condition="VersionNT &gt; 400" />
     </InstallExecuteSequence>
 
     <StandardDirectory Id="ProgramFiles64Folder">

@@ -26,6 +26,7 @@ public sealed class HelperService : ServiceBase
     }
 
     private readonly Lock _taskGate = new();
+    private readonly Lock _powerWatchGate = new();
     private readonly HashSet<Task> _backgroundTasks = [];
     private CancellationTokenSource? _stop;
     private CancellationToken _stopToken = CancellationToken.None;
@@ -34,7 +35,8 @@ public sealed class HelperService : ServiceBase
     private nint _screenWatch;
     private nint _powerSettingWatch;
     private DeviceNotifyCallbackRoutine? _displayCallback;
-    private bool _usingPowerSettingCallback;
+    private volatile bool _usingPowerSettingCallback;
+    private bool _powerWatchStopping;
 
     public HelperService()
     {
@@ -55,36 +57,101 @@ public sealed class HelperService : ServiceBase
             _stop = cts;
             _stopToken = stop;
         }
+        lock (_powerWatchGate)
+        {
+            _powerWatchStopping = false;
+        }
 
         PanelStarter.SetServiceStop(stop);
         _serving = Task.Run(() => ServeAsync(stop));
 
-        // Modern standby: the machine idles with the screen off and Windows sends no wake message,
-        // so the screen coming back on stands in for one. Prefer PowerSettingRegisterNotification with
-        // DEVICE_NOTIFY_CALLBACK so we receive the actual display state (Off/On/Dimmed) instead of
-        // ServiceBase.OnPowerEvent's ambiguous PBT_POWERSETTINGCHANGE notification.
-        var screenState = ScreenState;
-        _displayCallback = OnPowerSettingCallback;
-        var subscribe = new DeviceNotifySubscribeParameters
-        {
-            Callback = Marshal.GetFunctionPointerForDelegate(_displayCallback),
-            Context = 0,
-        };
-        if (PowerSettingRegisterNotification(in screenState, DeviceNotifyCallback, ref subscribe, out _powerSettingWatch) == 0
-            && _powerSettingWatch != 0)
-        {
-            _usingPowerSettingCallback = true;
-        }
-        else
-        {
-            _displayCallback = null;
-            _powerSettingWatch = 0;
-            _usingPowerSettingCallback = false;
-            _screenWatch = RegisterPowerSettingNotification(ServiceHandle, ref screenState, ToAService);
-        }
+        // Register off OnStart so Power Manager cannot delay SERVICE_RUNNING.
+        var serviceHandle = ServiceHandle;
+        RunBackground(s => RegisterDisplayPowerWatch(serviceHandle, s));
 
         // Someone may have signed in before the service was listening (a fast boot, or an update of Tsume).
         RunBackground(s => PanelStarter.StartFor(PanelStarter.ScreenSession, "start-up", s));
+    }
+
+    /// <summary>Watches display state for Modern Standby wakes, preferring the callback API for exact Off/On states.</summary>
+    private void RegisterDisplayPowerWatch(nint serviceHandle, CancellationToken stop)
+    {
+        if (stop.IsCancellationRequested) return;
+
+        var screenState = ScreenState;
+        DeviceNotifyCallbackRoutine callback = OnPowerSettingCallback;
+        var subscribe = new DeviceNotifySubscribeParameters
+        {
+            Callback = Marshal.GetFunctionPointerForDelegate(callback),
+            Context = 0,
+        };
+
+        nint powerWatch = 0;
+        uint registerStatus = 0;
+        try
+        {
+            registerStatus = PowerSettingRegisterNotification(in screenState, DeviceNotifyCallback, ref subscribe, out powerWatch);
+        }
+        catch (Exception error)
+        {
+            Log.Write($"PowerSettingRegisterNotification failed: {error.Message}");
+            powerWatch = 0;
+            registerStatus = uint.MaxValue;
+        }
+
+        if (registerStatus == 0 && powerWatch != 0)
+        {
+            var shouldUnregister = false;
+            lock (_powerWatchGate)
+            {
+                if (_powerWatchStopping || stop.IsCancellationRequested)
+                {
+                    shouldUnregister = true;
+                }
+                else
+                {
+                    _displayCallback = callback;
+                    _powerSettingWatch = powerWatch;
+                    _usingPowerSettingCallback = true;
+                }
+            }
+
+            if (shouldUnregister)
+            {
+                _ = PowerSettingUnregisterNotification(powerWatch);
+                GC.KeepAlive(callback);
+            }
+            return;
+        }
+
+        if (registerStatus != uint.MaxValue)
+            Log.Write($"PowerSettingRegisterNotification returned {registerStatus}; falling back to RegisterPowerSettingNotification.");
+
+        if (serviceHandle == 0 || stop.IsCancellationRequested) return;
+
+        nint screenWatch = 0;
+        try
+        {
+            screenWatch = RegisterPowerSettingNotification(serviceHandle, ref screenState, ToAService);
+        }
+        catch (Exception error)
+        {
+            Log.Write($"RegisterPowerSettingNotification failed: {error.Message}");
+        }
+
+        if (screenWatch == 0) return;
+
+        var unregisterLegacy = false;
+        lock (_powerWatchGate)
+        {
+            if (_powerWatchStopping || stop.IsCancellationRequested)
+                unregisterLegacy = true;
+            else
+                _screenWatch = screenWatch;
+        }
+
+        if (unregisterLegacy)
+            _ = UnregisterPowerSettingNotification(screenWatch);
     }
 
     /// <summary>Starts the panel as someone signs in or unlocks, ahead of Windows' own start-up apps.</summary>
@@ -399,16 +466,31 @@ public sealed class HelperService : ServiceBase
 
     private void StopServing()
     {
-        if (_powerSettingWatch != 0)
+        nint powerWatch;
+        nint screenWatch;
+        DeviceNotifyCallbackRoutine? callback;
+        lock (_powerWatchGate)
         {
-            _ = PowerSettingUnregisterNotification(_powerSettingWatch);
+            _powerWatchStopping = true;
+            powerWatch = _powerSettingWatch;
             _powerSettingWatch = 0;
+            screenWatch = _screenWatch;
+            _screenWatch = 0;
+            callback = _displayCallback;
+            _usingPowerSettingCallback = false;
         }
-        _usingPowerSettingCallback = false;
-        _displayCallback = null;
 
-        if (_screenWatch != 0) UnregisterPowerSettingNotification(_screenWatch);
-        _screenWatch = 0;
+        if (powerWatch != 0)
+            _ = PowerSettingUnregisterNotification(powerWatch);
+        GC.KeepAlive(callback);
+
+        lock (_powerWatchGate)
+        {
+            _displayCallback = null;
+        }
+
+        if (screenWatch != 0)
+            _ = UnregisterPowerSettingNotification(screenWatch);
 
         CancellationTokenSource? cts;
         List<Task> tasks;
