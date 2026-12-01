@@ -217,18 +217,18 @@
 
         <!-- Contextual update actions -->
         <StackPanel Margin="-4,0,-4,8">
-          <controls:Tile Style="{StaticResource Tile.Row}" Height="44"
+          <controls:Tile x:Name="CheckButton" Style="{StaticResource Tile.Row}" Height="44"
                          Glyph="{x:Static theme:Glyphs.Update}" Label="{lang:Loc CheckForUpdates}"
                          Visibility="{Binding CheckButtonVisibility}"
                          Command="{Binding CheckForUpdates}" />
 
-          <controls:Tile Style="{StaticResource Tile.Row}" Height="44"
+          <controls:Tile x:Name="CancelCheckButton" Style="{StaticResource Tile.Row}" Height="44"
                          Glyph="{x:Static theme:Glyphs.Quit}" Label="{lang:Loc Cancel}"
                          Visibility="{Binding CancelCheckVisibility}"
                          Command="{Binding CancelUpdate}" />
 
           <UniformGrid Columns="2" Visibility="{Binding DownloadButtonsVisibility}">
-            <controls:Tile Style="{StaticResource Tile.Row}" Height="44"
+            <controls:Tile x:Name="DownloadButton" Style="{StaticResource Tile.Row}" Height="44"
                            IsOn="True"
                            Glyph="{x:Static theme:Glyphs.Download}" Label="{lang:Loc DownloadUpdate}"
                            Command="{Binding DownloadUpdate}" />
@@ -237,13 +237,13 @@
                            Command="{Binding OpenReleasePage}" />
           </UniformGrid>
 
-          <controls:Tile Style="{StaticResource Tile.Row}" Height="44"
+          <controls:Tile x:Name="CancelDownloadButton" Style="{StaticResource Tile.Row}" Height="44"
                          Glyph="{x:Static theme:Glyphs.Quit}" Label="{lang:Loc CancelDownload}"
                          Visibility="{Binding CancelDownloadVisibility}"
                          Command="{Binding CancelUpdate}" />
 
           <UniformGrid Columns="2" Visibility="{Binding InstallButtonsVisibility}">
-            <controls:Tile Style="{StaticResource Tile.Row}" Height="44"
+            <controls:Tile x:Name="InstallButton" Style="{StaticResource Tile.Row}" Height="44"
                            IsOn="True"
                            Glyph="{x:Static theme:Glyphs.Startup}" Label="{lang:Loc InstallUpdate}"
                            Command="{Binding InstallUpdate}" />

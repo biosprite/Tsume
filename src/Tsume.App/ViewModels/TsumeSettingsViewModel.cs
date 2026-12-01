@@ -49,7 +49,7 @@ public sealed class TsumeSettingsViewModel : LayerViewModel, IDisposable
         ToggleAutoCheck = new Command(() => AutoCheckForUpdates = !AutoCheckForUpdates);
         CheckForUpdates = new Command(() => _ = _updater.CheckAsync(manual: true));
         DownloadUpdate = new Command(() => _ = _updater.DownloadAsync());
-        InstallUpdate = new Command(() => _ = _updater.InstallAsync(beforeLaunch: _dismiss));
+        InstallUpdate = new Command(() => _ = _updater.InstallAsync(beforeLaunch: DismissOnUiThreadAsync));
         CancelUpdate = new Command(() => _updater.CancelActive());
         OpenReleasePage = new AsyncCommand(OpenReleasePageAsync);
 
@@ -296,6 +296,14 @@ public sealed class TsumeSettingsViewModel : LayerViewModel, IDisposable
 
         Notify("");
         if (phaseChanged) Settled?.Invoke();
+    }
+
+    private Task DismissOnUiThreadAsync()
+    {
+        if (_dispatcher is { } dispatcher && !dispatcher.CheckAccess())
+            return dispatcher.InvokeAsync(_dismiss).Task.Unwrap();
+
+        return _dismiss();
     }
 
     private async Task OpenReleasePageAsync()

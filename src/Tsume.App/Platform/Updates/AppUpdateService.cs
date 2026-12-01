@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
+using Tsume.Core.Diagnostics;
 
 namespace Tsume.App.Platform.Updates;
 
@@ -18,6 +19,8 @@ public sealed class AppUpdateService : IDisposable
     public static readonly TimeSpan ManualCheckCooldown = TimeSpan.FromSeconds(30);
     public static readonly TimeSpan ManualFailureCooldown = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan ProgressEmitInterval = TimeSpan.FromMilliseconds(100);
+
+    private static readonly Journal Errors = new("errors");
 
     private readonly HttpClient _http;
     private readonly bool _ownsHttp;
@@ -751,6 +754,7 @@ public sealed class AppUpdateService : IDisposable
         }
         catch (Exception error)
         {
+            Errors.Write($"App update install failed: {error}");
             AppUpdateSnapshot updated;
             lock (_gate)
             {
@@ -780,15 +784,17 @@ public sealed class AppUpdateService : IDisposable
     }
 
     /// <summary>
-    /// Starts Windows Installer elevated with <c>/passive /norestart</c>. During an in-place upgrade,
+    /// Starts Windows Installer elevated with <c>/passive /norestart</c> from a dedicated STA thread (required by
+    /// <c>ShellExecuteEx</c> for UAC elevation without blocking the UI thread). During an in-place upgrade,
     /// <c>Package.wxs</c> closes the running <c>Tsume.exe</c> cleanly before replacing files and restarts <c>TsumeHelper</c>.
     /// </summary>
     private static async Task<InstallOutcome> LaunchMsiInstallerAsync(string msiPath, CancellationToken cancel)
     {
         var msiexec = Path.Combine(Environment.SystemDirectory, "msiexec.exe");
+        var logPath = Path.Combine(Path.GetDirectoryName(msiPath)!, "install.log");
         var start = new ProcessStartInfo(msiexec)
         {
-            Arguments = $"/i \"{msiPath}\" /passive /norestart",
+            Arguments = $"/i \"{msiPath}\" /passive /norestart /l*v \"{logPath}\"",
             UseShellExecute = true,
             Verb = "runas",
         };
@@ -796,7 +802,7 @@ public sealed class AppUpdateService : IDisposable
         Process? process;
         try
         {
-            process = Process.Start(start);
+            process = await StartElevatedOnStaAsync(start).ConfigureAwait(false);
         }
         catch (Win32Exception error) when (error.NativeErrorCode == 1223)
         {
@@ -805,6 +811,7 @@ public sealed class AppUpdateService : IDisposable
         }
         catch (Win32Exception error)
         {
+            Errors.Write($"Launching msiexec failed (Win32 {error.NativeErrorCode}): {error.Message}");
             return new InstallOutcome(InstallOutcomeKind.Failed, error.NativeErrorCode, error.Message);
         }
 
@@ -814,6 +821,9 @@ public sealed class AppUpdateService : IDisposable
         using (process)
         {
             await process.WaitForExitAsync(cancel).ConfigureAwait(false);
+            if (process.ExitCode is not (0 or 3010 or 1602))
+                Errors.Write($"msiexec exited with code {process.ExitCode}; log at {logPath}");
+
             return process.ExitCode switch
             {
                 0 or 3010 => new InstallOutcome(InstallOutcomeKind.Succeeded, process.ExitCode),
@@ -822,6 +832,23 @@ public sealed class AppUpdateService : IDisposable
                 _ => new InstallOutcome(InstallOutcomeKind.Failed, process.ExitCode),
             };
         }
+    }
+
+    private static Task<Process?> StartElevatedOnStaAsync(ProcessStartInfo startInfo)
+    {
+        var tcs = new TaskCompletionSource<Process?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var thread = new Thread(() =>
+        {
+            try { tcs.SetResult(Process.Start(startInfo)); }
+            catch (Exception error) { tcs.SetException(error); }
+        })
+        {
+            IsBackground = true,
+            Name = "TsumeUpdateShellExecute",
+        };
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        return tcs.Task;
     }
 
     private void RaiseStateChanged(AppUpdateSnapshot snapshot) => StateChanged?.Invoke(snapshot);
