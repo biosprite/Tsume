@@ -73,6 +73,9 @@ public static class ScreenShots
             await Shot("2c-performance-presets");
             panel.Settings.PerformancePresets.IsOpen = false;
 
+            panel.Settings.Tsume.IsOpen = true;
+            await Shot("2a-tsume");
+
             panel.Settings.Customization.IsOpen = true;
             await Shot("2a-customization");
 
@@ -86,6 +89,7 @@ public static class ScreenShots
             }
 
             panel.Settings.Customization.IsOpen = false;
+            panel.Settings.Tsume.IsOpen = false;
 
             panel.Settings.Controls.IsOpen = true;
             await Shot("2e-controls");

@@ -798,4 +798,45 @@
   <data name="HardwareDiscoveryTitle" xml:space="preserve"><value>Donanım Keşfi</value></data>
   <data name="HardwareDiscoverySubtitle" xml:space="preserve"><value>Tsume'ye tam el konsolu desteği eklemek için %100 salt okunur cihaz günlüğü</value></data>
 
+  <!-- Tsume page & Auto-updates -->
+
+  <data name="TsumeSettingsTitle" xml:space="preserve"><value>Tsume</value></data>
+  <data name="TsumeSettingsDetail" xml:space="preserve"><value>Dil, renkler ve güncellemeler</value></data>
+  <data name="AppearanceHeading" xml:space="preserve"><value>GÖRÜNÜM</value></data>
+  <data name="UpdatesHeading" xml:space="preserve"><value>GÜNCELLEMELER</value></data>
+  <data name="AutoCheckUpdates" xml:space="preserve"><value>Otomatik denetle</value></data>
+  <data name="AutoCheckUpdatesDetail" xml:space="preserve"><value>Arka planda GitHub üzerinde yeni sürümleri denetler</value></data>
+  <data name="CheckingForUpdates" xml:space="preserve"><value>Güncellemeler denetleniyor…</value></data>
+  <data name="CheckForUpdates" xml:space="preserve"><value>Güncellemeleri denetle</value></data>
+  <data name="DownloadUpdate" xml:space="preserve"><value>Güncellemeyi indir</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Güncellemeyi yükle</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Sürüm notları</value></data>
+  <data name="UpdateAvailableShort" xml:space="preserve"><value>Güncelleme mevcut: {0}</value></data>
+  <data name="UpdateUpToDateBadge" xml:space="preserve"><value>Güncel</value></data>
+  <data name="UpdateAvailableBadge" xml:space="preserve"><value>Güncelleme mevcut</value></data>
+  <data name="UpdateDownloadingBadge" xml:space="preserve"><value>İndiriliyor</value></data>
+  <data name="UpdateReadyBadge" xml:space="preserve"><value>Yüklemeye hazır</value></data>
+  <data name="UpdateInstallingBadge" xml:space="preserve"><value>Yükleniyor</value></data>
+  <data name="UpdateNeverChecked" xml:space="preserve"><value>Henüz denetlenmedi</value></data>
+  <data name="UpdateLastChecked" xml:space="preserve"><value>Son denetim: {0} {1}</value></data>
+  <data name="UpdateAvailableHeading" xml:space="preserve"><value>GÜNCELLEME MEVCUT</value></data>
+  <data name="UpdateDownloadingHeading" xml:space="preserve"><value>GÜNCELLEME İNDİRİLİYOR</value></data>
+  <data name="UpdateReadyHeading" xml:space="preserve"><value>YÜKLEMEYE HAZIR</value></data>
+  <data name="UpdateInstallingHeading" xml:space="preserve"><value>GÜNCELLEME YÜKLENİYOR</value></data>
+  <data name="UpdateInstallingStatus" xml:space="preserve"><value>Windows Installer başlatılıyor…</value></data>
+  <data name="UpdateDownloadProgress" xml:space="preserve"><value>İndiriliyor… %{0}</value></data>
+  <data name="UpdateDownloadProgressSized" xml:space="preserve"><value>İndiriliyor… %{0} ({1} / {2})</value></data>
+  <data name="UpdateUpToDateStatus" xml:space="preserve"><value>Tsume&apos;nin en güncel sürümünü kullanıyorsunuz.</value></data>
+  <data name="UpdateReadyNote" xml:space="preserve"><value>Doğrulandı ve hazır. Windows güncellemeyi yüklemek için izin isteyecek.</value></data>
+  <data name="UpdateInstallCancelled" xml:space="preserve"><value>Yükleme iptal edildi. Güncelleme hâlâ yüklemeye hazır.</value></data>
+  <data name="UpdateErrorOffline" xml:space="preserve"><value>GitHub&apos;a ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.</value></data>
+  <data name="UpdateErrorRateLimited" xml:space="preserve"><value>GitHub istek sınırına ulaşıldı. Daha sonra tekrar deneyin.</value></data>
+  <data name="UpdateErrorRateLimitedMinutes" xml:space="preserve"><value>GitHub istek sınırına ulaşıldı. {0} dk sonra tekrar deneyin.</value></data>
+  <data name="UpdateErrorServer" xml:space="preserve"><value>GitHub bir sunucu hatası döndürdü. Daha sonra tekrar deneyin.</value></data>
+  <data name="UpdateErrorNoInstaller" xml:space="preserve"><value>En son sürümde henüz doğrulanmış bir yükleyici yok.</value></data>
+  <data name="UpdateErrorVerificationFailed" xml:space="preserve"><value>İndirilen yükleyici doğrulamadan geçemedi ve kaldırıldı. Tekrar deneyin.</value></data>
+  <data name="UpdateErrorDiskFull" xml:space="preserve"><value>Güncellemeyi indirmek için yeterli boş disk alanı yok.</value></data>
+  <data name="UpdateErrorAnotherInstall" xml:space="preserve"><value>Başka bir Windows yüklemesi zaten çalışıyor. Bitmesini bekleyip tekrar deneyin.</value></data>
+  <data name="UpdateErrorInstallFailed" xml:space="preserve"><value>Windows Installer güncellemeyi tamamlayamadı. Tekrar deneyin.</value></data>
+
 </root>

@@ -798,4 +798,45 @@
   <data name="HardwareDiscoveryTitle" xml:space="preserve"><value>Wykrywanie sprzętu</value></data>
   <data name="HardwareDiscoverySubtitle" xml:space="preserve"><value>Logowanie w 100% tylko do odczytu na potrzeby dodania pełnego wsparcia konsoli przenośnej w Tsume</value></data>
 
+  <!-- Tsume page & Auto-updates -->
+
+  <data name="TsumeSettingsTitle" xml:space="preserve"><value>Tsume</value></data>
+  <data name="TsumeSettingsDetail" xml:space="preserve"><value>Język, kolory i aktualizacje</value></data>
+  <data name="AppearanceHeading" xml:space="preserve"><value>WYGLĄD</value></data>
+  <data name="UpdatesHeading" xml:space="preserve"><value>AKTUALIZACJE</value></data>
+  <data name="AutoCheckUpdates" xml:space="preserve"><value>Sprawdzaj automatycznie</value></data>
+  <data name="AutoCheckUpdatesDetail" xml:space="preserve"><value>Sprawdza nowe wydania na GitHub w tle</value></data>
+  <data name="CheckingForUpdates" xml:space="preserve"><value>Sprawdzanie aktualizacji…</value></data>
+  <data name="CheckForUpdates" xml:space="preserve"><value>Sprawdź aktualizacje</value></data>
+  <data name="DownloadUpdate" xml:space="preserve"><value>Pobierz aktualizację</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Zainstaluj aktualizację</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Lista zmian</value></data>
+  <data name="UpdateAvailableShort" xml:space="preserve"><value>Dostępna aktualizacja: {0}</value></data>
+  <data name="UpdateUpToDateBadge" xml:space="preserve"><value>Aktualna</value></data>
+  <data name="UpdateAvailableBadge" xml:space="preserve"><value>Dostępna aktualizacja</value></data>
+  <data name="UpdateDownloadingBadge" xml:space="preserve"><value>Pobieranie</value></data>
+  <data name="UpdateReadyBadge" xml:space="preserve"><value>Gotowa do instalacji</value></data>
+  <data name="UpdateInstallingBadge" xml:space="preserve"><value>Instalowanie</value></data>
+  <data name="UpdateNeverChecked" xml:space="preserve"><value>Jeszcze nie sprawdzono</value></data>
+  <data name="UpdateLastChecked" xml:space="preserve"><value>Ostatnie sprawdzenie: {0} o {1}</value></data>
+  <data name="UpdateAvailableHeading" xml:space="preserve"><value>DOSTĘPNA AKTUALIZACJA</value></data>
+  <data name="UpdateDownloadingHeading" xml:space="preserve"><value>POBIERANIE AKTUALIZACJI</value></data>
+  <data name="UpdateReadyHeading" xml:space="preserve"><value>GOTOWA DO INSTALACJI</value></data>
+  <data name="UpdateInstallingHeading" xml:space="preserve"><value>INSTALOWANIE AKTUALIZACJI</value></data>
+  <data name="UpdateInstallingStatus" xml:space="preserve"><value>Uruchamianie Windows Installer…</value></data>
+  <data name="UpdateDownloadProgress" xml:space="preserve"><value>Pobieranie… {0}%</value></data>
+  <data name="UpdateDownloadProgressSized" xml:space="preserve"><value>Pobieranie… {0}% ({1} / {2})</value></data>
+  <data name="UpdateUpToDateStatus" xml:space="preserve"><value>Masz najnowszą wersję Tsume.</value></data>
+  <data name="UpdateReadyNote" xml:space="preserve"><value>Zweryfikowano i gotowe. Windows poprosi o pozwolenie na instalację aktualizacji.</value></data>
+  <data name="UpdateInstallCancelled" xml:space="preserve"><value>Instalacja została anulowana. Aktualizacja nadal jest gotowa do zainstalowania.</value></data>
+  <data name="UpdateErrorOffline" xml:space="preserve"><value>Nie można połączyć się z GitHub. Sprawdź połączenie z internetem i spróbuj ponownie.</value></data>
+  <data name="UpdateErrorRateLimited" xml:space="preserve"><value>Osiągnięto limit zapytań GitHub. Spróbuj ponownie później.</value></data>
+  <data name="UpdateErrorRateLimitedMinutes" xml:space="preserve"><value>Osiągnięto limit zapytań GitHub. Spróbuj ponownie za {0} min.</value></data>
+  <data name="UpdateErrorServer" xml:space="preserve"><value>GitHub zwrócił błąd serwera. Spróbuj ponownie później.</value></data>
+  <data name="UpdateErrorNoInstaller" xml:space="preserve"><value>Najnowsze wydanie nie zawiera jeszcze zweryfikowanego instalatora.</value></data>
+  <data name="UpdateErrorVerificationFailed" xml:space="preserve"><value>Pobrany instalator nie przeszedł weryfikacji i został usunięty. Spróbuj ponownie.</value></data>
+  <data name="UpdateErrorDiskFull" xml:space="preserve"><value>Za mało wolnego miejsca na dysku, aby pobrać aktualizację.</value></data>
+  <data name="UpdateErrorAnotherInstall" xml:space="preserve"><value>Trwa już inna instalacja Windows. Poczekaj na jej zakończenie i spróbuj ponownie.</value></data>
+  <data name="UpdateErrorInstallFailed" xml:space="preserve"><value>Windows Installer nie mógł ukończyć aktualizacji. Spróbuj ponownie.</value></data>
+
 </root>

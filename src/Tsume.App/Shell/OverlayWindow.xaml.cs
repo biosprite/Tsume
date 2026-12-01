@@ -991,16 +991,19 @@ public partial class OverlayWindow
     private void SyncLayerInteractivity()
     {
         Main.IsEnabled = !_panel.IsCovered;
+        var onTsumeSubpage = _panel.Settings.Customization.IsOpen;
         var onControlsSubpage = _panel.Settings.Controls.MainTilesPage.IsOpen
             || _panel.Settings.Controls.DedicatedActionsPage.IsOpen
             || _panel.Settings.Controls.SystemButtonsPage.IsOpen;
-        var onAPage = _panel.Settings.Customization.IsOpen
+        var onAPage = _panel.Settings.Tsume.IsOpen
+            || onTsumeSubpage
             || _panel.Settings.PerformancePresets.IsOpen
             || _panel.Settings.Fan.IsOpen
             || _panel.Settings.Controls.IsOpen
             || onControlsSubpage
             || _panel.Settings.Developer.IsOpen;
         SettingsScreen.IsEnabled = !onAPage && !_panel.Quit.IsOpen;
+        TsumeScreen.IsEnabled = !onTsumeSubpage;
         ControlsScreen.IsEnabled = !onControlsSubpage;
         UpscalingScreen.IsEnabled = !_panel.Upscaling.HasPageOpen && !_panel.Upscaling.RestoreAll.IsOpen;
         RtssScreen.IsEnabled = !_panel.Rtss.Download.IsOpen;
@@ -1016,16 +1019,19 @@ public partial class OverlayWindow
 
         if (layer.IsOpen) _focusBeneath.Push(Keyboard.FocusedElement);
 
+        var onTsumeSubpage = _panel.Settings.Customization.IsOpen;
         var onControlsSubpage = _panel.Settings.Controls.MainTilesPage.IsOpen
             || _panel.Settings.Controls.DedicatedActionsPage.IsOpen
             || _panel.Settings.Controls.SystemButtonsPage.IsOpen;
-        var onAPage = _panel.Settings.Customization.IsOpen
+        var onAPage = _panel.Settings.Tsume.IsOpen
+            || onTsumeSubpage
             || _panel.Settings.PerformancePresets.IsOpen
             || _panel.Settings.Fan.IsOpen
             || _panel.Settings.Controls.IsOpen
             || onControlsSubpage
             || _panel.Settings.Developer.IsOpen;
         SettingsScreen.IsCovered = onAPage;
+        TsumeScreen.IsCovered = onTsumeSubpage;
         ControlsScreen.IsCovered = onControlsSubpage;
         UpscalingScreen.IsCovered = _panel.Upscaling.HasPageOpen;
         RtssScreen.IsCovered = _panel.Rtss.Download.IsOpen;

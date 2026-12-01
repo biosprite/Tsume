@@ -797,4 +797,45 @@
   <data name="HardwareDiscoveryTitle" xml:space="preserve"><value>ハードウェア検出</value></data>
   <data name="HardwareDiscoverySubtitle" xml:space="preserve"><value>Tsume のハンドヘルド対応を追加するための完全読み取り専用デバイスログ機能</value></data>
 
+  <!-- Tsume page & Auto-updates -->
+
+  <data name="TsumeSettingsTitle" xml:space="preserve"><value>Tsume</value></data>
+  <data name="TsumeSettingsDetail" xml:space="preserve"><value>言語、カラー、アップデート</value></data>
+  <data name="AppearanceHeading" xml:space="preserve"><value>外観</value></data>
+  <data name="UpdatesHeading" xml:space="preserve"><value>アップデート</value></data>
+  <data name="AutoCheckUpdates" xml:space="preserve"><value>自動的に確認</value></data>
+  <data name="AutoCheckUpdatesDetail" xml:space="preserve"><value>バックグラウンドで GitHub の新しいリリースを確認します</value></data>
+  <data name="CheckingForUpdates" xml:space="preserve"><value>アップデートを確認中…</value></data>
+  <data name="CheckForUpdates" xml:space="preserve"><value>アップデートを確認</value></data>
+  <data name="DownloadUpdate" xml:space="preserve"><value>アップデートをダウンロード</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>アップデートをインストール</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>リリースノート</value></data>
+  <data name="UpdateAvailableShort" xml:space="preserve"><value>アップデートあり: {0}</value></data>
+  <data name="UpdateUpToDateBadge" xml:space="preserve"><value>最新</value></data>
+  <data name="UpdateAvailableBadge" xml:space="preserve"><value>アップデートあり</value></data>
+  <data name="UpdateDownloadingBadge" xml:space="preserve"><value>ダウンロード中</value></data>
+  <data name="UpdateReadyBadge" xml:space="preserve"><value>インストール準備完了</value></data>
+  <data name="UpdateInstallingBadge" xml:space="preserve"><value>インストール中</value></data>
+  <data name="UpdateNeverChecked" xml:space="preserve"><value>まだ確認していません</value></data>
+  <data name="UpdateLastChecked" xml:space="preserve"><value>最終確認: {0} {1}</value></data>
+  <data name="UpdateAvailableHeading" xml:space="preserve"><value>アップデートあり</value></data>
+  <data name="UpdateDownloadingHeading" xml:space="preserve"><value>アップデートをダウンロード中</value></data>
+  <data name="UpdateReadyHeading" xml:space="preserve"><value>インストール準備完了</value></data>
+  <data name="UpdateInstallingHeading" xml:space="preserve"><value>アップデートをインストール中</value></data>
+  <data name="UpdateInstallingStatus" xml:space="preserve"><value>Windows インストーラーを起動中…</value></data>
+  <data name="UpdateDownloadProgress" xml:space="preserve"><value>ダウンロード中… {0}%</value></data>
+  <data name="UpdateDownloadProgressSized" xml:space="preserve"><value>ダウンロード中… {0}% ({1} / {2})</value></data>
+  <data name="UpdateUpToDateStatus" xml:space="preserve"><value>お使いの Tsume は最新バージョンです。</value></data>
+  <data name="UpdateReadyNote" xml:space="preserve"><value>検証済みで準備が整っています。更新のインストールには Windows の許可が必要です。</value></data>
+  <data name="UpdateInstallCancelled" xml:space="preserve"><value>インストールがキャンセルされました。アップデートは引き続きインストール可能です。</value></data>
+  <data name="UpdateErrorOffline" xml:space="preserve"><value>GitHub に接続できませんでした。インターネット接続を確認して再試行してください。</value></data>
+  <data name="UpdateErrorRateLimited" xml:space="preserve"><value>GitHub のリクエスト制限に達しました。しばらくしてから再試行してください。</value></data>
+  <data name="UpdateErrorRateLimitedMinutes" xml:space="preserve"><value>GitHub のリクエスト制限に達しました。{0} 分後に再試行してください。</value></data>
+  <data name="UpdateErrorServer" xml:space="preserve"><value>GitHub でサーバーエラーが発生しました。しばらくしてから再試行してください。</value></data>
+  <data name="UpdateErrorNoInstaller" xml:space="preserve"><value>最新リリースに検証済みインストーラーがまだありません。</value></data>
+  <data name="UpdateErrorVerificationFailed" xml:space="preserve"><value>ダウンロードしたインストーラーの検証に失敗したため削除しました。再試行してください。</value></data>
+  <data name="UpdateErrorDiskFull" xml:space="preserve"><value>アップデートをダウンロードするための空き容量が不足しています。</value></data>
+  <data name="UpdateErrorAnotherInstall" xml:space="preserve"><value>別の Windows インストールが実行中です。完了を待ってから再試行してください。</value></data>
+  <data name="UpdateErrorInstallFailed" xml:space="preserve"><value>Windows インストーラーでアップデートを完了できませんでした。再試行してください。</value></data>
+
 </root>

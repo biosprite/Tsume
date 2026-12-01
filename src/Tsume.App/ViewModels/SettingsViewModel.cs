@@ -26,23 +26,13 @@ public sealed class SettingsViewModel : LayerViewModel
         Action<bool>? onRtssVisibilityChanged = null)
     {
         _helper = helper;
-        _state = state;
         _performance = performance;
         ChargeLimit = new ChargeLimitViewModel(helper, state);
         PerformancePresets = new PerformancePresetsViewModel(performance, state);
         Fan = new FanViewModel(performance);
-        Customization = new CustomizationViewModel(state);
+        Tsume = new TsumeSettingsViewModel(state, dismiss);
         Controls = new ControlsViewModel(performance, state, onRtssVisibilityChanged);
         Developer = new DeveloperViewModel(helper, state, dismiss);
-
-        LanguageOptions =
-        [
-            new LanguageOption(null, () => Strings.LanguageSystemDefault, AppLanguage.SystemDefaultNativeName),
-            .. AppLanguage.Supported.Select(entry => new LanguageOption(entry.Code, () => entry.NativeName, () => "")),
-        ];
-        var savedCode = AppLanguage.Normalize(state.Language);
-        _selectedLanguage = LanguageOptions.FirstOrDefault(option =>
-            string.Equals(option.Code, savedCode, StringComparison.OrdinalIgnoreCase)) ?? LanguageOptions[0];
 
         ToggleStartWithWindows = new Command(() => StartsWithWindows = !StartsWithWindows);
         ToggleStartMenu = new Command(() => IsInStartMenu = !IsInStartMenu);
@@ -147,34 +137,17 @@ public sealed class SettingsViewModel : LayerViewModel
 
     public FanViewModel Fan { get; }
 
-    public CustomizationViewModel Customization { get; }
+    public TsumeSettingsViewModel Tsume { get; }
+
+    public CustomizationViewModel Customization => Tsume.Customization;
 
     public ControlsViewModel Controls { get; }
 
     public DeveloperViewModel Developer { get; }
 
-    public IReadOnlyList<LanguageOption> LanguageOptions { get; }
-
-    public LanguageOption SelectedLanguage
-    {
-        get => _selectedLanguage;
-        set
-        {
-            if (value is null || ReferenceEquals(_selectedLanguage, value)) return;
-            _selectedLanguage = value;
-            Notify();
-
-            _state.Language = value.Code;
-            _state.Save();
-            AppLanguage.Apply(value.Code);
-        }
-    }
-
     private readonly Tsume.Core.Ipc.HelperClient _helper;
-    private readonly SavedState _state;
     private readonly PerformanceViewModel _performance;
     private readonly AsyncCommand _shareLogs;
-    private LanguageOption _selectedLanguage;
 
     public ICommand ShareLogs => _shareLogs;
     public ICommand OpenDataFolder { get; }
@@ -232,14 +205,13 @@ public sealed class SettingsViewModel : LayerViewModel
 
     public void RefreshLanguage()
     {
-        foreach (var option in LanguageOptions) option.RefreshLanguage();
         if (!_shareLogs.IsRunning) ShareLogsDetail = Strings.ShareLogsDetail;
         Notify(nameof(OemPauseLabel));
         Notify(nameof(MsiCenterDetail));
         ChargeLimit.RefreshLanguage();
         PerformancePresets.RefreshLanguage();
         Fan.RefreshLanguage();
-        Customization.RefreshLanguage();
+        Tsume.RefreshLanguage();
         Controls.RefreshLanguage();
         Developer.RefreshLanguage();
     }

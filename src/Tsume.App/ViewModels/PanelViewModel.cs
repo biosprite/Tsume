@@ -59,7 +59,7 @@ public sealed class PanelViewModel : IDisposable
         mainTiles.LayoutChanged += OnMainTilesLayoutChanged;
         Actions.ApplyLayout(mainTiles.ActiveIds, mainTiles.Columns);
 
-        Layers = [Power, Settings, Settings.PerformancePresets, Settings.Fan, Settings.Customization, Settings.Controls, Settings.Controls.MainTilesPage, Settings.Controls.DedicatedActionsPage, Settings.Controls.SystemButtonsPage, Settings.Developer, Lighting, Upscaling, .. Upscaling.Pages, Upscaling.RestoreAll, Rtss, Rtss.Download, Quit];
+        Layers = [Power, Settings, Settings.PerformancePresets, Settings.Fan, Settings.Tsume, Settings.Customization, Settings.Controls, Settings.Controls.MainTilesPage, Settings.Controls.DedicatedActionsPage, Settings.Controls.SystemButtonsPage, Settings.Developer, Lighting, Upscaling, .. Upscaling.Pages, Upscaling.RestoreAll, Rtss, Rtss.Download, Quit];
         Sheets = [Power, Upscaling.RestoreAll, Quit];
 
         AppLanguage.Changed += RefreshLanguage;
@@ -110,8 +110,12 @@ public sealed class PanelViewModel : IDisposable
 
     public bool IsCovered => Layers.Any(layer => layer.IsOpen);
 
-    /// <summary>Starts background features that keep running while the panel is closed (e.g. Tsume's RTSS overlay).</summary>
-    public void StartBackgroundServices() => _rtssService.StartIfEnabled();
+    /// <summary>Starts background features that keep running while the panel is closed (e.g. RTSS overlay and update checks).</summary>
+    public void StartBackgroundServices()
+    {
+        _rtssService.StartIfEnabled();
+        Settings.Tsume.StartBackgroundUpdates();
+    }
 
     /// <summary>Steps back inside the top layer if it handles Back internally, otherwise closes it.</summary>
     public void CloseTopLayer()
@@ -227,6 +231,7 @@ public sealed class PanelViewModel : IDisposable
         Lighting.Dispose();
         CpuBoost.Dispose();
         _rtssService.Dispose();
+        Settings.Tsume.Dispose();
         Settings.Controls.Dispose();
     }
 }

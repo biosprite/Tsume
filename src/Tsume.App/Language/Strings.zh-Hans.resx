@@ -799,4 +799,45 @@
   <data name="HardwareDiscoveryTitle" xml:space="preserve"><value>硬件发现</value></data>
   <data name="HardwareDiscoverySubtitle" xml:space="preserve"><value>100% 只读设备日志采集，协助为 Tsume 添加完整掌机支持</value></data>
 
+  <!-- Tsume page & Auto-updates -->
+
+  <data name="TsumeSettingsTitle" xml:space="preserve"><value>Tsume</value></data>
+  <data name="TsumeSettingsDetail" xml:space="preserve"><value>语言、颜色与更新</value></data>
+  <data name="AppearanceHeading" xml:space="preserve"><value>外观</value></data>
+  <data name="UpdatesHeading" xml:space="preserve"><value>更新</value></data>
+  <data name="AutoCheckUpdates" xml:space="preserve"><value>自动检查</value></data>
+  <data name="AutoCheckUpdatesDetail" xml:space="preserve"><value>在后台检查 GitHub 上的新版本</value></data>
+  <data name="CheckingForUpdates" xml:space="preserve"><value>正在检查更新…</value></data>
+  <data name="CheckForUpdates" xml:space="preserve"><value>检查更新</value></data>
+  <data name="DownloadUpdate" xml:space="preserve"><value>下载更新</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>安装更新</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>更新日志</value></data>
+  <data name="UpdateAvailableShort" xml:space="preserve"><value>有可用更新：{0}</value></data>
+  <data name="UpdateUpToDateBadge" xml:space="preserve"><value>已是最新</value></data>
+  <data name="UpdateAvailableBadge" xml:space="preserve"><value>有可用更新</value></data>
+  <data name="UpdateDownloadingBadge" xml:space="preserve"><value>下载中</value></data>
+  <data name="UpdateReadyBadge" xml:space="preserve"><value>已就绪</value></data>
+  <data name="UpdateInstallingBadge" xml:space="preserve"><value>安装中</value></data>
+  <data name="UpdateNeverChecked" xml:space="preserve"><value>尚未检查</value></data>
+  <data name="UpdateLastChecked" xml:space="preserve"><value>上次检查：{0} {1}</value></data>
+  <data name="UpdateAvailableHeading" xml:space="preserve"><value>发现新版本</value></data>
+  <data name="UpdateDownloadingHeading" xml:space="preserve"><value>正在下载更新</value></data>
+  <data name="UpdateReadyHeading" xml:space="preserve"><value>准备就绪</value></data>
+  <data name="UpdateInstallingHeading" xml:space="preserve"><value>正在安装更新</value></data>
+  <data name="UpdateInstallingStatus" xml:space="preserve"><value>正在启动 Windows Installer…</value></data>
+  <data name="UpdateDownloadProgress" xml:space="preserve"><value>正在下载… {0}%</value></data>
+  <data name="UpdateDownloadProgressSized" xml:space="preserve"><value>正在下载… {0}% ({1} / {2})</value></data>
+  <data name="UpdateUpToDateStatus" xml:space="preserve"><value>当前已是最新版本的 Tsume。</value></data>
+  <data name="UpdateReadyNote" xml:space="preserve"><value>已验证并准备就绪。Windows 将请求安装此更新的权限。</value></data>
+  <data name="UpdateInstallCancelled" xml:space="preserve"><value>安装已取消。更新仍可随时安装。</value></data>
+  <data name="UpdateErrorOffline" xml:space="preserve"><value>无法连接到 GitHub。请检查网络连接后重试。</value></data>
+  <data name="UpdateErrorRateLimited" xml:space="preserve"><value>已达到 GitHub 请求限制。请稍后重试。</value></data>
+  <data name="UpdateErrorRateLimitedMinutes" xml:space="preserve"><value>已达到 GitHub 请求限制。请 {0} 分钟后重试。</value></data>
+  <data name="UpdateErrorServer" xml:space="preserve"><value>GitHub 返回了服务器错误。请稍后重试。</value></data>
+  <data name="UpdateErrorNoInstaller" xml:space="preserve"><value>最新版本尚未包含经过验证的安装程序。</value></data>
+  <data name="UpdateErrorVerificationFailed" xml:space="preserve"><value>下载的安装程序验证失败并已删除。请重试。</value></data>
+  <data name="UpdateErrorDiskFull" xml:space="preserve"><value>磁盘空间不足，无法下载更新。</value></data>
+  <data name="UpdateErrorAnotherInstall" xml:space="preserve"><value>另一个 Windows 安装程序正在运行。请等待其完成后重试。</value></data>
+  <data name="UpdateErrorInstallFailed" xml:space="preserve"><value>Windows Installer 无法完成更新。请重试。</value></data>
+
 </root>

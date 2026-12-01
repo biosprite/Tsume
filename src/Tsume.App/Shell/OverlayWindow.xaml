@@ -93,6 +93,10 @@
             <panel:FanScreen />
           </controls:Screen>
 
+          <controls:Screen x:Name="TsumeScreen" Margin="18,16,18,16" IsOpen="{Binding Settings.Tsume.IsOpen}">
+            <panel:TsumeScreen />
+          </controls:Screen>
+
           <controls:Screen Margin="18,16,18,16" IsOpen="{Binding Settings.Customization.IsOpen}">
             <panel:CustomizationScreen />
           </controls:Screen>

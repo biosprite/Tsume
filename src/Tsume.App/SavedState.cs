@@ -135,6 +135,9 @@ public sealed class SavedState
     /// <summary>Preferred app display language ("en", "es", …). Null follows Windows' display language.</summary>
     public string? Language { get; set; }
 
+    /// <summary>True to check GitHub for newer Tsume releases automatically in the background.</summary>
+    public bool AutoCheckForUpdates { get; set; } = true;
+
     /// <summary>True to slide the panel in from the right edge of the screen instead of the left.</summary>
     public bool OpenOnRight { get; set; }
 

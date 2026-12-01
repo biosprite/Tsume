@@ -800,4 +800,45 @@
   <data name="HardwareDiscoveryTitle" xml:space="preserve"><value>Rilevamento hardware</value></data>
   <data name="HardwareDiscoverySubtitle" xml:space="preserve"><value>Registrazione del dispositivo al 100% in sola lettura per aggiungere a Tsume il supporto completo per le console portatili</value></data>
 
+  <!-- Tsume page & Auto-updates -->
+
+  <data name="TsumeSettingsTitle" xml:space="preserve"><value>Tsume</value></data>
+  <data name="TsumeSettingsDetail" xml:space="preserve"><value>Lingua, colori e aggiornamenti</value></data>
+  <data name="AppearanceHeading" xml:space="preserve"><value>ASPETTO</value></data>
+  <data name="UpdatesHeading" xml:space="preserve"><value>AGGIORNAMENTI</value></data>
+  <data name="AutoCheckUpdates" xml:space="preserve"><value>Controlla automaticamente</value></data>
+  <data name="AutoCheckUpdatesDetail" xml:space="preserve"><value>Cerca nuove versioni su GitHub in background</value></data>
+  <data name="CheckingForUpdates" xml:space="preserve"><value>Controllo aggiornamenti…</value></data>
+  <data name="CheckForUpdates" xml:space="preserve"><value>Controlla aggiornamenti</value></data>
+  <data name="DownloadUpdate" xml:space="preserve"><value>Scarica aggiornamento</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Installa aggiornamento</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Note di rilascio</value></data>
+  <data name="UpdateAvailableShort" xml:space="preserve"><value>Aggiornamento disponibile: {0}</value></data>
+  <data name="UpdateUpToDateBadge" xml:space="preserve"><value>Aggiornato</value></data>
+  <data name="UpdateAvailableBadge" xml:space="preserve"><value>Aggiornamento disponibile</value></data>
+  <data name="UpdateDownloadingBadge" xml:space="preserve"><value>Download in corso</value></data>
+  <data name="UpdateReadyBadge" xml:space="preserve"><value>Pronto per l&apos;installazione</value></data>
+  <data name="UpdateInstallingBadge" xml:space="preserve"><value>Installazione</value></data>
+  <data name="UpdateNeverChecked" xml:space="preserve"><value>Mai controllato</value></data>
+  <data name="UpdateLastChecked" xml:space="preserve"><value>Ultimo controllo {0} alle {1}</value></data>
+  <data name="UpdateAvailableHeading" xml:space="preserve"><value>AGGIORNAMENTO DISPONIBILE</value></data>
+  <data name="UpdateDownloadingHeading" xml:space="preserve"><value>DOWNLOAD AGGIORNAMENTO</value></data>
+  <data name="UpdateReadyHeading" xml:space="preserve"><value>PRONTO PER L&apos;INSTALLAZIONE</value></data>
+  <data name="UpdateInstallingHeading" xml:space="preserve"><value>INSTALLAZIONE AGGIORNAMENTO</value></data>
+  <data name="UpdateInstallingStatus" xml:space="preserve"><value>Avvio di Windows Installer…</value></data>
+  <data name="UpdateDownloadProgress" xml:space="preserve"><value>Download… {0}%</value></data>
+  <data name="UpdateDownloadProgressSized" xml:space="preserve"><value>Download… {0}% ({1} / {2})</value></data>
+  <data name="UpdateUpToDateStatus" xml:space="preserve"><value>Hai già l&apos;ultima versione di Tsume.</value></data>
+  <data name="UpdateReadyNote" xml:space="preserve"><value>Verificato e pronto. Windows chiederà il permesso per installare l&apos;aggiornamento.</value></data>
+  <data name="UpdateInstallCancelled" xml:space="preserve"><value>Installazione annullata. L&apos;aggiornamento è ancora pronto per essere installato.</value></data>
+  <data name="UpdateErrorOffline" xml:space="preserve"><value>Impossibile contattare GitHub. Controlla la connessione Internet e riprova.</value></data>
+  <data name="UpdateErrorRateLimited" xml:space="preserve"><value>Limite di richieste GitHub raggiunto. Riprova più tardi.</value></data>
+  <data name="UpdateErrorRateLimitedMinutes" xml:space="preserve"><value>Limite di richieste GitHub raggiunto. Riprova tra {0} min.</value></data>
+  <data name="UpdateErrorServer" xml:space="preserve"><value>GitHub ha restituito un errore del server. Riprova più tardi.</value></data>
+  <data name="UpdateErrorNoInstaller" xml:space="preserve"><value>L&apos;ultima versione non ha ancora un programma di installazione verificato.</value></data>
+  <data name="UpdateErrorVerificationFailed" xml:space="preserve"><value>Il programma di installazione scaricato non ha superato la verifica ed è stato rimosso. Riprova.</value></data>
+  <data name="UpdateErrorDiskFull" xml:space="preserve"><value>Spazio libero su disco insufficiente per scaricare l&apos;aggiornamento.</value></data>
+  <data name="UpdateErrorAnotherInstall" xml:space="preserve"><value>È già in corso un&apos;altra installazione di Windows. Attendi il termine e riprova.</value></data>
+  <data name="UpdateErrorInstallFailed" xml:space="preserve"><value>Windows Installer non è riuscito a completare l&apos;aggiornamento. Riprova.</value></data>
+
 </root>

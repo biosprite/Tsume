@@ -793,6 +793,45 @@ public static class Strings
     public static string HardwareDiscoveryTitle => Find();
     public static string HardwareDiscoverySubtitle => Find();
 
+    public static string TsumeSettingsTitle => Find();
+    public static string TsumeSettingsDetail => Find();
+    public static string AppearanceHeading => Find();
+    public static string UpdatesHeading => Find();
+    public static string AutoCheckUpdates => Find();
+    public static string AutoCheckUpdatesDetail => Find();
+    public static string CheckingForUpdates => Find();
+    public static string CheckForUpdates => Find();
+    public static string DownloadUpdate => Find();
+    public static string InstallUpdate => Find();
+    public static string ReleaseNotes => Find();
+    public static string UpdateAvailableShort(string version) => Fill(Find(), version);
+    public static string UpdateUpToDateBadge => Find();
+    public static string UpdateAvailableBadge => Find();
+    public static string UpdateDownloadingBadge => Find();
+    public static string UpdateReadyBadge => Find();
+    public static string UpdateInstallingBadge => Find();
+    public static string UpdateNeverChecked => Find();
+    public static string UpdateLastChecked(string date, string time) => Fill(Find(), date, time);
+    public static string UpdateAvailableHeading => Find();
+    public static string UpdateDownloadingHeading => Find();
+    public static string UpdateReadyHeading => Find();
+    public static string UpdateInstallingHeading => Find();
+    public static string UpdateInstallingStatus => Find();
+    public static string UpdateDownloadProgress(int percent) => Fill(Find(), percent);
+    public static string UpdateDownloadProgressSized(int percent, string downloaded, string total) => Fill(Find(), percent, downloaded, total);
+    public static string UpdateUpToDateStatus => Find();
+    public static string UpdateReadyNote => Find();
+    public static string UpdateInstallCancelled => Find();
+    public static string UpdateErrorOffline => Find();
+    public static string UpdateErrorRateLimited => Find();
+    public static string UpdateErrorRateLimitedMinutes(int minutes) => Fill(Find(), minutes);
+    public static string UpdateErrorServer => Find();
+    public static string UpdateErrorNoInstaller => Find();
+    public static string UpdateErrorVerificationFailed => Find();
+    public static string UpdateErrorDiskFull => Find();
+    public static string UpdateErrorAnotherInstall => Find();
+    public static string UpdateErrorInstallFailed => Find();
+
     /// <summary>Looks up a string by resource key (used by <see cref="LocSource"/>).</summary>
     internal static string Lookup(string name) => Find(name);
 

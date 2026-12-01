@@ -21,6 +21,10 @@
           <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc Settings}" />
           <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
         </StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Style="{StaticResource Text.ScreenCrumb}" Text="{lang:Loc TsumeSettingsTitle}" />
+          <TextBlock Style="{StaticResource Text.ScreenCrumbSeparator}" Text="&gt;" />
+        </StackPanel>
         <TextBlock Style="{StaticResource Text.ScreenTitle}" Text="{lang:Loc Customization}" />
       </WrapPanel>
     </DockPanel>

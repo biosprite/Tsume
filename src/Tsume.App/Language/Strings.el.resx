@@ -800,4 +800,45 @@
   <data name="HardwareDiscoveryTitle" xml:space="preserve"><value>Εντοπισμός υλικού</value></data>
   <data name="HardwareDiscoverySubtitle" xml:space="preserve"><value>Καταγραφή συσκευής 100% μόνο για ανάγνωση, για προσθήκη πλήρους υποστήριξης handheld στο Tsume</value></data>
 
+  <!-- Tsume page & Auto-updates -->
+
+  <data name="TsumeSettingsTitle" xml:space="preserve"><value>Tsume</value></data>
+  <data name="TsumeSettingsDetail" xml:space="preserve"><value>Γλώσσα, χρώματα και ενημερώσεις</value></data>
+  <data name="AppearanceHeading" xml:space="preserve"><value>ΕΜΦΑΝΙΣΗ</value></data>
+  <data name="UpdatesHeading" xml:space="preserve"><value>ΕΝΗΜΕΡΩΣΕΙΣ</value></data>
+  <data name="AutoCheckUpdates" xml:space="preserve"><value>Αυτόματος έλεγχος</value></data>
+  <data name="AutoCheckUpdatesDetail" xml:space="preserve"><value>Ελέγχει το GitHub στο παρασκήνιο για νέες εκδόσεις</value></data>
+  <data name="CheckingForUpdates" xml:space="preserve"><value>Έλεγχος για ενημερώσεις…</value></data>
+  <data name="CheckForUpdates" xml:space="preserve"><value>Έλεγχος για ενημερώσεις</value></data>
+  <data name="DownloadUpdate" xml:space="preserve"><value>Λήψη ενημέρωσης</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Εγκατάσταση ενημέρωσης</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Σημειώσεις έκδοσης</value></data>
+  <data name="UpdateAvailableShort" xml:space="preserve"><value>Διαθέσιμη ενημέρωση: {0}</value></data>
+  <data name="UpdateUpToDateBadge" xml:space="preserve"><value>Ενημερωμένο</value></data>
+  <data name="UpdateAvailableBadge" xml:space="preserve"><value>Διαθέσιμη ενημέρωση</value></data>
+  <data name="UpdateDownloadingBadge" xml:space="preserve"><value>Γίνεται λήψη</value></data>
+  <data name="UpdateReadyBadge" xml:space="preserve"><value>Έτοιμο για εγκατάσταση</value></data>
+  <data name="UpdateInstallingBadge" xml:space="preserve"><value>Εγκατάσταση</value></data>
+  <data name="UpdateNeverChecked" xml:space="preserve"><value>Δεν έχει ελεγχθεί ακόμα</value></data>
+  <data name="UpdateLastChecked" xml:space="preserve"><value>Τελευταίος έλεγχος {0} στις {1}</value></data>
+  <data name="UpdateAvailableHeading" xml:space="preserve"><value>ΔΙΑΘΕΣΙΜΗ ΕΝΗΜΕΡΩΣΗ</value></data>
+  <data name="UpdateDownloadingHeading" xml:space="preserve"><value>ΛΗΨΗ ΕΝΗΜΕΡΩΣΗΣ</value></data>
+  <data name="UpdateReadyHeading" xml:space="preserve"><value>ΕΤΟΙΜΟ ΓΙΑ ΕΓΚΑΤΑΣΤΑΣΗ</value></data>
+  <data name="UpdateInstallingHeading" xml:space="preserve"><value>ΕΓΚΑΤΑΣΤΑΣΗ ΕΝΗΜΕΡΩΣΗΣ</value></data>
+  <data name="UpdateInstallingStatus" xml:space="preserve"><value>Εκκίνηση Windows Installer…</value></data>
+  <data name="UpdateDownloadProgress" xml:space="preserve"><value>Γίνεται λήψη… {0}%</value></data>
+  <data name="UpdateDownloadProgressSized" xml:space="preserve"><value>Γίνεται λήψη… {0}% ({1} / {2})</value></data>
+  <data name="UpdateUpToDateStatus" xml:space="preserve"><value>Έχετε την πιο πρόσφατη έκδοση του Tsume.</value></data>
+  <data name="UpdateReadyNote" xml:space="preserve"><value>Επαληθεύτηκε και είναι έτοιμο. Τα Windows θα ζητήσουν άδεια για την εγκατάσταση της ενημέρωσης.</value></data>
+  <data name="UpdateInstallCancelled" xml:space="preserve"><value>Η εγκατάσταση ακυρώθηκε. Η ενημέρωση παραμένει έτοιμη για εγκατάσταση.</value></data>
+  <data name="UpdateErrorOffline" xml:space="preserve"><value>Δεν ήταν δυνατή η σύνδεση με το GitHub. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά.</value></data>
+  <data name="UpdateErrorRateLimited" xml:space="preserve"><value>Συμπληρώθηκε το όριο αιτημάτων του GitHub. Δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="UpdateErrorRateLimitedMinutes" xml:space="preserve"><value>Συμπληρώθηκε το όριο αιτημάτων του GitHub. Δοκιμάστε ξανά σε {0} λεπτά.</value></data>
+  <data name="UpdateErrorServer" xml:space="preserve"><value>Το GitHub επέστρεψε σφάλμα διακομιστή. Δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="UpdateErrorNoInstaller" xml:space="preserve"><value>Η τελευταία έκδοση δεν διαθέτει ακόμα επαληθευμένο πρόγραμμα εγκατάστασης.</value></data>
+  <data name="UpdateErrorVerificationFailed" xml:space="preserve"><value>Η επαλήθευση του ληφθέντος αρχείου απέτυχε και αφαιρέθηκε. Δοκιμάστε ξανά.</value></data>
+  <data name="UpdateErrorDiskFull" xml:space="preserve"><value>Δεν υπάρχει αρκετός ελεύθερος χώρος στον δίσκο για τη λήψη της ενημέρωσης.</value></data>
+  <data name="UpdateErrorAnotherInstall" xml:space="preserve"><value>Εκτελείται ήδη άλλη εγκατάσταση των Windows. Περιμένετε να ολοκληρωθεί και δοκιμάστε ξανά.</value></data>
+  <data name="UpdateErrorInstallFailed" xml:space="preserve"><value>Το Windows Installer δεν μπόρεσε να ολοκληρώσει την ενημέρωση. Δοκιμάστε ξανά.</value></data>
+
 </root>

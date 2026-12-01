@@ -798,4 +798,45 @@
   <data name="HardwareDiscoveryTitle" xml:space="preserve"><value>Виявлення обладнання</value></data>
   <data name="HardwareDiscoverySubtitle" xml:space="preserve"><value>100% збір даних пристрою (лише читання) для додавання повної підтримки портативних ПК у Tsume</value></data>
 
+  <!-- Tsume page & Auto-updates -->
+
+  <data name="TsumeSettingsTitle" xml:space="preserve"><value>Tsume</value></data>
+  <data name="TsumeSettingsDetail" xml:space="preserve"><value>Мова, кольори та оновлення</value></data>
+  <data name="AppearanceHeading" xml:space="preserve"><value>ВИГЛЯД</value></data>
+  <data name="UpdatesHeading" xml:space="preserve"><value>ОНОВЛЕННЯ</value></data>
+  <data name="AutoCheckUpdates" xml:space="preserve"><value>Перевіряти автоматично</value></data>
+  <data name="AutoCheckUpdatesDetail" xml:space="preserve"><value>Перевіряє нові релізи на GitHub у фоновому режимі</value></data>
+  <data name="CheckingForUpdates" xml:space="preserve"><value>Перевірка оновлень…</value></data>
+  <data name="CheckForUpdates" xml:space="preserve"><value>Перевірити оновлення</value></data>
+  <data name="DownloadUpdate" xml:space="preserve"><value>Завантажити оновлення</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Встановити оновлення</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Примітки до випуску</value></data>
+  <data name="UpdateAvailableShort" xml:space="preserve"><value>Доступне оновлення: {0}</value></data>
+  <data name="UpdateUpToDateBadge" xml:space="preserve"><value>Актуально</value></data>
+  <data name="UpdateAvailableBadge" xml:space="preserve"><value>Доступне оновлення</value></data>
+  <data name="UpdateDownloadingBadge" xml:space="preserve"><value>Завантаження</value></data>
+  <data name="UpdateReadyBadge" xml:space="preserve"><value>Готово до встановлення</value></data>
+  <data name="UpdateInstallingBadge" xml:space="preserve"><value>Встановлення</value></data>
+  <data name="UpdateNeverChecked" xml:space="preserve"><value>Ще не перевірялося</value></data>
+  <data name="UpdateLastChecked" xml:space="preserve"><value>Остання перевірка: {0} о {1}</value></data>
+  <data name="UpdateAvailableHeading" xml:space="preserve"><value>ДОСТУПНЕ ОНОВЛЕННЯ</value></data>
+  <data name="UpdateDownloadingHeading" xml:space="preserve"><value>ЗАВАНТАЖЕННЯ ОНОВЛЕННЯ</value></data>
+  <data name="UpdateReadyHeading" xml:space="preserve"><value>ГОТОВО ДО ВСТАНОВЛЕННЯ</value></data>
+  <data name="UpdateInstallingHeading" xml:space="preserve"><value>ВСТАНОВЛЕННЯ ОНОВЛЕННЯ</value></data>
+  <data name="UpdateInstallingStatus" xml:space="preserve"><value>Запуск Windows Installer…</value></data>
+  <data name="UpdateDownloadProgress" xml:space="preserve"><value>Завантаження… {0}%</value></data>
+  <data name="UpdateDownloadProgressSized" xml:space="preserve"><value>Завантаження… {0}% ({1} / {2})</value></data>
+  <data name="UpdateUpToDateStatus" xml:space="preserve"><value>У вас встановлена найновіша версія Tsume.</value></data>
+  <data name="UpdateReadyNote" xml:space="preserve"><value>Перевірено та готово. Windows попросить дозвіл на встановлення оновлення.</value></data>
+  <data name="UpdateInstallCancelled" xml:space="preserve"><value>Встановлення скасовано. Оновлення все ще готове до встановлення.</value></data>
+  <data name="UpdateErrorOffline" xml:space="preserve"><value>Не вдалося підключитися до GitHub. Перевірте з&apos;єднання з інтернетом і спробуйте ще раз.</value></data>
+  <data name="UpdateErrorRateLimited" xml:space="preserve"><value>Досягнуто ліміт запитів GitHub. Спробуйте пізніше.</value></data>
+  <data name="UpdateErrorRateLimitedMinutes" xml:space="preserve"><value>Досягнуто ліміт запитів GitHub. Спробуйте ще раз через {0} хв.</value></data>
+  <data name="UpdateErrorServer" xml:space="preserve"><value>GitHub повернув помилку сервера. Спробуйте пізніше.</value></data>
+  <data name="UpdateErrorNoInstaller" xml:space="preserve"><value>В останньому випуску ще немає перевіреного інсталятора.</value></data>
+  <data name="UpdateErrorVerificationFailed" xml:space="preserve"><value>Завантажений інсталятор не пройшов перевірку та був видалений. Спробуйте ще раз.</value></data>
+  <data name="UpdateErrorDiskFull" xml:space="preserve"><value>Недостатньо вільного місця на диску для завантаження оновлення.</value></data>
+  <data name="UpdateErrorAnotherInstall" xml:space="preserve"><value>Вже триває інше встановлення Windows. Дочекайтеся його завершення та спробуйте ще раз.</value></data>
+  <data name="UpdateErrorInstallFailed" xml:space="preserve"><value>Windows Installer не зміг завершити оновлення. Спробуйте ще раз.</value></data>
+
 </root>
